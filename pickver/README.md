@@ -51,3 +51,20 @@
 - 설정 패널(언어/통화 드롭다운), 테마 토글 라이트/다크 로고 교체.
 - 가져오기 폼, 챗봇 예시 칩, 피드백 버튼, B2B 문의 폼.
 - hello@pickver.com 수신 확인.
+
+## 피클 QA 반영 (2026-12-29, 49항목 중 47 PASS / 2 FAIL 지적)
+- 장바구니 '예상 세금' 행 표시(추정 근거 문구 포함, 합계 반영).
+- WhatsApp 공유 미리보기 메타 태그 추가: og:title/description/type/url/image(https://pickver.com/pickver-logo-white.png), twitter:card. 배포 시 로고 파일이 도메인 루트에 있어야 미리보기가 뜬다.
+- localStorage 유지: 장바구니·주문·언어·통화·테마 새로고침 후 복원.
+- 배송지 입력 폼(이름·국가·주소·연락처·개인통관고유부호 선택) + 주문 접수: 정적 배포라 DB 없음. 주문은 기기 localStorage 저장 + hello@pickver.com mailto 전송 버튼 + 복사 가능한 주문 요약. 화면에 저장/전송 경로와 데모 결제를 정직하게 표시. 실제 DB/서버 접수는 피클 배포 단계에서 연결 필요.
+- 관리자 화면(배포용): 운영자 진입으로 주문·피드백·B2B 문의 목록 확인(로컬 저장 기준). 실제 운영에서는 서버 인증 필요.
+- 빈 카테고리는 바에서 숨김, 챗봇 예시 칩은 실제 비교 데이터와 매칭되는 질문만.
+
+## hello@pickver.com 메일 개설 안내 (Lee/피클 실행, 계정·DNS 권한 필요)
+현재 도메인 MX가 없어 피드백/B2B 메일이 반송됨. Cloudflare Email Routing으로 무료 수신 연결 가능:
+1. Cloudflare 계정 생성 후 pickver.com 도메인 추가, 안내되는 네임서버를 Spaceship 도메인 관리에서 Cloudflare 네임서버로 변경(기존 DNS 레코드 이전 확인).
+2. Cloudflare 대시보드 → Email → Email Routing → Enable. 안내되는 MX/TXT 레코드를 자동 추가.
+3. Destination address에 Lee Gmail 등록 후 인증 메일 확인.
+4. Routing rule: hello@pickver.com → Lee Gmail. 필요하면 support@, orders@도 같은 방식으로 추가.
+5. 테스트 메일 발송해 수신 확인. 발신(보내기)은 별도 SMTP/메일 서비스 필요(수신 전용임을 유의).
+6. 네임서버를 바꾸기 어려우면 Spaceship DNS에 직접 MX 레코드를 넣는 메일 서비스(예: Zoho Mail 무료/유료, Google Workspace) 대안 검토.

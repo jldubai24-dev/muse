@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Pickver — Pick verified. Buy better. Compare · Order · Ship Globally">
+<link rel="canonical" href="https://pickver.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pickver">
+<meta property="og:title" content="Pickver — Pick verified. Buy better.">
+<meta property="og:description" content="본질 점수로 비교하고, 가성비 픽을 전 세계로 배송합니다. Compare · Order · Ship Globally">
+<meta property="og:url" content="https://pickver.com/">
+<meta property="og:image" content="https://pickver.com/pickver-logo-white.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pickver — Pick verified. Buy better.">
+<meta name="twitter:description" content="본질 점수로 비교하고, 가성비 픽을 전 세계로 배송합니다. Compare · Order · Ship Globally">
+<meta name="twitter:image" content="https://pickver.com/pickver-logo-white.png">
+<meta name="theme-color" content="#0B1F3F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 22h36l-3 34H17z' fill='%230B1F3F'/%3E%3Cpath d='M22 40l7 7 14-16' stroke='%23C9A24B' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Pickver — Pick verified. Buy better.</title>
 <style>
@@ -238,6 +250,15 @@ body.overlay-open .fabrow,body:has(.sheetwrap.on) .fabrow{opacity:0;visibility:h
 .hubs{display:grid;gap:8px;margin-top:10px}
 .hub{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:var(--ctl);padding:11px 13px;background:var(--surface);font-size:13.5px}
 .hub span{color:var(--text2);text-align:right}
+.taxnote{margin:2px 0 0;font-size:12px}
+.orderactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.orderactions .btn{width:100%;padding:0 10px;font-size:13.5px}
+.orderactions a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.adminrow{text-align:left;margin:6px 0 0;padding-bottom:84px}
+.adminlink{background:none;border:0;color:var(--text3);font-size:12px;font-weight:700;padding:8px 4px;min-height:36px}
+.adminsec{margin:18px 0 8px;font-size:15px}
+.adminitem{border:1px solid var(--line);border-radius:var(--ctl);padding:12px;margin-bottom:8px;background:var(--surface);white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.55}
+.adminitem .at{color:var(--text3);font-size:12px;display:block;margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -325,6 +346,7 @@ body.overlay-open .fabrow,body:has(.sheetwrap.on) .fabrow{opacity:0;visibility:h
     <h2 class="sec" id="cartTitle" style="margin-top:4px"></h2>
     <div id="cartList"></div>
     <div class="totals" id="totals"></div>
+    <div id="shipBox"></div>
   </section>
 
   <!-- 내 주문 -->
@@ -384,6 +406,7 @@ body.overlay-open .fabrow,body:has(.sheetwrap.on) .fabrow{opacity:0;visibility:h
   </section>
 
   <footer id="foot"></footer>
+  <p class="adminrow"><button type="button" id="adminOpen" class="adminlink"></button></p>
 </main>
 
 <div class="fabrow"><button class="chatfab" id="chatOpen">🤖 <span id="chatOpenLabel"></span></button>
@@ -423,6 +446,15 @@ body.overlay-open .fabrow,body:has(.sheetwrap.on) .fabrow{opacity:0;visibility:h
       <button type="button" class="btn ghost" id="fbCopy"></button>
     </div>
     <p class="note" id="fbSaved"></p>
+  </div>
+</div>
+
+<div class="sheetwrap" id="adminWrap" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button type="button" class="sheetback" data-close-wrap="adminWrap" aria-label="Back"><span class="arr" aria-hidden="true">←</span><span class="backlabel"></span></button>
+    <h3 id="adminTitle" style="font-size:19px;margin-top:0"></h3>
+    <p class="note" id="adminSub"></p>
+    <div id="adminBody"></div>
   </div>
 </div>
 
@@ -494,14 +526,14 @@ var BOOKMARKLET="javascript:(()=>{const t=document.title;const img=document.quer
 
 /* ---------- 파트너 테스트 (배너·피드백·체크리스트·FAQ·약관) ---------- */
 var PARTNER={
-ko:{tbT:"🧪 파트너 테스트 중 — 아직 미완성 사이트입니다",tbB:"결제는 데모이며 실제 청구·주문·배송은 이루어지지 않습니다. 써보시고 💬 피드백 버튼으로 의견을 보내주세요.",partner:"파트너 테스트",checkT:"테스트 체크리스트",checkS:"하나씩 눌러보며 체크하세요. 체크 상태는 이 기기에 저장됩니다.",done:"완료",faqT:"자주 묻는 질문",legalT:"약관 · 개인정보",legalS:"정식 오픈 전 초안입니다. 최종본은 오픈 시 다시 공지합니다.",contact:"문의:",fb:"피드백",fbT:"💬 피드백 보내기",fbS:"버그, 불편한 점, 아이디어 무엇이든 좋아요. 이메일로 보내거나 복사해서 전달하세요.",fbName:"이름 / 연락처 (선택)",fbType:"유형",fbTypes:["버그","개선 제안","질문","기타"],fbMsg:"내용",fbMsgPh:"예: 가져오기에서 가격 입력이 헷갈렸어요…",fbMail:"이메일로 보내기 (hello@pickver.com)",fbCopy:"내용 복사하기",fbSaved:"복사했어요. 이 기기에도 저장했습니다.",fbNeed:"내용을 먼저 입력해 주세요.",checks:["비교 카드를 열어 본질 점수와 점수 근거 확인하기","검색과 카테고리 칩으로 상품 걸러보기","🌐 버튼으로 언어·통화, 해/달 버튼으로 테마 바꿔보기","가져오기에서 상품 링크 또는 직접 입력으로 견적 담기","자주 쓰는 사이트 예시 링크 확인하기","장바구니에서 수량·배송비·수수료 10% 합계 확인하기","데모 결제 후 내 주문에서 주문 내역 확인하기","💬 피드백 버튼으로 의견 보내기"],
+ko:{tbT:"🧪 파트너 테스트 중 — 아직 미완성 사이트입니다",tbB:"결제는 데모이며 실제 청구·주문·배송은 이루어지지 않습니다. 써보시고 💬 피드백 버튼으로 의견을 보내주세요.",partner:"파트너 테스트",checkT:"테스트 체크리스트",checkS:"하나씩 눌러보며 체크하세요. 체크 상태는 이 기기에 저장됩니다.",done:"완료",faqT:"자주 묻는 질문",legalT:"약관 · 개인정보",legalS:"정식 오픈 전 초안입니다. 최종본은 오픈 시 다시 공지합니다.",contact:"문의:",fb:"피드백",fbT:"💬 피드백 보내기",fbS:"버그, 불편한 점, 아이디어 무엇이든 좋아요. 이메일로 보내거나 복사해서 전달하세요.",fbName:"이름 / 연락처 (선택)",fbType:"유형",fbTypes:["버그","개선 제안","질문","기타"],fbMsg:"내용",fbMsgPh:"예: 가져오기에서 가격 입력이 헷갈렸어요…",fbMail:"이메일로 보내기 (hello@pickver.com)",fbCopy:"내용 복사하기",fbSaved:"복사했어요. 이 기기에도 저장했습니다.",fbNeed:"내용을 먼저 입력해 주세요.",checks:["비교 카드를 열어 본질 점수와 점수 근거 확인하기","검색과 카테고리 칩으로 상품 걸러보기","🌐 버튼으로 언어·통화, 해/달 버튼으로 테마 바꿔보기","가져오기에서 상품 링크 또는 직접 입력으로 견적 담기","자주 쓰는 사이트 예시 링크 확인하기","장바구니에서 수량·배송비·수수료 10%·예상 세금 합계 확인하기","배송지 입력 후 주문 저장, 내 주문에서 이메일 전송·복사 버튼 확인하기","💬 피드백 버튼으로 의견 보내기"],
 faq:[["구매대행 수수료 10%는 어떻게 계산되나요?","상품 가격(환산 금액)의 10%입니다. 국제 배송비는 무게 기준으로 별도 계산되며, 장바구니에서 상품 합계·배송비·수수료를 나눠 보여드립니다. 정식 오픈 시 최종 견적은 구매 전에 확정해 안내합니다."],["배송은 얼마나 걸리고 비용은 어떻게 정해지나요?","출발 국가와 무게에 따라 달라집니다. 지금 화면의 배송비는 예상 무게 기준 추정치이며, 실제 주문 시에는 구매 전 확정 견적으로 안내합니다. 테스트 기간에는 실제 발송이 이루어지지 않습니다."],["통관·관세는 누가 부담하나요?","수입 국가의 규정과 상품 종류·가격에 따라 관세·부가세가 발생할 수 있으며, 원칙적으로 수취인 부담입니다. 국가에 따라 개인통관고유부호 같은 정보가 필요할 수 있어, 주문 단계에서 안내합니다."],["취소·반품이 가능한가요?","구매 전에는 취소할 수 있습니다. 구매 후에는 현지 판매처의 반품 정책과 국제 반품 배송비에 따라 가능 여부가 달라지므로, 주문 전에 상품별로 안내합니다. 테스트 데모 주문은 실제 결제가 없어 취소·반품 대상이 아닙니다."],["어떤 품목은 구매대행이 안 되나요?","법령상 수입이 금지된 품목, 무기·마약류, 위조품, 위험물, 부패하기 쉬운 식품, 국가·항공사 규정에 걸리는 배터리류 등은 취급하지 않습니다. 애매한 품목은 주문 전에 문의해 주세요."],["지금 결제하면 실제로 청구되나요?","아니요. 현재는 파트너 테스트 단계로, 결제는 데모이며 실제 청구·주문·배송은 이루어지지 않습니다."]],
 terms:"<p><b>제1조 (서비스)</b> Pickver는 해외 쇼핑몰 상품의 구매를 대행하고 국제 배송을 연결하는 서비스입니다. 현재 페이지는 파트너 테스트용으로, 실제 주문·결제·배송이 이루어지지 않습니다.</p><p><b>제2조 (견적과 수수료)</b> 상품 가격, 국제 배송비, 구매대행 수수료(상품가의 10%)를 구분해 안내하며, 최종 금액은 구매 전에 확정합니다. 환율 변동 시 확정 전 견적이 달라질 수 있습니다.</p><p><b>제3조 (금지 품목)</b> 법령상 수입 금지 품목, 위조품, 위험물 등은 취급하지 않으며, 해당 주문은 취소될 수 있습니다.</p><p><b>제4조 (통관)</b> 관세·부가세 등 수입 제세는 원칙적으로 수취인 부담이며, 통관에 필요한 정보를 제공해야 합니다.</p><p><b>제5조 (취소·반품)</b> 구매 전 취소가 가능하고, 구매 후 반품은 현지 정책과 반품 배송비에 따라 달라집니다.</p><p>문의: <a href='mailto:hello@pickver.com'>hello@pickver.com</a></p>",
-privacy:"<p><b>수집 항목</b> 이름, 연락처, 배송지, 주문·문의 내용. 테스트 단계에서 입력한 피드백과 체크리스트는 이용자 기기에만 저장되며, 이메일로 보낸 내용만 운영자에게 전달됩니다.</p><p><b>이용 목적</b> 견적·주문 처리, 배송, 문의 응대, 서비스 개선.</p><p><b>보관 기간</b> 목적 달성 후 지체 없이 파기하며, 법령상 보관 의무가 있는 경우 그 기간을 따릅니다.</p><p><b>제3자 제공</b> 배송·통관에 필요한 범위에서만 운송사와 관세 당국에 제공합니다.</p><p>문의: <a href='mailto:hello@pickver.com'>hello@pickver.com</a></p>",termsT:"이용약관 (초안)",privacyT:"개인정보처리방침 (초안)"},
-en:{tbT:"🧪 Partner test — this site is not finished yet",tbB:"Checkout is a demo: no real charge, order, or delivery takes place. Please try it and send feedback with the 💬 button.",partner:"Partner Test",checkT:"Test Checklist",checkS:"Try each step and tick it off. Ticks are saved on this device.",done:"done",faqT:"Frequently Asked Questions",legalT:"Terms · Privacy",legalS:"Drafts ahead of the official launch. Final versions will be announced at launch.",contact:"Contact:",fb:"Feedback",fbT:"💬 Send Feedback",fbS:"Bugs, friction, ideas — anything helps. Send by email or copy it to share.",fbName:"Name / contact (optional)",fbType:"Type",fbTypes:["Bug","Suggestion","Question","Other"],fbMsg:"Message",fbMsgPh:"e.g. Entering the price in Import was confusing…",fbMail:"Send by email (hello@pickver.com)",fbCopy:"Copy message",fbSaved:"Copied, and saved on this device too.",fbNeed:"Please write a message first.",checks:["Open a comparison card and check the essence score & its basis","Filter products with search and category chips","Switch language/currency with 🌐 and theme with the sun/moon button","Add a quote in Import via a product link or manual entry","Check the popular-site example links","Review quantity, shipping, and the 10% fee total in Cart","Place a demo checkout and find it in My Orders","Send feedback with the 💬 button"],
+privacy:"<p><b>수집 항목</b> 이름, 연락처, 배송지, 주문·문의 내용. 테스트 단계에서 입력한 주문·배송지·피드백과 체크리스트는 이용자 기기에만 저장되며, 이메일 전송 버튼을 눌러 보낸 내용만 운영자에게 전달됩니다.</p><p><b>이용 목적</b> 견적·주문 처리, 배송, 문의 응대, 서비스 개선.</p><p><b>보관 기간</b> 목적 달성 후 지체 없이 파기하며, 법령상 보관 의무가 있는 경우 그 기간을 따릅니다.</p><p><b>제3자 제공</b> 배송·통관에 필요한 범위에서만 운송사와 관세 당국에 제공합니다.</p><p>문의: <a href='mailto:hello@pickver.com'>hello@pickver.com</a></p>",termsT:"이용약관 (초안)",privacyT:"개인정보처리방침 (초안)"},
+en:{tbT:"🧪 Partner test — this site is not finished yet",tbB:"Checkout is a demo: no real charge, order, or delivery takes place. Please try it and send feedback with the 💬 button.",partner:"Partner Test",checkT:"Test Checklist",checkS:"Try each step and tick it off. Ticks are saved on this device.",done:"done",faqT:"Frequently Asked Questions",legalT:"Terms · Privacy",legalS:"Drafts ahead of the official launch. Final versions will be announced at launch.",contact:"Contact:",fb:"Feedback",fbT:"💬 Send Feedback",fbS:"Bugs, friction, ideas — anything helps. Send by email or copy it to share.",fbName:"Name / contact (optional)",fbType:"Type",fbTypes:["Bug","Suggestion","Question","Other"],fbMsg:"Message",fbMsgPh:"e.g. Entering the price in Import was confusing…",fbMail:"Send by email (hello@pickver.com)",fbCopy:"Copy message",fbSaved:"Copied, and saved on this device too.",fbNeed:"Please write a message first.",checks:["Open a comparison card and check the essence score & its basis","Filter products with search and category chips","Switch language/currency with 🌐 and theme with the sun/moon button","Add a quote in Import via a product link or manual entry","Check the popular-site example links","Review quantity, shipping, the 10% fee, and estimated tax in Cart","Enter a delivery address, save the order, and check the email/copy buttons in My Orders","Send feedback with the 💬 button"],
 faq:[["How is the 10% buying-agent fee calculated?","It is 10% of the product price (converted). International shipping is calculated separately by weight, and the cart breaks down items, shipping, and fee. At launch, the final quote is confirmed before purchase."],["How long does shipping take, and what does it cost?","It depends on the origin country and weight. Shipping shown now is an estimate from the expected weight; real orders get a confirmed quote before purchase. No real shipment happens during the test."],["Who pays customs duties and taxes?","Duties and VAT may apply depending on the destination country's rules, product type, and price, and are generally the recipient's responsibility. Some countries require a personal customs code, which we will ask for at order time."],["Can I cancel or return an item?","You can cancel before purchase. After purchase, returns depend on the local seller's policy and international return shipping costs, explained per item before ordering. Demo test orders involve no real payment, so there is nothing to cancel or return."],["Which items can't you buy for me?","Items prohibited by law, weapons, narcotics, counterfeits, hazardous goods, perishable food, and restricted batteries are not handled. Ask us before ordering if unsure."],["Will I actually be charged if I check out now?","No. This is a partner test: checkout is a demo with no real charge, order, or delivery."]],
 terms:"<p><b>1. Service.</b> Pickver buys products from overseas stores on your behalf and arranges international delivery. This page is a partner test; no real order, payment, or delivery takes place.</p><p><b>2. Quotes & fees.</b> Product price, international shipping, and the buying-agent fee (10% of the product price) are shown separately, and the final amount is confirmed before purchase. Quotes may change with exchange rates before confirmation.</p><p><b>3. Prohibited items.</b> Legally prohibited imports, counterfeits, and hazardous goods are not handled, and such orders may be cancelled.</p><p><b>4. Customs.</b> Import duties and taxes are generally the recipient's responsibility, and you must provide information needed for clearance.</p><p><b>5. Cancellation & returns.</b> Cancellation is possible before purchase; after purchase, returns depend on the local policy and return shipping costs.</p><p>Contact: <a href='mailto:hello@pickver.com'>hello@pickver.com</a></p>",
-privacy:"<p><b>What we collect.</b> Name, contact details, delivery address, and order/inquiry contents. During the test, feedback and checklist ticks are stored only on your device; only what you email reaches us.</p><p><b>Why.</b> Quotes, order processing, delivery, support, and service improvement.</p><p><b>Retention.</b> Deleted without delay once the purpose is met, unless the law requires longer retention.</p><p><b>Sharing.</b> Only with carriers and customs authorities as needed for delivery and clearance.</p><p>Contact: <a href='mailto:hello@pickver.com'>hello@pickver.com</a></p>",termsT:"Terms of Service (draft)",privacyT:"Privacy Policy (draft)"}
+privacy:"<p><b>What we collect.</b> Name, contact details, delivery address, and order/inquiry contents. During the test, orders, delivery details, feedback, and checklist ticks are stored only on your device; only what you send with the email button reaches us.</p><p><b>Why.</b> Quotes, order processing, delivery, support, and service improvement.</p><p><b>Retention.</b> Deleted without delay once the purpose is met, unless the law requires longer retention.</p><p><b>Sharing.</b> Only with carriers and customs authorities as needed for delivery and clearance.</p><p>Contact: <a href='mailto:hello@pickver.com'>hello@pickver.com</a></p>",termsT:"Terms of Service (draft)",privacyT:"Privacy Policy (draft)"}
 };
 PARTNER.ms=Object.assign({},PARTNER.en,{tbT:"🧪 Ujian rakan kongsi — laman ini belum siap",tbB:"Pembayaran adalah demo: tiada caj, pesanan atau penghantaran sebenar. Cuba dan hantar maklum balas dengan butang 💬.",partner:"Ujian Rakan Kongsi",checkT:"Senarai Semak Ujian",checkS:"Cuba setiap langkah dan tandakan. Tanda disimpan pada peranti ini.",done:"siap",faqT:"Soalan Lazim",legalT:"Terma · Privasi",contact:"Hubungi:",fb:"Maklum Balas",fbT:"💬 Hantar Maklum Balas",checks:["Buka kad perbandingan dan semak skor inti & asasnya","Tapis produk dengan carian dan cip kategori","Tukar bahasa/mata wang dengan 🌐 dan tema dengan butang matahari/bulan","Tambah sebut harga di Import melalui pautan atau manual","Semak contoh pautan laman popular","Semak kuantiti, penghantaran dan caj 10% di Troli","Buat pembayaran demo dan cari di Pesanan Saya","Hantar maklum balas dengan butang 💬"]});
 PARTNER.zh=Object.assign({},PARTNER.en,{tbT:"🧪 合作伙伴测试中 — 网站尚未完成",tbB:"结账为演示：不会产生真实扣款、订单或配送。请试用并通过 💬 按钮发送反馈。",partner:"合作伙伴测试",checkT:"测试清单",checkS:"逐项试用并打勾。勾选状态保存在此设备上。",done:"完成",faqT:"常见问题",legalT:"条款 · 隐私",contact:"联系：",fb:"反馈",fbT:"💬 发送反馈",checks:["打开比较卡，查看本质分数及其依据","用搜索和分类标签筛选商品","用 🌐 切换语言/货币，用太阳/月亮按钮切换主题","在导入中通过链接或手动输入添加报价","查看常用网站示例链接","在购物车核对数量、运费和 10% 手续费合计","完成演示结账并在我的订单中查看","用 💬 按钮发送反馈"]});
@@ -572,7 +604,11 @@ function saveFeedback(){
 /* ---------- state ---------- */
 function detectLang(){var l=(navigator.language||"ko").slice(0,2);return I18N[l]?l:"en";}
 function detectCur(){var m=(navigator.language||"").match(/-([A-Z]{2})/);return (m&&REGION_CUR[m[1]])||"USD";}
-var state={lang:detectLang(),cur:detectCur(),theme:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light",tab:"compare",cat:"전체",q:"",cart:[],orders:[]};
+var savedSettings=storeGet("pickver_settings_v1",{});
+var state={lang:(I18N[savedSettings.lang]?savedSettings.lang:detectLang()),cur:(RATES[savedSettings.cur]?savedSettings.cur:detectCur()),theme:(savedSettings.theme==="dark"||savedSettings.theme==="light")?savedSettings.theme:((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"),tab:"compare",cat:"전체",q:"",cart:storeGet("pickver_cart_v1",[]),orders:storeGet("pickver_orders_v1",[])};
+if(!Array.isArray(state.cart))state.cart=[];
+if(!Array.isArray(state.orders))state.orders=[];
+function persist(){storeSet("pickver_cart_v1",state.cart);storeSet("pickver_orders_v1",state.orders);storeSet("pickver_settings_v1",{lang:state.lang,cur:state.cur,theme:state.theme});}
 function t(){return I18N[state.lang];}
 var homeCur=state.cur;
 function curOrder(){var all=Object.keys(RATES),first=homeCur,out=[first];if(first!=="USD")out.push("USD");all.forEach(function(c){if(out.indexOf(c)<0)out.push(c);});return out;}
@@ -584,6 +620,7 @@ function toast(msg){var el=document.getElementById("toast");el.textContent=msg;e
 
 /* ---------- render ---------- */
 function renderStatic(){
+  persist();
   var d=t();
   document.documentElement.lang=state.lang;
   document.documentElement.setAttribute("data-theme",state.theme);
@@ -609,6 +646,8 @@ function renderStatic(){
   document.getElementById("cartTitle").textContent=d.cart;
   document.getElementById("ordersTitle").textContent=d.orders;
   document.getElementById("foot").innerHTML=esc(d.foot)+' · <a href="mailto:hello@pickver.com">hello@pickver.com</a>';
+  document.getElementById("adminOpen").textContent=S().admin;
+  renderShipForm();
   document.getElementById("shLang").textContent=d.lang;
   document.getElementById("shCur").textContent=d.currency;
   Array.prototype.forEach.call(document.querySelectorAll(".backlabel"),function(el){el.textContent=d.close;});
@@ -624,8 +663,11 @@ function renderStatic(){
   renderExtra();renderB2B();
   renderChips();renderCards();renderTabs();renderCart();renderOrders();renderSheet();renderCurSelect();renderSites();
 }
+function visibleCats(){return CATS.filter(function(c){return c==="전체"||COMPARISONS.some(function(p){return p.cat===c;});});}
 function renderChips(){
-  document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" data-cat="'+esc(c)+'">'+esc(catLabel(c))+"</button>";}).join("");
+  var cats=visibleCats();
+  if(cats.indexOf(state.cat)<0)state.cat="전체";
+  document.getElementById("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(state.cat===c?" on":"")+'" data-cat="'+esc(c)+'">'+esc(catLabel(c))+"</button>";}).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){b.onclick=function(){state.cat=b.getAttribute("data-cat");renderChips();renderCards();};});
 }
 function renderCards(){
@@ -700,17 +742,27 @@ function renderCurSelect(){
   var sel=document.getElementById("fCur"),prev=sel.value||state.cur;
   sel.innerHTML=curOrder().map(function(c){return '<option value="'+c+'"'+(c===prev?" selected":"")+">"+c+"</option>";}).join("");
 }
+var SHOP={
+ko:{tax:"예상 세금 (추정 10%)",taxNote:"예상 세금은 상품가+배송비의 10%로 추정한 값입니다. 실제 관세·부가세는 통관 시 품목과 국가에 따라 달라질 수 있습니다.",shipT:"배송지 입력",shipSub:"주문 접수에 필요한 배송 정보를 입력해 주세요.",sName:"받는 분 이름",sCountry:"국가",sAddr:"주소",sPhone:"연락처 (전화 또는 이메일)",sCustoms:"개인통관고유부호 (선택)",shipNeed:"배송지 필수 항목(이름·국가·주소·연락처)을 입력해 주세요.",honest:"결제는 데모입니다. 주문은 이 기기에 저장되며, 이메일 전송 버튼을 눌러야 운영자에게 전달됩니다.",mailOrder:"이메일로 주문 보내기",copyOrder:"주문 요약 복사",copiedOrder:"주문 요약을 복사했어요",orderedToast:"주문이 이 기기에 저장됐어요. 이메일 전송 버튼을 눌러 운영자에게 보내세요.",admin:"관리자",adminT:"관리자",adminSub:"이 기기에 저장된 주문·피드백·B2B 문의만 표시됩니다. 다른 기기에서 접수된 내용은 보이지 않습니다.",adminOrders:"주문",adminFb:"피드백",adminB2b:"B2B 문의",adminEmpty:"아직 없어요.",shipTo:"배송지"},
+en:{tax:"Estimated tax (est. 10%)",taxNote:"Estimated tax is 10% of items + shipping. Actual duties and VAT may differ at customs depending on the item and country.",shipT:"Delivery address",shipSub:"Enter the delivery details needed for your order.",sName:"Recipient name",sCountry:"Country",sAddr:"Address",sPhone:"Contact (phone or email)",sCustoms:"Personal customs code (optional)",shipNeed:"Please fill in the required delivery fields (name, country, address, contact).",honest:"Checkout is a demo. Your order is saved on this device and reaches us only when you tap the email button.",mailOrder:"Email this order",copyOrder:"Copy order summary",copiedOrder:"Order summary copied",orderedToast:"Order saved on this device. Tap the email button to send it to us.",admin:"Admin",adminT:"Admin",adminSub:"Only orders, feedback, and B2B inquiries saved on this device are shown. Items from other devices are not visible here.",adminOrders:"Orders",adminFb:"Feedback",adminB2b:"B2B inquiries",adminEmpty:"Nothing yet.",shipTo:"Deliver to"},
+es:{tax:"Impuesto estimado (est. 10%)",taxNote:"El impuesto estimado es el 10% de productos + envío. Los aranceles e IVA reales pueden variar en aduana según el producto y el país.",shipT:"Dirección de entrega",shipSub:"Ingresa los datos de entrega para tu pedido.",sName:"Nombre del destinatario",sCountry:"País",sAddr:"Dirección",sPhone:"Contacto (teléfono o correo)",sCustoms:"Código aduanero personal (opcional)",shipNeed:"Completa los campos obligatorios de entrega (nombre, país, dirección, contacto).",honest:"El pago es una demo. Tu pedido se guarda en este dispositivo y solo nos llega cuando tocas el botón de correo.",mailOrder:"Enviar pedido por correo",copyOrder:"Copiar resumen",copiedOrder:"Resumen copiado",orderedToast:"Pedido guardado en este dispositivo. Toca el botón de correo para enviárnoslo.",admin:"Admin",adminT:"Admin",adminSub:"Solo se muestran pedidos, comentarios y consultas B2B guardados en este dispositivo.",adminOrders:"Pedidos",adminFb:"Comentarios",adminB2b:"Consultas B2B",adminEmpty:"Aún no hay nada.",shipTo:"Entregar a"},
+ms:{tax:"Cukai anggaran (anggaran 10%)",taxNote:"Cukai anggaran ialah 10% daripada item + penghantaran. Duti dan VAT sebenar mungkin berbeza semasa kastam mengikut item dan negara.",shipT:"Alamat penghantaran",shipSub:"Masukkan butiran penghantaran untuk pesanan anda.",sName:"Nama penerima",sCountry:"Negara",sAddr:"Alamat",sPhone:"Hubungi (telefon atau e-mel)",sCustoms:"Kod kastam peribadi (pilihan)",shipNeed:"Sila isi ruangan penghantaran wajib (nama, negara, alamat, hubungan).",honest:"Pembayaran adalah demo. Pesanan anda disimpan pada peranti ini dan hanya sampai kepada kami apabila anda menekan butang e-mel.",mailOrder:"E-mel pesanan ini",copyOrder:"Salin ringkasan pesanan",copiedOrder:"Ringkasan pesanan disalin",orderedToast:"Pesanan disimpan pada peranti ini. Tekan butang e-mel untuk menghantarnya kepada kami.",admin:"Admin",adminT:"Admin",adminSub:"Hanya pesanan, maklum balas dan pertanyaan B2B yang disimpan pada peranti ini dipaparkan.",adminOrders:"Pesanan",adminFb:"Maklum balas",adminB2b:"Pertanyaan B2B",adminEmpty:"Belum ada apa-apa.",shipTo:"Hantar ke"},
+zh:{tax:"预计税费（估算 10%）",taxNote:"预计税费为商品+运费的 10%。实际关税和增值税可能因商品和国家在清关时有所不同。",shipT:"收货地址",shipSub:"请输入订单所需的收货信息。",sName:"收件人姓名",sCountry:"国家",sAddr:"地址",sPhone:"联系方式（电话或邮箱）",sCustoms:"个人清关编号（选填）",shipNeed:"请填写必填收货信息（姓名、国家、地址、联系方式）。",honest:"结账为演示。订单保存在此设备上，只有点击邮件按钮才会发送给我们。",mailOrder:"通过邮件发送订单",copyOrder:"复制订单摘要",copiedOrder:"已复制订单摘要",orderedToast:"订单已保存在此设备上。点击邮件按钮发送给我们。",admin:"管理员",adminT:"管理员",adminSub:"仅显示保存在此设备上的订单、反馈和 B2B 咨询。",adminOrders:"订单",adminFb:"反馈",adminB2b:"B2B 咨询",adminEmpty:"暂无。",shipTo:"收货"},
+ja:{tax:"予想税金（推定10%）",taxNote:"予想税金は商品代金+送料の10%で推定しています。実際の関税・付加価値税は通関時に品目と国により異なる場合があります。",shipT:"配送先入力",shipSub:"注文に必要な配送情報を入力してください。",sName:"受取人名",sCountry:"国",sAddr:"住所",sPhone:"連絡先（電話またはメール）",sCustoms:"個人通関固有符号（任意）",shipNeed:"配送先の必須項目（名前・国・住所・連絡先）を入力してください。",honest:"決済はデモです。注文はこの端末に保存され、メール送信ボタンを押したときだけ運営者に届きます。",mailOrder:"メールで注文を送る",copyOrder:"注文概要をコピー",copiedOrder:"注文概要をコピーしました",orderedToast:"注文がこの端末に保存されました。メール送信ボタンを押して運営者に送ってください。",admin:"管理者",adminT:"管理者",adminSub:"この端末に保存された注文・フィードバック・B2B問い合わせのみ表示されます。",adminOrders:"注文",adminFb:"フィードバック",adminB2b:"B2B問い合わせ",adminEmpty:"まだありません。",shipTo:"配送先"}};
+function S(){return SHOP[state.lang]||SHOP.en;}
 function cartTotals(){
   var sub=state.cart.reduce(function(s,i){return s+i.priceKrw*i.qty;},0);
   var kg=state.cart.reduce(function(s,i){return s+i.weight*i.qty;},0);
   var ship=state.cart.length?Math.round(9000+kg*12000):0;
   var fee=Math.round(sub*0.10);
-  return{sub:sub,ship:ship,fee:fee,total:sub+ship+fee,kg:kg};
+  var tax=Math.round((sub+ship)*0.10);
+  return{sub:sub,ship:ship,fee:fee,tax:tax,total:sub+ship+fee+tax,kg:kg};
 }
 function renderCart(){
-  var d=t(),box=document.getElementById("cartList"),tot=document.getElementById("totals");
-  if(!state.cart.length){box.innerHTML='<p class="empty">'+esc(d.cartEmpty)+"</p>";tot.innerHTML="";tot.style.display="none";return;}
-  tot.style.display="";
+  persist();
+  var d=t(),box=document.getElementById("cartList"),tot=document.getElementById("totals"),shipBox=document.getElementById("shipBox");
+  if(!state.cart.length){box.innerHTML='<p class="empty">'+esc(d.cartEmpty)+"</p>";tot.innerHTML="";tot.style.display="none";if(shipBox)shipBox.style.display="none";return;}
+  tot.style.display="";if(shipBox)shipBox.style.display="";
   box.innerHTML=state.cart.map(function(it,i){
     return '<div class="cartitem">'+(it.img?'<img src="'+esc(it.img)+'" alt="">':"")
       +'<div class="grow"><b>'+esc(it.title)+'</b><div class="note">'+fmtKrw(it.priceKrw)+" · "+it.weight+"kg</div>"
@@ -721,26 +773,96 @@ function renderCart(){
   tot.innerHTML='<div class="line"><span>'+esc(d.sub)+"</span><span>"+fmtKrw(T.sub)+'</span></div>'
     +'<div class="line"><span>'+esc(d.ship)+" ("+T.kg.toFixed(1)+'kg)</span><span>'+fmtKrw(T.ship)+'</span></div>'
     +'<div class="line"><span>'+esc(d.fee)+"</span><span>"+fmtKrw(T.fee)+'</span></div>'
+    +'<div class="line"><span>'+esc(S().tax)+"</span><span>"+fmtKrw(T.tax)+'</span></div>'
+    +'<p class="note taxnote">'+esc(S().taxNote)+"</p>"
     +'<div class="grand"><span>'+esc(d.total)+"</span><span>"+fmtKrw(T.total)+"</span></div>"
-    +'<button class="btn yellow" id="payBtn">'+esc(d.pay)+'</button><p class="note" style="text-align:center">'+esc(d.payNote)+"</p>";
+    +'<button class="btn yellow" id="payBtn">'+esc(d.pay)+'</button><p class="note" style="text-align:center">'+esc(S().honest)+"</p>";
   Array.prototype.forEach.call(box.querySelectorAll("[data-del]"),function(b){b.onclick=function(){state.cart.splice(+b.getAttribute("data-del"),1);renderCart();renderTabs();};});
   Array.prototype.forEach.call(box.querySelectorAll("[data-q]"),function(b){b.onclick=function(){
     var p=b.getAttribute("data-q").split(":"),it=state.cart[+p[0]];
     it.qty=Math.max(1,it.qty+ +p[1]);renderCart();renderTabs();
   };});
-  document.getElementById("payBtn").onclick=function(){
-    var T2=cartTotals();
-    state.orders.unshift({id:"PV-"+Date.now().toString().slice(-8),items:state.cart.map(function(i){return i.title+" × "+i.qty;}),totalKrw:T2.total,at:new Date().toLocaleString(state.lang)});
-    state.cart=[];renderCart();renderOrders();renderTabs();toast(t().ordered);go("orders");
-  };
+  document.getElementById("payBtn").onclick=placeOrder;
+}
+function renderShipForm(){
+  var box=document.getElementById("shipBox");if(!box)return;
+  var prev={},saved=storeGet("pickver_ship_v1",{});
+  ["sName","sCountry","sAddr","sPhone","sCustoms"].forEach(function(id){var el=document.getElementById(id);prev[id]=el?el.value:"";});
+  var v=function(id,key){return prev[id]||saved[key]||"";};
+  var x=S();
+  box.innerHTML='<div class="form" style="margin-top:14px"><h2 style="font-size:18px">'+esc(x.shipT)+'</h2><p class="sub">'+esc(x.shipSub)+"</p>"
+    +'<label for="sName">'+esc(x.sName)+'</label><input class="field" id="sName" autocomplete="name" value="'+esc(v("sName","name"))+'">'
+    +'<label for="sCountry">'+esc(x.sCountry)+'</label><input class="field" id="sCountry" autocomplete="country-name" value="'+esc(v("sCountry","country"))+'">'
+    +'<label for="sAddr">'+esc(x.sAddr)+'</label><input class="field" id="sAddr" autocomplete="street-address" value="'+esc(v("sAddr","addr"))+'">'
+    +'<label for="sPhone">'+esc(x.sPhone)+'</label><input class="field" id="sPhone" autocomplete="tel" value="'+esc(v("sPhone","phone"))+'">'
+    +'<label for="sCustoms">'+esc(x.sCustoms)+'</label><input class="field" id="sCustoms" value="'+esc(v("sCustoms","customs"))+'">'
+    +'<p class="note" style="margin-top:12px">'+esc(x.honest)+"</p></div>";
+  box.style.display=state.cart.length?"":"none";
+}
+function placeOrder(){
+  var ids=["sName","sCountry","sAddr","sPhone"],vals={};
+  for(var k=0;k<ids.length;k++){
+    var el=document.getElementById(ids[k]);
+    vals[ids[k]]=el?el.value.trim():"";
+    if(!vals[ids[k]]){toast(S().shipNeed);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.focus({preventScroll:true});}return;}
+  }
+  var ship={name:vals.sName,country:vals.sCountry,addr:vals.sAddr,phone:vals.sPhone,customs:(document.getElementById("sCustoms")||{}).value?document.getElementById("sCustoms").value.trim():""};
+  storeSet("pickver_ship_v1",ship);
+  var T=cartTotals();
+  state.orders.unshift({id:"PV-"+Date.now().toString().slice(-8),
+    items:state.cart.map(function(i){return i.title+" × "+i.qty;}),
+    subKrw:T.sub,shipKrw:T.ship,feeKrw:T.fee,taxKrw:T.tax,totalKrw:T.total,
+    ship:ship,at:new Date().toLocaleString(state.lang),atIso:new Date().toISOString()});
+  state.cart=[];persist();renderCart();renderOrders();renderTabs();toast(S().orderedToast);go("orders");
+}
+function orderText(o){
+  var d=t(),x=S(),lines=["[Pickver "+d.orders+"] "+o.id+" · "+(o.at||"")];
+  (o.items||[]).forEach(function(it){lines.push("- "+it);});
+  if(o.subKrw!=null){
+    lines.push(d.sub+": ₩"+o.subKrw.toLocaleString());
+    lines.push(d.ship+": ₩"+o.shipKrw.toLocaleString());
+    lines.push(d.fee+": ₩"+o.feeKrw.toLocaleString());
+    lines.push(x.tax+": ₩"+o.taxKrw.toLocaleString());
+  }
+  lines.push(d.total+": ₩"+(o.totalKrw||0).toLocaleString()+" ("+fmtKrw(o.totalKrw||0)+")");
+  if(o.ship){
+    lines.push(x.shipTo+": "+o.ship.name+" / "+o.ship.country);
+    lines.push(o.ship.addr);
+    lines.push(o.ship.phone+(o.ship.customs?" / "+x.sCustoms+": "+o.ship.customs:""));
+  }
+  return lines.join("\n");
+}
+function renderAdmin(){
+  var x=S();
+  document.getElementById("adminTitle").textContent=x.adminT;
+  document.getElementById("adminSub").textContent=x.adminSub;
+  var fb=storeGet("pickver_feedback_v1",[]),b2b=storeGet("pickver_b2b_v1",[]);
+  function sec(title,list,fmtFn){
+    var h='<h3 class="adminsec">'+esc(title)+" ("+list.length+")</h3>";
+    if(!list.length)return h+'<p class="note">'+esc(x.adminEmpty)+"</p>";
+    return h+list.map(fmtFn).join("");
+  }
+  document.getElementById("adminBody").innerHTML=
+    sec(x.adminOrders,state.orders,function(o){return '<div class="adminitem">'+esc(orderText(o))+"</div>";})
+    +sec(x.adminFb,fb.slice().reverse(),function(f){return '<div class="adminitem"><span class="at">'+esc(f.at||"")+"</span>"+esc(f.text||"")+"</div>";})
+    +sec(x.adminB2b,b2b.slice().reverse(),function(f){return '<div class="adminitem"><span class="at">'+esc(f.at||"")+"</span>"+esc(f.text||"")+"</div>";});
 }
 function renderOrders(){
-  var d=t(),box=document.getElementById("orderList");
+  persist();
+  var d=t(),x=S(),box=document.getElementById("orderList");
   if(!state.orders.length){box.innerHTML='<p class="empty">'+esc(d.ordersEmpty)+"</p>";return;}
-  box.innerHTML=state.orders.map(function(o){
-    return '<div class="cartitem"><div class="grow"><b>'+esc(o.id)+'</b> <span class="note">'+esc(o.at)+'</span><div class="note">'
-      +o.items.map(esc).join("<br>")+'</div></div><b>'+fmtKrw(o.totalKrw)+"</b></div>";
-  }).join("");
+  box.innerHTML=state.orders.map(function(o,i){
+    var shipLine=o.ship?'<div class="note">'+esc(x.shipTo)+": "+esc(o.ship.name)+" · "+esc(o.ship.country)+" · "+esc(o.ship.addr)+"</div>":"";
+    var mail="mailto:hello@pickver.com?subject="+encodeURIComponent("[Pickver] "+o.id)+"&body="+encodeURIComponent(orderText(o));
+    return '<div class="cartitem" style="align-items:flex-start"><div class="grow"><b>'+esc(o.id)+'</b> <span class="note">'+esc(o.at)+'</span><div class="note">'
+      +(o.items||[]).map(esc).join("<br>")+"</div>"+shipLine
+      +'<div class="orderactions"><a class="btn" href="'+esc(mail)+'">'+esc(x.mailOrder)+'</a>'
+      +'<button type="button" class="btn ghost" data-copy-order="'+i+'">'+esc(x.copyOrder)+"</button></div></div>"
+      +"<b>"+fmtKrw(o.totalKrw)+"</b></div>";
+  }).join("")+'<p class="note" style="text-align:center">'+esc(x.honest)+"</p>";
+  Array.prototype.forEach.call(box.querySelectorAll("[data-copy-order]"),function(b){b.onclick=function(){
+    copyText(orderText(state.orders[+b.getAttribute("data-copy-order")]));toast(S().copiedOrder);
+  };});
 }
 function renderSheet(){
   var langSel=document.getElementById("langSel"),curSel=document.getElementById("curSel");
@@ -772,7 +894,7 @@ function closeGlobePanel(){document.getElementById("sheetWrap").classList.remove
 Array.prototype.forEach.call(document.querySelectorAll("[data-close-wrap]"),function(b){b.onclick=function(){if(b.getAttribute("data-close-wrap")==="sheetWrap"){closeGlobePanel();}else{document.getElementById(b.getAttribute("data-close-wrap")).classList.remove("on");}};});
 document.getElementById("globeBtn").onclick=function(){document.getElementById("sheetWrap").classList.add("on");this.setAttribute("aria-expanded","true");};
 document.getElementById("sheetWrap").addEventListener("click",function(e){if(e.target===this)closeGlobePanel();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeGlobePanel();["detailWrap","chatWrap","fbWrap"].forEach(function(id){document.getElementById(id).classList.remove("on");});}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeGlobePanel();["detailWrap","chatWrap","fbWrap","adminWrap"].forEach(function(id){document.getElementById(id).classList.remove("on");});}});
 document.getElementById("search").addEventListener("input",function(){state.q=this.value;renderCards();});
 Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){go(b.getAttribute("data-go"));};});
 document.getElementById("fetchBtn").onclick=function(){
@@ -796,6 +918,8 @@ document.getElementById("importForm").addEventListener("submit",function(e){
 });
 document.getElementById("tbClose").onclick=function(){document.getElementById("testBanner").style.display="none";};
 document.getElementById("fbOpen").onclick=function(){var w=document.getElementById("fbWrap");w.classList.add("on");w.querySelector(".sheet").scrollTop=0;};
+document.getElementById("adminOpen").onclick=function(){renderAdmin();var w=document.getElementById("adminWrap");w.classList.add("on");w.querySelector(".sheet").scrollTop=0;};
+document.getElementById("adminWrap").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
 document.getElementById("fbWrap").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
 document.getElementById("detailWrap").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on");});
 ["fbName","fbType","fbMsg"].forEach(function(id){
@@ -814,11 +938,11 @@ document.getElementById("fbCopy").onclick=function(){
 /* ---------- 가성비 추천 · 챗봇 · 도매/B2B ---------- */
 var EXTRA={
 ko:{ucT:"🔗 링크 넣으면 더 가성비 있는 제품 찾아드려요",ucS:"사려는 상품 링크를 붙여넣어 보세요. 같은 본질의 더 싼 대안이 있으면 바로 추천합니다.",ucBtn:"가성비 찾기",fetchNote:"링크에서 상품명을 추정했어요. 가격까지 입력하면 더 싼 대안과 비교해 드립니다.",recoT:"💡 더 가성비 있는 제품이 있어요",recoSave:function(pct,amt){return "입력하신 가격보다 약 "+pct+"% 저렴해요 ("+amt+" 절약)";},recoNoPrice:"같은 본질 카테고리의 가성비 픽이에요. 가격을 입력하면 절약 금액까지 계산해 드립니다.",recoGood:"✅ 입력하신 가격이 이미 가성비 픽보다 저렴해요. 그대로 담으셔도 좋아요.",recoNone:"아직 같은 상품의 비교 데이터가 없어요. 대신 지금 인기 있는 가성비 픽을 보여드릴게요.",recoAdd:"이걸로 담기",score:"본질 점수",
-chatBtn:"제품 찾기",chatT:"🤖 제품 찾기 챗봇",chatHi:"안녕하세요! 어떤 제품을 찾으세요? 예산·용도까지 편하게 말씀해 주세요. 예: “비 와도 안 젖는 따뜻한 패딩, 10만원 이하”, “노트북 넣고 출근할 가벼운 가방”처럼요.",chatPh:"찾는 제품을 입력하세요",send:"보내기",quick:["비 와도 안 젖는 따뜻한 패딩, 10만원 이하","하루 종일 걸어도 발 안 아픈 운동화","노트북 넣고 출근할 가벼운 가방","바퀴 부드럽고 가벼운 기내용 캐리어","오래가는 향수, 5만원 이하","자외선 차단 확실한 가벼운 선글라스","배터리 교체 없이 오래 쓰는 시계","물 안 새고 보온 오래가는 텀블러"],chatFound:"이 가성비 픽을 추천해요. 본질 점수와 가격을 확인해 보세요.",chatNone:function(q){return "“"+q+"” 비교 데이터는 아직 없어요. 아래 쇼핑몰 검색 결과에서 링크를 복사해 가져오기 탭에 넣으면 견적과 가성비 대안을 확인해 드릴게요.";},searchOn:function(site){return site+"에서 검색 결과 보기";},addCart:"장바구니 담기"},
+chatBtn:"제품 찾기",chatT:"🤖 제품 찾기 챗봇",chatHi:"안녕하세요! 어떤 제품을 찾으세요? 예산·용도까지 편하게 말씀해 주세요. 예: “비 와도 안 젖는 따뜻한 패딩, 10만원 이하”, “노트북 넣고 출근할 가벼운 가방”처럼요.",chatPh:"찾는 제품을 입력하세요",send:"보내기",quick:["비 와도 안 젖는 따뜻한 패딩, 10만원 이하","캐시미어 코트 대신 입을 울 롱코트","노트북 넣고 출근할 가벼운 가방","열 보존 잘되는 주철 냄비","자외선 차단 확실한 가벼운 선글라스","배터리 교체 없이 오래 쓰는 시계"],chatFound:"이 가성비 픽을 추천해요. 본질 점수와 가격을 확인해 보세요.",chatNone:function(q){return "“"+q+"” 비교 데이터는 아직 없어요. 아래 쇼핑몰 검색 결과에서 링크를 복사해 가져오기 탭에 넣으면 견적과 가성비 대안을 확인해 드릴게요.";},searchOn:function(site){return site+"에서 검색 결과 보기";},addCart:"장바구니 담기"},
 en:{ucT:"🔗 Paste a link — we'll find a better-value alternative",ucS:"Paste the product link you're about to buy. If a cheaper pick with the same essence exists, we'll recommend it right away.",ucBtn:"Find better value",fetchNote:"We guessed the name from the link. Add the price and we'll compare it with cheaper alternatives.",recoT:"💡 There's a better-value pick",recoSave:function(pct,amt){return "About "+pct+"% cheaper than your price (save "+amt+")";},recoNoPrice:"Our value pick in the same essence category. Enter the price to see exactly how much you'd save.",recoGood:"✅ Your price is already cheaper than our value pick. Go ahead and add it.",recoNone:"We don't have comparison data for this item yet. Here are popular value picks instead.",recoAdd:"Add this instead",score:"Essence score",
-chatBtn:"Finder",chatT:"🤖 Product Finder",chatHi:"Hi! What are you looking for? Feel free to add your budget and use case — e.g. “a warm down jacket that stays dry in rain, under $70” or “a light bag for commuting with a laptop”.",chatPh:"Type a product you're looking for",send:"Send",quick:["Warm down jacket that stays dry in rain, under $70","Sneakers that don't hurt after walking all day","Light bag for commuting with a laptop","Carry-on suitcase with smooth wheels, lightweight","Long-lasting perfume, under $35","Lightweight sunglasses with real UV protection","Watch that runs for years without a battery change","Leak-proof tumbler that keeps drinks hot for hours"],chatFound:"Here's our value pick — check its essence score and price.",chatNone:function(q){return "We don't have comparison data for “"+q+"” yet. Copy a link from the search results below into the Import tab and we'll quote it and check for better-value alternatives.";},searchOn:function(site){return "See search results on "+site;},addCart:"Add to cart"},
+chatBtn:"Finder",chatT:"🤖 Product Finder",chatHi:"Hi! What are you looking for? Feel free to add your budget and use case — e.g. “a warm down jacket that stays dry in rain, under $70” or “a light bag for commuting with a laptop”.",chatPh:"Type a product you're looking for",send:"Send",quick:["Warm down jacket that stays dry in rain, under $70","Wool long coat instead of a cashmere coat","Light tote bag for commuting with a laptop","Cast iron pot with great heat retention","Lightweight wayfarer sunglasses with real UV protection","Watch that runs for years without a battery change"],chatFound:"Here's our value pick — check its essence score and price.",chatNone:function(q){return "We don't have comparison data for “"+q+"” yet. Copy a link from the search results below into the Import tab and we'll quote it and check for better-value alternatives.";},searchOn:function(site){return "See search results on "+site;},addCart:"Add to cart"},
 es:{ucT:"🔗 Pega un enlace y buscamos una alternativa con mejor valor",ucS:"Pega el enlace del producto que vas a comprar. Si existe una opción más barata con la misma esencia, te la recomendamos al instante.",ucBtn:"Buscar mejor valor",fetchNote:"Estimamos el nombre desde el enlace. Añade el precio y lo compararemos con alternativas más baratas.",recoT:"💡 Hay una opción con mejor valor",recoSave:function(pct,amt){return "Aprox. "+pct+"% más barato que tu precio (ahorras "+amt+")";},recoNoPrice:"Nuestra opción económica en la misma categoría. Ingresa el precio para ver cuánto ahorrarías.",recoGood:"✅ Tu precio ya es más barato que nuestra opción económica. Añádelo con confianza.",recoNone:"Aún no tenemos datos de comparación para este producto. Aquí tienes opciones populares con buen valor.",recoAdd:"Añadir esta opción",score:"Puntuación esencial",
-chatBtn:"Buscar",chatT:"🤖 Buscador de productos",chatHi:"¡Hola! ¿Qué estás buscando? Cuéntanos tu presupuesto y para qué lo usarás: por ejemplo, “una chaqueta de pluma abrigada que no se moje con la lluvia, por menos de 70 USD” o “un bolso ligero para ir a trabajar con la laptop”.",chatPh:"Escribe el producto que buscas",send:"Enviar",quick:["Chaqueta de pluma abrigada que no se moje con la lluvia, menos de 70 USD","Zapatillas cómodas para caminar todo el día sin dolor","Bolso ligero para ir a trabajar con la laptop","Maleta de cabina ligera con ruedas suaves","Perfume duradero, menos de 35 USD","Gafas de sol ligeras con protección UV real","Reloj que dure años sin cambiar la batería","Termo que no gotee y mantenga el calor por horas"],chatFound:"Te recomendamos esta opción económica. Revisa su puntuación y precio.",chatNone:function(q){return "Aún no tenemos datos de comparación para “"+q+"”. Copia un enlace de los resultados siguientes en la pestaña Importar y te cotizaremos y buscaremos alternativas con mejor valor.";},searchOn:function(site){return "Ver resultados en "+site;},addCart:"Añadir al carrito"}
+chatBtn:"Buscar",chatT:"🤖 Buscador de productos",chatHi:"¡Hola! ¿Qué estás buscando? Cuéntanos tu presupuesto y para qué lo usarás: por ejemplo, “una chaqueta de pluma abrigada que no se moje con la lluvia, por menos de 70 USD” o “un bolso ligero para ir a trabajar con la laptop”.",chatPh:"Escribe el producto que buscas",send:"Enviar",quick:["Chaqueta de pluma abrigada que no se moje con la lluvia, menos de 70 USD","Abrigo largo de lana en vez de uno de cachemira","Bolso tote ligero para ir a trabajar con la laptop","Olla de hierro fundido que conserve el calor","Gafas de sol wayfarer ligeras con protección UV real","Reloj que dure años sin cambiar la batería"],chatFound:"Te recomendamos esta opción económica. Revisa su puntuación y precio.",chatNone:function(q){return "Aún no tenemos datos de comparación para “"+q+"”. Copia un enlace de los resultados siguientes en la pestaña Importar y te cotizaremos y buscaremos alternativas con mejor valor.";},searchOn:function(site){return "Ver resultados en "+site;},addCart:"Añadir al carrito"}
 };
 function X(){return EXTRA[state.lang]||EXTRA.en;}
 function matchProduct(text){
@@ -1002,12 +1126,14 @@ document.getElementById("chatForm").addEventListener("submit",function(e){
   document.getElementById(id).addEventListener("input",updateB2BMail);
 });
 document.getElementById("b2bForm").addEventListener("submit",function(e){e.preventDefault();});
+function saveB2B(){var list=storeGet("pickver_b2b_v1",[]);list.push({at:new Date().toISOString(),text:b2bText()});storeSet("pickver_b2b_v1",list);}
 document.getElementById("b2bMail").addEventListener("click",function(e){
-  if(!document.getElementById("bProduct").value.trim()){e.preventDefault();toast(B().need);}
+  if(!document.getElementById("bProduct").value.trim()){e.preventDefault();toast(B().need);return;}
+  saveB2B();
 });
 document.getElementById("b2bCopy").onclick=function(){
   if(!document.getElementById("bProduct").value.trim()){toast(B().need);return;}
-  copyText(b2bText());toast(B().copied);
+  copyText(b2bText());saveB2B();toast(B().copied);
 };
 
 /* 오버레이(챗봇·피드백·설정)가 열리면 떠 있는 버튼 숨김 */
