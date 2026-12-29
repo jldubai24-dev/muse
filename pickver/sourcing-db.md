@@ -1,7 +1,7 @@
 # Pickver 소싱·한국행 배송비 누적 DB (sourcing-db.md)
 
-> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.3 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
-> **대상:** 제품 73종 — Pickver 비교 26행 + 한국행 직구 후보 8종 = 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · **태국→두바이 T 14종(T-01~T-14)** · **미국 직배송 U 13종(U-01~U-13)** · 배송처 63곳(한국행 29 + K-제품 11 + 태국→UAE 13 + 미국 10) · 제휴 13종 · EMS 요금 · 한국 통관 규칙 · K-제품 소싱(10장) · 태국→두바이(11장) · 미국 직배송(12장)
+> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.4 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
+> **대상:** 제품 75종 — Pickver 비교 26행 + 한국행 직구 후보 8종 = 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · **태국→두바이 T 14종(T-01~T-14)** · **미국 직배송 U 14종(U-01~U-14)** · **일본 직배송 J 1종(J-01)** · 배송처 65곳(한국행 29 + K-제품 11 + 태국→UAE 13 + 미국 10 + 일본·RingConn 2) · 제휴 13종 · EMS 요금 · 한국 통관 규칙 · K-제품 소싱(10장) · 태국→두바이(11장) · 미국 직배송(12장) · 일본 직배송(13장)
 > **사용 원칙:** 가격·배송비·프로모션은 수시 변동. **결제 직전 재확인 필수.** 확인 못 한 값은 `미확인`으로 표시. 제휴 신청은 Lee 승인 후.
 
 ---
@@ -12,6 +12,7 @@
 
 | 날짜 | 버전 | 유형 | 대상 ID | 변경 내용 | 출처 |
 |---|---|---|---|---|---|
+| 2026-12-29 | v1.4.4 | new | J-01 · U-14 · S-64 · S-65 · `jp_outbound` | **조건부 고부가가치 상품 2종 추가** — ① **일본관 J-01 Sony WF-1000XM6 무선 노이즈캔슬링 이어폰 (블랙, WF1000XM6 BZ)** — Amazon JP `B0GL7VS33K` ¥35,640(KRW 293,159, 한국 무료직배송), 도착 **₩322,475**(관세 0% + 부가세 10% ₩29,316), 국내 최저 ₩358,940 대비 **10.2% 절감** · 일본 내수(국내 KC·A/S 없음)·전파법 자가사용 1대 면제 · `status: conditional_candidate` · ② **미국관 U-14 RingConn Gen 3 스마트링** — RingConn 공식몰 $309(정가 $349, 홀리데이 세일 ~2027-01-03) + 한국 배송 $15 = 총 $324 ≈ **₩433,668**(DDP 가정), 국내 최저(관부가세 포함 표기) ₩462,400 대비 **6.2% 절감** · 부가세 사후부과 시 ₩477,034(-3.2%)·DDP 불확실 · `status: conditional_candidate` · ③ 신규 판매처 S-64 Amazon JP · S-65 RingConn 공식몰 ④ `jp_outbound` 섹션 신설 | `outputs/pickver-highvalue-3-verification.md` (HC-01·HC-03, 2026-12-29) |
 | 2026-12-29 | v1.4.3 | schema | `ops_rules.min_value_curation_rule` | **최소 가치 큐레이션 규칙 추가 — '해외배송해서라도 살 가치가 있는가'** — 해외배송비(2~3만 원)를 내고도 살 만한 고부가가치·대표 제품만 B2C 메인·국가관 노출. 양말·화장지·기본 티셔츠·저가 식품(차 잎·커피스틱)·캐릭터 키링·접이식 쇼핑백·합배송 필러·현지 드럭스토어 저가품은 B2C 메인 비노출 → **B2B(대량·MOQ) 영역으로만 분리 취급**. 2026-12-29 메인 제외 9종: 무신사 크루 삭스 7팩·카카오프렌즈 인형 키링·Safi 모이스처라이저 젤·BOH 차 잎·OldTown 화이트커피·NaRaYa 접이식 쇼핑백·ASUS ROG 키스위치·Coolmate 스포츠 티셔츠·베트남 핀 커피 필터 | Lee 지시 2026-12-29 ('양말같은걸 해외배송해서 사고싶겠어? 좋은제품을 넣자 메인페이지인데' · 'B2B 같이 대량구매면 모를까') |
 | 2026-12-29 | v1.4.2 | schema | `ops_rules.curation_criteria_ai_era` | **AI 시대 상품 조사 7대 기준 확정 (Muse·ChatGPT·피클 공통)** — ① 사람들이 AI에 자주 물어보지만 구매 실행이 어려운 상품 ② 국가 간 가격 차이가 큰 상품 ③ 현지에서 구하기 어려운 상품 ④ 해외에서 품질 평가가 높지만 국내 인지도가 낮은 상품 ⑤ AI가 추천했지만 실제 배송이나 구매 조건이 복잡한 상품 ⑥ 기존 제품보다 훨씬 저렴한 대체품 ⑦ 여러 제품을 묶어서 사면 배송비까지 절약되는 상품 | Lee 지시 2026-12-29 ('5. 지금부터 상품 조사도 바꿔야 합니다') |
 | 2026-12-29 | v1.4.1 | new | U-13 · `link_visibility_policy` | **미국 직배송 12→13종: U-13 TYMO RING 헤어 스트레이트닝 브러시(HC100·5단계 온도)** — Amazon US $47.99(정가 $59.99) ≈ ₩64,259, 에누리 최저 ₩83,700 대비 **-23.2%**($49↑ 무료배송 묶음 시)·공식몰 ₩107,500 대비 -40%, Consumer Reports 'Best Deals Under $50' 추천, 100-240V 프리볼트(돼지코 필요) / **`ops_rules.link_visibility_policy` 하이브리드 정책 추가**(public_affiliate vs admin_only_proxy) | Amazon US B07MMQ4BZH · Consumer Reports · 에누리 2026-12-29 |
@@ -660,13 +661,13 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 
 ---
 
-## 12. 미국(US) 가성비 직배송 상품 (`us_outbound`, v1.4.1, 2026-12-29)
+## 12. 미국(US) 가성비 직배송 상품 (`us_outbound`, v1.4.4, 2026-12-29)
 
 **환율**: 1 USD = ₩1,339 (camelcamelcamel 12-29 환산) · 관세청 과세환율 ₩1,338.48 (12-27~01-02).
 **원칙**: `automation_level: "auto_direct"` — 온라인 주문만으로 결제→발송→트래킹이 끝나는 직배송만 1차 노출. iHerb(S-02)·Amazon US(S-01) 중심 + 신규 판매처 S-54~S-58.
 **통관**: 미국발 일반 물품 목록통관 **$200** 면세 / 건강기능식품·식품·기능성 화장품·전자(방통기자재) 등 수입신고 품목은 **$150**(건기식 총 6병). 한도 초과 시 초과분이 아니라 전체 과세(관세+부가세 10%).
 
-### 12.1 요약 표 (U-01~U-13)
+### 12.1 요약 표 (U-01~U-14)
 
 | ID | 상품 | 카테고리 | 판매처 | 미국가(USD·확인일) | 도착가(KRW, 관부가세 포함) | 국내 최저가(KRW) | 절감률 | 한국 직배송·배송비 | 면세 한도·처리 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -683,6 +684,7 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 | U-11 | **New Balance Made in USA 990v6** | 패션·아웃도어 | Amazon US (S-01) | **$157.17** (12-27; 평균 $195.74) | ₩219,810~223,842 | ₩289,000 (뉴발란스 코리아 공식) | **-23.9%** | ✅ AmazonGlobal — Expedited $6.99~ + 중량 | $200 이하 면세(신발) · DDP |
 | U-12 | **Anker 737 Power Bank 24,000mAh 140W** | 전자·소형가전 | Amazon US (S-01) | **$109.99** (10% 쿠폰 $98.99) | ₩156,636 (쿠폰 ₩141,907) | ₩232,560 (에누리 최저, 12-29) | **-32.6%** | ⚠ 확인 필요 — 리튬이온 88.8Wh로 국제배송 제한 가능(결제 창 확인) | $200 면세 · DDP |
 | U-13 | **TYMO RING 헤어 스트레이트닝 브러시 (HC100 / 5단계 온도)** | 뷰티·헤어스타일링 | Amazon US (S-01) | **$47.99** (정가 $59.99, 20%↓ · Consumer Reports 추천) | 단품 ₩73,618 / $49 묶음 ₩64,259 | ₩83,700 (에누리 최저, 12-29) · 공식몰 ₩107,500~119,500 | **-23.2%** (묶음) / 단품 -12.0% / 공식몰 대비 -40.2% | ✅ AmazonGlobal — Expedited $6.99~ / 적격 $49↑ 무료($1.01 추가 시) | $200 면세 · DDP · 100-240V 프리볼트(미국 플러그→돼지코 필요) |
+| U-14 | **RingConn Gen 3 스마트링 (수면·혈관 건강 추적)** | 전자·웨어러블 | RingConn 공식몰 (S-65) | **$309** (정가 $349, 홀리데이 세일 ~2027-01-03 · 브러시드 2색 $329) + $15 배송 = **$324** | **₩433,668** (DDP 가정) / 부가세 사후부과 시 ₩477,034 | ₩462,400 (G마켓 오션로지스틱스, 관부가세 포함 표기, 12-29) · NAVER 최저 ₩440,700(관부가세 별도) | **6.2%** (DDP) / -3.2% (부가세 부과 시) | ✅ 공식몰 체크아웃 '대한민국'·일반 배송 $15 · 홍콩 창고 4–6영업일 · PCC 입력란 있음 | $150 초과 수입신고 · 관세 0%(8517.62 추정)+부가세 10% · DDP 불확실(배송정책 문구뿐) · 국내 정식 미출시·KC/A/S 없음 |
 
 ### 12.2 상품별 메모
 
@@ -699,6 +701,7 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 - **U-11 New Balance 990v6** — $157.17(12-27, 94일 29회 변동·최저 $137.55·평균 $195.74). 도착 ₩219,810~223,842로 공식몰 ₩289,000 대비 -23.9%. 미국판 → 국내 A/S 제한, 사이즈·색상별 가격·재고 차이 큼.
 - **U-12 Anker 737 Power Bank** — $109.99(10% 쿠폰 $98.99). 국내 최저 ₩232,560 대비 -32.6%. **리튬이온 88.8Wh 내장 — AmazonGlobal 국제배송 제한(hazmat) 가능 → 결제 화면에서 South Korea 배송 확인 후 노출. 불가 시 1차 노출 제외**(`automation_level: auto_direct_check_required`).
 - **U-13 TYMO RING 헤어 스트레이트닝 브러시** — Amazon $47.99(정가 $59.99·20%↓, Amazon 판매·TYMO US 배송, 4.3점·리뷰 86,241, 10K+ bought in past month). **Consumer Reports 'Best Deals Under $50' 추천**(Tymo Ring vs Drybar 비교). 에누리 최저 ₩83,700 대비 단품 도착 ₩73,618($47.99+$6.99, -12.0%)로 이득이 적고, **$49 무료배송 문턱에 $1.01만 더 채우면 ₩64,259(-23.2%, 공식몰 ₩107,500 대비 -40.2%)**. 100-240V 프리볼트지만 **미국 플러그 → 한국 돼지코(플러그 어댑터) 필요**. 배터리 없는 유선 제품이라 국제배송 제한 없음. 5단계 온도(266~410℉)·20초 예열·30분 자동 꺼짐·360° 회전 코드, 0.33kg.
+- **U-14 RingConn Gen 3 스마트링** — RingConn 공식몰 $309.00(정가 $349, 1/3까지 홀리데이 세일 · Future Silver·Royal Gold·Matte Black $309 / Brushed Silver·Brushed Rose Gold $329·정가 $369 · 55개 변형 전부 재고) + 한국 정액 배송 $15 = 체크아웃 **$324.00 ≈ ₩433,668**(DDP 가정, 세금 줄 없음). 국내 최저(관부가세 포함 표기) ₩462,400 대비 **6.2% 절감** · 부가세 10%가 사후 부과되면 **₩477,034(-3.2% 역마진)** · 정가 복귀 시($349+$15=$364) ₩487,207(-5.3%). **국내 정식 유통·KC·A/S 없음**, 전파법 자가사용 1대 면제, 내장 리튬배터리 13–16.5mAh(UN3481). DDP 여부는 배송정책 문구('대부분의 경우 RingConn 부담')뿐 — 체크아웃 무표시.
 
 ### 12.3 신규 미국 판매처 (S-54~S-63)
 
@@ -741,10 +744,39 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 - iHerb 상품 페이지: https://kr.iherb.com/pr/youtheory-collagen-290-tablets/59088 · .../california-gold-nutrition-antarctic-krill-oil-...-500-mg-120-fish-gelatin-softgels/71630 · .../california-gold-nutrition-probiotics-...-10-strain-blend-25-billion-cfu-60-veggie-capsules/95327 · .../enzymedica-digest-basic-180-capsules/52046 · .../eucerin-advanced-repair-cream-dry-to-very-dry-skin-fragrance-free-16-oz-454-g/96829 · .../mielle-scalp-hair-strengthening-oil-rosemary-mint-2-fl-oz-59-ml/110487
 - VitaPrice (아이허브 vs 쿠팡): https://vitaprice.net/ (2026-12-29)
 - Amazon: https://www.amazon.com/dp/B00TTD9BRC (CeraVe) · .../dp/B0FK19911W (Owala) · .../dp/B0G67239QQ (YETI) · .../dp/B08Q3JZWD8 (Carhartt) · .../dp/B09VPHVT2Z (Anker 737) · https://www.amazon.com/dp/B07MMQ4BZH (TYMO RING, $47.99·정가 $59.99)
+- RingConn: https://ringconn.com/ko/products/ringconn-gen-3 · https://ringconn.com/products/ringconn-gen-3.js · https://ringconn.com/ko/pages/shipping-policy · https://ringconn.com/ko/pages/support-gen-3 · G마켓 https://item.gmarket.co.kr/Item?goodsCode=4918717836 (₩462,400 관부가세 포함) · https://item.gmarket.co.kr/Item?goodsCode=4914617391 (₩456,380) · NAVER 가격비교 RingConn Gen 3 (2026-12-29)
 - Consumer Reports — Best Deals Under $50 · Tymo Ring vs Drybar Face-Off (2026-12-29 확인) · 에누리 TYMO RING 최저 ₩83,700 · 티모코리아 공식몰 ₩107,500~119,500 (2026-12-29)
 - camelcamelcamel.co.kr: /product/B0G67239QQ · /product/B0DNGB9JGB · /product/B0GLFP7T57
 - 국내가: 에누리 https://price.enuri.com/catalog/148892676 (CeraVe ₩30,020) · lowestprice.kr 오왈라 ₩64,000 · YETI 코리아 ₩55,000 · KREAM Carhartt ₩30,000~39,000 · 뉴발란스 코리아 ₩289,000 · 에누리 Anker 737 ₩232,560
 - 판매처: eBay International Shipping https://pages.ebay.com/international-shipping/ · Jomashop https://help.jomashop.com/hc/en-us/articles/11923118455835-Do-you-ship-internationally · 더캐시백 Jomashop https://www.thecashback.kr/guide/jomashop · B&H https://www.bhphotovideo.com/find/HelpCenter/International.jsp · Newegg https://kb.newegg.com/knowledge-base/newegg-shipping-information · Vitacost https://www.vitacost.com/pages/domestic-shipping · 더캐시백 Sephora https://www.thecashback.kr/guide/sephora · getusagoods https://getusagoods.com/us-stores-that-dont-ship-internationally/ · iwishbag Nordstrom https://www.iwishbag.com/how-to-buy-from/nordstrom/south-korea
 - Amazon Global Shipping Rates https://www.amazon.com/gp/help/customer/display.html?nodeId=G3RFBWEWS8HAFWZP · Shipping Restrictions ...nodeId=G8UUV583T397XQ3R
 
-_12장 끝. 이 문서는 `sourcing-db.json`(v1.4.1, `us_outbound`·U-01~U-13·S-54~S-63)과 같은 데이터로 작성._
+_12장 끝. 이 문서는 `sourcing-db.json`(v1.4.4, `us_outbound`·U-01~U-14·S-54~S-63·S-65)과 같은 데이터로 작성._
+
+
+---
+
+## 13. 일본(JP) 직배송 상품 (`jp_outbound`, v1.4.4, 2026-12-29)
+
+**환율**: ¥100 = ₩821.70 (한국수출입은행 매매기준율 12-29) · Amazon JP KRW 표시 실측 ¥35,640 → KRW 293,159 (₩8.2256/¥) · 관세청 과세환율 $1 = ₩1,338.48 (12-27~01-02).
+**원칙**: 일본 내수 모델은 국내 KC·A/S가 없으므로 `auto_direct_check_required` + `status: conditional_candidate`(조건부 후보)로만 다룬다. 15% 절감 미달·할인 의존 상품은 '조건부'로 표기하고 주의사항을 함께 적는다.
+**통관**: 전자제품(방송통신기자재)은 목록통관 제외 → 물품가 $150 초과 시 수입신고. 무선이어폰은 HSK 8518.30-9000 / 8517.62-1020, WTO ITA 협정세율 **0%** + 부가세 10%. 전파법 자가사용 1대(모델별) 면제, 반입 후 1년 내 판매 금지.
+
+### 13.1 요약 표 (J-01)
+
+| ID | 상품 | 카테고리 | 판매처 | 일본가(JPY·확인일) | 도착가(KRW) | 국내 최저가(KRW) | 절감률 | 한국 직배송·배송비 | 면세 한도·처리 |
+|---|---|---|---|---|---|---|---|---|---|
+| J-01 | **Sony WF-1000XM6 무선 노이즈캔슬링 이어폰 (블랙, WF1000XM6 BZ)** | 전자·음향기기 | Amazon JP (S-64) | **¥35,640** (KRW 293,159 · 아마존 할인 ₩23,106 포함, 할인 전 ¥38,449) | **₩322,475** (상품 293,159 + 배송 0 + 부가세 10% ₩29,316) | ₩358,940 (쿠팡·다나와·NAVER 최저, 12-29) · 에누리 ₩379,060 | **10.2%** (vs ₩358,940) · 14.9% (vs 에누리) · 35.4% (vs 출시가 ₩499,000) | ✅ FREE delivery Jan 11 to KR · ¥9,000↑ 무료 | $150 초과 수입신고 · 관세 0%(8517.62 ITA)+부가세 10% · DDP(Import Fees Deposit) |
+
+### 13.2 상품 메모
+
+- **J-01 Sony WF-1000XM6 (블랙, WF1000XM6 BZ)** — Amazon JP `B0GL7VS33K` ¥35,640(KRW 293,159 · 아마존 할인 ₩23,106 포함, 할인 전 ¥38,449 · Ships from Amazon / Sold by デジタルランド 418점·FBA, 4.2★ 521, 4K+ bought in past month). 한국 배송지에서 **FREE delivery Monday, January 11 to Republic of Korea**(fastest Jan 7)·Add to cart/Buy Now 노출 확인. 도착가 **₩322,475**(관세 0% + 부가세 10% ₩29,316) → 국내 최저 ₩358,940 대비 **10.2% 절감**. **일본 내수 모델 — 국내 KC·소니코리아 보증 없음**, 전파법 자가사용 1대 면제(반입 후 1년 내 판매 금지), 개인통관고유부호 필수. 제3자 셀러(FBA, 12/29~1/4 휴업·1/5부터 순차발송). 아마존 할인 소멸 시 절감률 3.1%로 축소. 실버(`B0GL7B87SB`)는 KR 배송 오퍼 없음. Import Fees Deposit 실액은 로그인 전 비노출.
+
+### 13.3 출처 (확인일 2026-12-29)
+
+- Amazon JP Sony WF-1000XM6 Black — https://www.amazon.co.jp/dp/B0GL7VS33K (¥35,640·KR 무료배송)
+- Sony WF-1000XM6 공식 — https://www.sony.jp/headphone/products/WF-1000XM6/ · 공식 블랙 이미지 https://sony.scene7.com/is/image/sonyglobalsolutions/WF-1000XM6_black-1
+- 다나와 https://prod.danawa.com/info/?pcode=106689230 · 에누리 https://price.enuri.com/catalog/142928768 · NAVER 가격비교 https://search.naver.com/search.naver?query=WF-1000XM6+최저가
+- 상세 검증 기록: `outputs/pickver-highvalue-3-verification.md` (HC-03)
+
+_13장 끝. 이 문서는 `sourcing-db.json`(v1.4.4, `jp_outbound`·J-01·U-14·S-64·S-65)와 같은 데이터로 작성._

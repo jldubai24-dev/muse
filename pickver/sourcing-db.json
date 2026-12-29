@@ -1,10 +1,10 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "created": "2026-12-29",
     "last_updated": "2026-12-29",
-    "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 73종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 13) + 배송처 63곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 가성비 소싱.",
+    "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 75종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 14 + 일본 직배송 J 1) + 배송처 65곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10 + 일본 Amazon JP·RingConn 2) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 + 일본 직배송.",
     "currency_base": "KRW",
     "exchange_rates": {
       "verified": "2026-12-29",
@@ -18,21 +18,33 @@
       "note": "가격 표시는 각 항목 local_price에 원문 통화를 병기. 환율 변동 시 원화 환산 재계산 필요."
     },
     "counts": {
-      "products_total": 73,
+      "products_total": 75,
       "seed_products": 26,
       "new_candidates": 8,
       "k_export_products": 12,
       "th_outbound_products": 14,
-      "us_direct_products": 13,
-      "products": 73,
-      "stores": 63,
-      "store_shipping": 63,
+      "us_direct_products": 14,
+      "products": 75,
+      "stores": 65,
+      "store_shipping": 65,
       "affiliate_programs": 13,
-      "update_log_entries": 13
+      "update_log_entries": 14,
+      "jp_direct_products": 1
     },
     "updated_at": "2026-12-29"
   },
   "update_log": [
+    {
+      "date": "2026-12-29",
+      "version": "v1.4.4",
+      "type": "new",
+      "id": "J-01 · U-14 · S-64 · S-65 · jp_outbound",
+      "field": "products, store_shipping, jp_outbound, us_outbound",
+      "old": "—",
+      "new": "조건부 고부가가치 상품 2종 추가 — ① 일본관 J-01 Sony WF-1000XM6 무선 노이즈캔슬링 이어폰(블랙, WF1000XM6 BZ, Amazon JP B0GL7VS33K): ¥35,640(KRW 293,159, 한국 무료직배송), 도착 ₩322,475(관세 0%+부가세 10% ₩29,316), 국내 최저 ₩358,940 대비 10.2% 절감 · 일본 내수(국내 KC·A/S 없음)·전파법 자가사용 1대 면제 · status conditional_candidate ② 미국관 U-14 RingConn Gen 3 스마트링(RingConn 공식몰): $309(정가 $349, 홀리데이 세일 ~2027-01-03)+한국 배송 $15=총 $324≈₩433,668(DDP 가정), 국내 최저(관부가세 포함 표기) ₩462,400 대비 6.2% 절감 · 부가세 사후부과 시 ₩477,034(-3.2%)·DDP 불확실 · status conditional_candidate ③ 신규 판매처 S-64 Amazon JP·S-65 RingConn 공식몰 ④ jp_outbound 섹션 신설",
+      "source": "outputs/pickver-highvalue-3-verification.md (HC-01 RingConn Gen 3 · HC-03 Sony WF-1000XM6, 2026-12-29 검증)",
+      "note": "pickver.com 재배포 — index.html 일본관 3→4종(JP)·미국관 12→13종(US)·전체 제품 28→30종. /p/J-01.html·/p/U-14.html 신규 생성. COLLAB.md 동일 기록."
+    },
     {
       "date": "2026-12-29",
       "version": "v1.4.3",
@@ -1904,6 +1916,56 @@
       "price_buffer_pct": 5,
       "margin_risk_note": "직배송 불가 — 1차 노출 제외.",
       "notes": "참고용 기록. (참고: Best Buy·Apple US·Nike US·Ulta Beauty도 미국 내만 배송 — 2026-10 기준)"
+    },
+    {
+      "id": "S-64",
+      "name": "Amazon JP (amazon.co.jp) — 일본 아마존",
+      "type": "overseas_direct",
+      "automation_level": "auto_direct_check_required",
+      "dispatch_region": "일본",
+      "source_url": "https://www.amazon.co.jp/dp/B0GL7VS33K",
+      "ships_to_korea": true,
+      "ships_to_korea_condition": "배송지 Republic of Korea 설정 시 Ships from Amazon 상품에 'FREE delivery … to Republic of Korea' 표시(예: WF-1000XM6 Black B0GL7VS33K) · Add to cart / Buy Now 노출 · 일부 상품·셀러는 해외배송 불가",
+      "ships_globally": true,
+      "ships_globally_regions": "Amazon JP 해외배송(한국 확인, 2026-12-29)",
+      "shipping_fee_to_kr": "한국(Republic of Korea): 적격 상품 ¥9,000(KRW 75,511) 이상 무료배송 · 미달 시 유료",
+      "free_shipping_threshold": "¥9,000 (KRW 75,511, 적격 상품)",
+      "expected_days": "예: WF-1000XM6 Black — FREE delivery Monday, January 11 to Republic of Korea (fastest Jan 7, 2026-12-29 기준)",
+      "duty_handling": "DDP — Import Fees Deposit 결제 시 선납·차액 환급(로그인 전 금액 비노출)",
+      "duty_free_limit": "일본발 전자제품(방통기자재) 목록통관 제외 → 물품가 $150 초과 시 수입신고 · 관세 0%(8517.62/8518.30 WTO ITA)·부가세 10%",
+      "pcc_required": true,
+      "affiliate_program": "Amazon Associates JP — 카테고리별 요율 상이(확인 필요)",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "일본 내수 모델은 국내 KC·A/S 없음. 제3자 셀러(FBA) 오퍼가 많음 — 판매·배송 주체 확인. Import Fees Deposit 실액은 로그인 전 비노출.",
+      "notes": "일본 아마존(amazon.co.jp) — 전자·오디오·카메라 중심. 해외배송 가능 상품은 배송지를 Republic of Korea로 설정해 확인."
+    },
+    {
+      "id": "S-65",
+      "name": "RingConn 공식몰 (ringconn.com) — 스마트링",
+      "type": "overseas_direct",
+      "automation_level": "auto_direct_check_required",
+      "dispatch_region": "홍콩 창고",
+      "source_url": "https://ringconn.com/ko/products/ringconn-gen-3",
+      "ships_to_korea": true,
+      "ships_to_korea_condition": "체크아웃 국가 '대한민국' 선택 가능 · 일반 배송 $15.00 · 개인통관고유부호 입력란 있음 · 로그인 없이 게스트 결제 가능",
+      "ships_globally": true,
+      "ships_globally_regions": "전 세계(한국·베트남·태국·필리핀·말레이시아·이집트 등 $15 정액)",
+      "shipping_fee_to_kr": "한국 정액 $15.00(≈₩20,077), 홍콩 창고 출고 4–6영업일 · $20 초과 무료배송 목록에 한국 미포함",
+      "free_shipping_threshold": "없음 — 한국은 $15 정액 배송",
+      "expected_days": "대한민국 4–6영업일(홍콩 창고 출고)",
+      "duty_handling": "DDP 가능성 높음 — 배송정책 '대부분의 경우 RingConn이 수입세·관세 부담' 문구뿐. 체크아웃에 세금 줄·DDP 표기 없음",
+      "duty_free_limit": "물품가 $150 초과 → 수입신고 · 관세 0%(8517.62 추정)·부가세 10% (사후 부과 가능)",
+      "pcc_required": true,
+      "affiliate_program": "제휴 프로그램 미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "한국은 국내 정식 유통·KC·A/S 없음. 홀리데이 세일(~2027-01-03) 종료 후 정가 복귀. DDP 여부 불확실.",
+      "notes": "RingConn Gen 3 스마트링 공식몰(Shopify). 결제: 신용카드(Visa/MC/AMEX/JCB/Discover/Diners)·PayPal·ApplePay·GooglePay·Klarna·Afterpay."
     }
   ],
   "products": [
@@ -5198,6 +5260,136 @@
       "price_buffer_pct": 5,
       "margin_risk_note": "국내 최저 ₩83,700 대비 단품 도착 ₩73,618(-12.0%)로 이득이 적고, $49 무료배송 문턱을 $1.01만 더 채우면 ₩64,259(-23.2%, 공식몰 ₩107,500 대비 -40.2%). 정가 $59.99 복귀 시 +25% 위험(현재 20% Savings 표기).",
       "notes": "Consumer Reports 'Best Deals Under $50' 추천(TYMO RING vs Drybar 비교). 5단계 온도(266~410℉)·20초 급속 예열·30분 자동 꺼짐·360° 회전 코드·100-240V 프리볼트. 미국 플러그 → 한국 돼지코(플러그 어댑터) 필요. 배터리 없는 유선 제품."
+    },
+    {
+      "id": "U-14",
+      "priority": "core",
+      "direction": "us_outbound_kr",
+      "origin": "US",
+      "automation_level": "auto_direct_check_required",
+      "status": "conditional_candidate",
+      "name": "RingConn Gen 3 스마트링 (수면·혈관 건강 추적)",
+      "category": "전자·웨어러블",
+      "subcategory": "스마트링",
+      "brand": "RingConn",
+      "source_store": "RingConn 공식몰",
+      "source_store_id": "S-65",
+      "source_url": "https://ringconn.com/ko/products/ringconn-gen-3",
+      "currency": "USD",
+      "price_usd": 309.0,
+      "regular_price_usd": 349.0,
+      "price_krw": 413590,
+      "local_price": "$309.00 (정가 $349, 홀리데이 세일 ~2027-01-03 · Future Silver·Royal Gold·Matte Black $309 / Brushed Silver·Brushed Rose Gold $329, 정가 $369) + 배송 $15 = 체크아웃 $324",
+      "regular_price_krw": 467130,
+      "price_type": "sale",
+      "weight_kg": 0.1,
+      "weight_basis": "추정(스마트링 + 충전 케이스 + 포장)",
+      "ships_to_korea": true,
+      "ships_to_korea_condition": "RingConn 공식몰 체크아웃 국가 '대한민국' 선택 가능 · 일반 배송 $15.00(홍콩 창고 출고, 4–6영업일) · 55개 변형 전부 재고 · 개인통관고유부호 입력란 있음",
+      "ships_globally": true,
+      "ships_globally_regions": "전 세계 배송(한국 $15 정액)",
+      "shipping_fee_to_kr": "한국 정액 $15.00(≈₩20,077) — 홍콩 창고 출고, 대한민국 4–6영업일 · $20 초과 무료배송 목록에 한국 미포함",
+      "free_shipping_threshold": "없음 — 한국은 $15 정액 배송",
+      "checkout_total_usd": 324.0,
+      "landed_1unit_krw": 433668,
+      "landed_if_vat_collected_krw": 477034,
+      "landed_formula": "($309 + $15) × 1,338.48 = ₩433,668 (DDP 가정, 체크아웃 세금 줄 없음) / 관세 0%·부가세 10% 사후 부과 시 ₩477,034",
+      "kr_official_launch": false,
+      "kr_official_note": "국내 정식 유통·KC 국내모델·A/S 없음 — 해외직구 리셀러만 존재",
+      "kr_lowest_krw": 462400,
+      "kr_lowest_source": "G마켓 오션로지스틱스 ₩462,400(관부가세 포함 표기, 2026-12-29) · NAVER 최저 ₩440,700(관부가세 별도, 모찌매직램프) · G마켓 ₩456,380(별도, 에밀리씨엔) · 쿠팡 광고 ₩498,000",
+      "savings_pct": "6.2%",
+      "savings_vs_kr_pct": 6.2,
+      "savings_note": "DDP ₩433,668 vs ₩462,400 = 6.2% · 부가세 사후부과 시 -3.2% · vs ₩440,700+부가세(≈₩484,770) = 10.5% · 정가 복귀 시($364=₩487,207) -5.3%",
+      "duty_free_limit": "물품가 $150 초과 → 수입신고(전자제품 목록통관 제외) · 관세 0%(8517.62 ITA 추정)·부가세 10%",
+      "customs_note": "전파법 자가사용 1대 면제(시행령 별표6의2 제1호 자목, 반입 후 1년 내 판매 금지) · 내장 리튬배터리 13–16.5mAh(UN3481, 항공 가능) · 개인통관고유부호 필수 · DDP 여부는 배송정책 문구뿐(체크아웃 무표시)",
+      "link_visibility": "public_affiliate",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "price_buffer_risk": "2027-01-03 홀리데이 세일 종료 후 정가 $349+$15=$364(₩487,207)로 국내 최저보다 비쌈 · DDP 여부 불확실(체크아웃 무표시)",
+      "margin_risk_note": "도착 ₩433,668(DDP 가정) vs ₩462,400(관부가세 포함 표기) → 6.2% 절감(15% 기준 미달). 부가세 사후부과 시 ₩477,034로 역마진(-3.2%). 세일 종료·정가 복귀 시 -5.3%. 국내 정식 KC·A/S 없음.",
+      "notes": "수면 호흡 패턴·혈관 건강 추세 추적 스마트링. 14일 배터리, 구독 없음, 유니버설 충전 케이스, 사이즈 6–15(+사이즈 키트) 5색 55개 변형 전부 재고. 출시 2026-05(미국 정가 $349).",
+      "sources": [
+        "RingConn Gen 3 공식몰 — https://ringconn.com/ko/products/ringconn-gen-3 (2026-12-29, $309·한국 $15 배송)",
+        "RingConn Gen 3 상품 JSON(Shopify) — https://ringconn.com/products/ringconn-gen-3.js (2026-12-29, 55 variants available)",
+        "RingConn 배송정책 — https://ringconn.com/ko/pages/shipping-policy (2026-12-29)",
+        "RingConn Gen 3 지원 — https://ringconn.com/ko/pages/support-gen-3 (2026-12-29)",
+        "G마켓 오션로지스틱스 ₩462,400(관부가세 포함) — https://item.gmarket.co.kr/Item?goodsCode=4918717836 (2026-12-29)",
+        "G마켓 에밀리씨엔 ₩456,380 — https://item.gmarket.co.kr/Item?goodsCode=4914617391 (2026-12-29)",
+        "NAVER 가격비교 RingConn Gen 3 — https://search.naver.com/search.naver?where=nexearch&query=RingConn+Gen+3 (2026-12-29)"
+      ],
+      "checked_at": "2026-12-29",
+      "unresolved_fields": [
+        "duty_prepaid_confirmed",
+        "kr_kc_certification",
+        "kr_exact_sku_lowest_all_in"
+      ]
+    },
+    {
+      "id": "J-01",
+      "priority": "core",
+      "direction": "jp_outbound_kr",
+      "origin": "JP",
+      "automation_level": "auto_direct_check_required",
+      "status": "conditional_candidate",
+      "name": "Sony WF-1000XM6 무선 노이즈캔슬링 이어폰 (블랙, WF1000XM6 BZ)",
+      "category": "전자·음향기기",
+      "subcategory": "무선 이어폰 (TWS)",
+      "brand": "Sony",
+      "source_store": "Amazon JP",
+      "source_store_id": "S-64",
+      "source_url": "https://www.amazon.co.jp/dp/B0GL7VS33K",
+      "asin": "B0GL7VS33K",
+      "currency": "JPY",
+      "price_jpy": 35640,
+      "price_jpy_list": 38449,
+      "price_krw": 293159,
+      "local_price": "¥35,640 (KRW 293,159 · 아마존 할인 ₩23,106 포함, 할인 전 ¥38,449) · Ships from Amazon · Sold by デジタルランド(418점, FBA) · 4.2★(521) · 4K+ bought in past month",
+      "regular_price_krw": 316243,
+      "price_type": "sale",
+      "weight_kg": 0.1,
+      "weight_basis": "추정(이어버드 6.5g×2 + 충전 케이스 47g + 포장)",
+      "ships_to_korea": true,
+      "ships_to_korea_condition": "Amazon.co.jp 배송지 Republic of Korea에서 'FREE delivery Monday, January 11 to Republic of Korea'(fastest Jan 7) 확인 · Add to cart / Buy Now 노출 · ¥9,000(KRW 75,511) 이상 적격 무료배송",
+      "ships_globally": true,
+      "ships_globally_regions": "Amazon JP 해외배송(한국 포함 확인)",
+      "shipping_fee_to_kr": "한국 무료 (FREE delivery Jan 11 · fastest Jan 7) — ¥9,000(KRW 75,511) 이상 적격 상품 무료배송",
+      "free_shipping_threshold": "¥9,000 (KRW 75,511, 적격 상품)",
+      "landed_1unit_krw": 322475,
+      "landed_formula": "KRW 293,159 + 배송 0 + 관세 0%(8517.62-1020 / 8518.30-9000 WTO ITA) + 부가세 10% ₩29,316 = ₩322,475 (과세환율 1,338.48, 약 $219.0)",
+      "landed_vat_krw": 29316,
+      "kr_lowest_krw": 358940,
+      "kr_lowest_source": "쿠팡 ₩358,940 무료배송(블랙·플래티넘 실버, 다나와·NAVER 가격비교 최저 2026-12-29) · 에누리 최저 ₩379,060 · 소니스토어 출시가 ₩499,000 · 다나와 해외구매 ₩343,170 · 네이버 병행수입 최저 ₩348,400",
+      "savings_pct": "10.2%",
+      "savings_vs_kr_pct": 10.2,
+      "savings_note": "vs ₩358,940 = 10.2% · vs 에누리 ₩379,060 = 14.9% · vs 출시가 ₩499,000 = 35.4% · vs 해외구매 ₩343,170 = 6.0% · 아마존 할인(₩23,106) 제거 시 ¥38,449 → 도착 ₩347,867(3.1%)",
+      "duty_free_limit": "물품가 $150 초과(약 $219) → 수입신고(전파법 세관장확인) · 관세 0%(8517.62-1020 / 8518.30-9000 WTO ITA) · 부가세 10%",
+      "customs_note": "일본 내수 모델(WF1000XM6 BZ) — 국내 KC·소니코리아 1년 보증 없음 · 전파법 자가사용 1대 면제(시행령 별표6의2 제1호 자목, 반입 후 1년 내 판매 금지) · 개인통관고유부호 필수 · Import Fees Deposit 실액은 로그인 전 비노출",
+      "seller": "デジタルランド (418 ratings, FBA · 12/29~1/4 휴업·1/5부터 순차발송)",
+      "seller_note": "Amazon.co.jp 직판 오퍼 없음 · 신품 2건(デジタルランド KRW 293,159 / こさと商店 KRW 324,038 · FBA). 실버(B0GL7B87SB)는 KR 배송 오퍼 없음",
+      "affiliate_program": "Amazon Associates JP — 카테고리별 요율 상이(확인 필요)",
+      "link_visibility": "public_affiliate",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "price_buffer_risk": "아마존 할인 ₩23,106 의존 · 판매자 연휴(1/5 발송) · 실버(B0GL7B87SB)는 KR 배송 오퍼 없음",
+      "margin_risk_note": "도착 ₩322,475 vs 국내 최저 ₩358,940 → 10.2% 절감(15% 기준 미달). 아마존 할인 소멸 시 3.1%로 축소, 일본 내수품(국내 A/S·KC 없음)·제3자 셀러(FBA) 리스크.",
+      "notes": "완전무선 노이즈캔슬링 이어폰. QN3e+V2 프로세서·마이크 8개·LDAC·IPX4·최대 8시간(NC 온)/12시간(NC 오프)·멀티포인트·무선충전·USB-C 충전. 블랙(WF1000XM6 BZ).",
+      "sources": [
+        "Amazon JP Sony WF-1000XM6 Black (B0GL7VS33K) — https://www.amazon.co.jp/dp/B0GL7VS33K (2026-12-29, ¥35,640·KR 배송 확인)",
+        "Sony WF-1000XM6 공식 제품 페이지 — https://www.sony.jp/headphone/products/WF-1000XM6/ (2026-12-29)",
+        "다나와 WF-1000XM6 최저가 — https://prod.danawa.com/info/?pcode=106689230 (2026-12-29, ₩358,940)",
+        "에누리 WF-1000XM6 — https://price.enuri.com/catalog/142928768 (2026-12-29, ₩379,060)",
+        "NAVER 가격비교 WF-1000XM6 최저가 — https://search.naver.com/search.naver?query=WF-1000XM6+최저가 (2026-12-29)"
+      ],
+      "checked_at": "2026-12-29",
+      "unresolved_fields": [
+        "import_fees_deposit_actual",
+        "amazon_jp_direct_sale_offer"
+      ]
     }
   ],
   "ems_rates_kr_outbound": {
@@ -7727,7 +7919,7 @@
   "us_outbound": {
     "meta": {
       "name": "Pickver US → KR (미국 직배송) 가성비 상품 소싱",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "created": "2026-12-29",
       "last_updated": "2026-12-29",
       "currency_base": "KRW",
@@ -7739,11 +7931,11 @@
         "note": "camelcamelcamel.co.kr 12-29 환산 환율 $1=₩1,339, 관세청 고시 과세환율(12-27~01-02) ₩1,338.48"
       },
       "counts": {
-        "products": 13,
+        "products": 14,
         "new_stores": 10,
-        "sources": 34
+        "sources": 37
       },
-      "description": "미국 직배송 가성비 상품 13종(U-01~U-13: 건강기능식품 4·미국 뷰티 3·헤어 스타일링 1·주방/텀블러 2·패션/아웃도어 2·전자 1) + 신규 미국 판매처 10곳(S-54~S-63, 직배송 5·조건부 1·미지원 4) + 미국발 통관·면세·라우트 판단기준",
+      "description": "미국 직배송 상품 14종(U-01~U-14: 건강기능식품 4·미국 뷰티 3·헤어 스타일링 1·스마트링 1·주방/텀블러 2·패션/아웃도어 2·전자 1) + 신규 미국 판매처 10곳(S-54~S-63, 직배송 5·조건부 1·미지원 4) + 미국발 통관·면세·라우트 판단기준",
       "review_note": "가격·배송 조건은 2026-12-29 확인. 정기 재확인 2027-01-05(7일 규칙). 환율·세일가 변동 잦음."
     },
     "lane": {
@@ -7841,7 +8033,8 @@
       "U-10 Carhartt — KREAM 최저호가(₩30,000) 기준으로는 단품 비경제(묶음 전제).",
       "S-54 eBay EIS — $200 이하에서도 Import Fees가 붙는 사례 보고(2026-01) — 실제 한국 주소 견적 재확인.",
       "S-56 Jomashop — 향수 한국 배송 가능(12-12 결제 화면) vs 고객센터 안내(미국·캐나다만) 상충.",
-      "S-59 Walmart — 적격 마켓플레이스 셀러 상품 기준 한국 결제 화면 견적 확인."
+      "S-59 Walmart — 적격 마켓플레이스 셀러 상품 기준 한국 결제 화면 견적 확인.",
+      "U-14 RingConn Gen 3 — DDP 여부가 배송정책 문구뿐(체크아웃 무표시) → 부가세 사후 부과 시 ₩477,034로 역마진. 2027-01-03 세일 종료 후 정가($349) 복귀 시 ₩487,207. 국내 KC·A/S 없음."
     ],
     "sources": [
       "Amazon Global Shipping Rates — https://www.amazon.com/gp/help/customer/display.html?nodeId=G3RFBWEWS8HAFWZP (2026-12-29)",
@@ -7877,7 +8070,86 @@
       "Nordstrom international orders(ESW) 관련 안내 — https://www.iwishbag.com/how-to-buy-from/nordstrom/south-korea (2026-12-24)",
       "Amazon US TYMO RING (B07MMQ4BZH) — https://www.amazon.com/dp/B07MMQ4BZH (2026-12-29, $47.99·정가 $59.99)",
       "Consumer Reports — Best Deals Under $50 · Tymo Ring vs Drybar Face-Off (2026-12-29 확인, TYMO RING 추천)",
-      "에누리 TYMO RING 국내 최저가 ₩83,700 · 티모코리아 공식몰 ₩107,500~119,500 (2026-12-29 확인)"
+      "에누리 TYMO RING 국내 최저가 ₩83,700 · 티모코리아 공식몰 ₩107,500~119,500 (2026-12-29 확인)",
+      "RingConn Gen 3 공식몰·배송정책 — https://ringconn.com/ko/products/ringconn-gen-3 (2026-12-29, $309·한국 $15 배송)",
+      "RingConn Gen 3 Shopify 상품 JSON — https://ringconn.com/products/ringconn-gen-3.js (2026-12-29, 55 variants available)",
+      "RingConn Gen 3 국내 최저가(관부가세 포함 ₩462,400) — https://item.gmarket.co.kr/Item?goodsCode=4918717836 (2026-12-29)"
+    ]
+  },
+  "jp_outbound": {
+    "meta": {
+      "name": "Pickver JP → KR (일본 직배송) 고부가 상품 소싱",
+      "version": "1.0.0",
+      "created": "2026-12-29",
+      "last_updated": "2026-12-29",
+      "currency_base": "KRW",
+      "exchange_rates": {
+        "verified": "2026-12-29",
+        "krw_per_jpy_market": 8.217,
+        "krw_per_jpy_market_note": "한국수출입은행 매매기준율 ¥100 = ₩821.70 (2026-12-29)",
+        "krw_per_jpy_amazon_measured": 8.2256,
+        "krw_per_usd_customs": 1338.48,
+        "note": "Amazon JP KRW 표시 실측 ¥35,640 → KRW 293,159 (₩8.2256/¥). 도착가 계산 과세환율 ₩1,338.48(12-27~01-02)."
+      },
+      "counts": {
+        "products": 1,
+        "new_stores": 1,
+        "sources": 11
+      },
+      "description": "일본 직배송 고부가 상품 1종(J-01 Sony WF-1000XM6 블랙, Amazon JP) + 신규 판매처 S-64 Amazon JP + 일본발 통관·전파인증·라우트 판단기준",
+      "review_note": "가격·배송 조건은 2026-12-29 확인. 정기 재확인 2027-01-05(7일 규칙). 일본 내수품(국내 KC·A/S 없음) 조건부 후보."
+    },
+    "lane": {
+      "id": "JP→KR",
+      "origin": "Japan (amazon.co.jp)",
+      "destination": "Republic of Korea",
+      "primary_customer": "한국 직구 소비자(자동 직배송 우선, phase1_automation_only)",
+      "automation_level_rule": "auto_direct = 온라인 주문만으로 결제·발송·트래킹 완결. auto_direct_check_required = 직배송·통관 조건을 결제 전 확인 후 조건부 노출. forwarder_only/excluded = 1차 노출 제외."
+    },
+    "customs": {
+      "duty_free_limit_usd_general": 150,
+      "note_limit": "개인 자가사용 물품가 US$150 이하 면세. 전자제품(방송통신기자재)은 2022-06부터 목록통관 제외 → 수입신고 대상. $150 초과 시 초과분이 아니라 과세가격 전체에 과세.",
+      "tax_formula": "과세가격 = 물품가 + 국제운임 + 보험료 / 관세 = 과세가격 × 관세율 / 부가세 = (과세가격 + 관세) × 10%",
+      "wireless_earphone_hs": "HSK 8518.30-9000(헤드폰·이어폰) 또는 8517.62-1020(무선통신 송신기기) — WTO 협정세율 0%(ITA) → 관세 0% + 부가세 10%",
+      "radio_certification": "전파법 적합성평가 대상. 개인 사용 목적 1대(모델별) 면제(전파법 시행령 별표6의2 제1호 자목). 일반수입신고(특송사·관세사 대행), 반입일부터 1년 내 판매 금지.",
+      "pcc_required": "개인통관고유부호(PCC, P+13자리) 필수 — 수령인 이름·전화·우편번호 일치.",
+      "sources": [
+        "소비자24 해외직구 FAQ(2025-11-21)",
+        "관세평가분류원 결정(2022-04-27, TWS 이어폰 8518.30-9000)",
+        "전파법 시행령 별표6의2"
+      ]
+    },
+    "shipping_routes": {
+      "amazon_jp": {
+        "store_id": "S-64",
+        "free_threshold_jpy": 9000,
+        "free_threshold_krw": 75511,
+        "transit": "예: FREE delivery Monday, January 11 to Republic of Korea (fastest Jan 7, 2026-12-29 기준)",
+        "duty": "DDP — Import Fees Deposit 선납·차액 환급(로그인 전 금액 비노출)"
+      }
+    },
+    "decision_rules": [
+      "일본 내수 모델은 국내 KC·소니코리아 A/S가 없음 — '일본 내수·국내 A/S 불가' 고지 필수, 조건부 노출.",
+      "무선이어폰은 관세 0%(8517.62-1020 / 8518.30-9000 WTO ITA) + 부가세 10%. 물품가 $150 초과 시 과세가격 전체에 부가세.",
+      "전파법 자가사용 1대(모델별) 면제로만 통관 — 반입 후 1년 내 판매 금지. 일반수입신고(특송사·관세사 대행) 필요.",
+      "Amazon JP 해외배송은 적격 상품 ¥9,000(KRW 75,511) 이상 무료. 배송지 Republic of Korea에서 오퍼·배송 문구 확인.",
+      "15% 절감 기준 미달 상품은 status 'conditional_candidate'로 표기. 아마존 할인 소멸 시 절감률이 줄어드는 할인 의존 가격은 price_buffer_risk에 명시."
+    ],
+    "open_items": [
+      "J-01 Sony WF-1000XM6 Black — Import Fees Deposit 실액(로그인 전 비노출) 결제 화면 확인 필요. 아마존 할인(₩23,106) 소멸 시 절감률 3.1%.",
+      "J-01 실버(B0GL7B87SB)는 KR 배송 오퍼 없음 — 블랙(B0GL7VS33K)만 유효.",
+      "J-01 판매자 デジタルランド(FBA) 12/29~1/4 휴업, 1/5부터 순차발송 — 배송 지연 여부 재확인.",
+      "Amazon JP 직판 오퍼 여부 — 2026-12-29 기준 직판 오퍼 없음(제3자 FBA만)."
+    ],
+    "sources": [
+      "Amazon JP Sony WF-1000XM6 Black (B0GL7VS33K) — https://www.amazon.co.jp/dp/B0GL7VS33K (2026-12-29)",
+      "Sony WF-1000XM6 공식 제품 페이지 — https://www.sony.jp/headphone/products/WF-1000XM6/ (2026-12-29)",
+      "Sony WF-1000XM6 공식 글로벌 이미지(블랙) — https://sony.scene7.com/is/image/sonyglobalsolutions/WF-1000XM6_black-1 (2026-12-29)",
+      "다나와 WF-1000XM6 최저가 — https://prod.danawa.com/info/?pcode=106689230 (2026-12-29)",
+      "에누리 WF-1000XM6 — https://price.enuri.com/catalog/142928768 (2026-12-29)",
+      "NAVER 가격비교 WF-1000XM6 — https://search.naver.com/search.naver?query=WF-1000XM6+최저가 (2026-12-29)",
+      "소비자24 해외직구 FAQ(면세·수입신고·전파인증) — 2025-11-21 확인",
+      "소비자24 직구 통관 기준 — https://www.consumer.go.kr (2025-11-21)"
     ]
   }
 }
