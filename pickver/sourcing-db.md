@@ -1,7 +1,7 @@
 # Pickver 소싱·한국행 배송비 누적 DB (sourcing-db.md)
 
-> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.0 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
-> **대상:** 제품 72종 — Pickver 비교 26행 + 한국행 직구 후보 8종 = 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · **태국→두바이 T 14종(T-01~T-14)** · **미국 직배송 U 12종(U-01~U-12)** · 배송처 63곳(한국행 29 + K-제품 11 + 태국→UAE 13 + 미국 10) · 제휴 13종 · EMS 요금 · 한국 통관 규칙 · K-제품 소싱(10장) · 태국→두바이(11장) · 미국 직배송(12장)
+> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.1 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
+> **대상:** 제품 73종 — Pickver 비교 26행 + 한국행 직구 후보 8종 = 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · **태국→두바이 T 14종(T-01~T-14)** · **미국 직배송 U 13종(U-01~U-13)** · 배송처 63곳(한국행 29 + K-제품 11 + 태국→UAE 13 + 미국 10) · 제휴 13종 · EMS 요금 · 한국 통관 규칙 · K-제품 소싱(10장) · 태국→두바이(11장) · 미국 직배송(12장)
 > **사용 원칙:** 가격·배송비·프로모션은 수시 변동. **결제 직전 재확인 필수.** 확인 못 한 값은 `미확인`으로 표시. 제휴 신청은 Lee 승인 후.
 
 ---
@@ -12,6 +12,7 @@
 
 | 날짜 | 버전 | 유형 | 대상 ID | 변경 내용 | 출처 |
 |---|---|---|---|---|---|
+| 2026-12-29 | v1.4.1 | new | U-13 · `link_visibility_policy` | **미국 직배송 12→13종: U-13 TYMO RING 헤어 스트레이트닝 브러시(HC100·5단계 온도)** — Amazon US $47.99(정가 $59.99) ≈ ₩64,259, 에누리 최저 ₩83,700 대비 **-23.2%**($49↑ 무료배송 묶음 시)·공식몰 ₩107,500 대비 -40%, Consumer Reports 'Best Deals Under $50' 추천, 100-240V 프리볼트(돼지코 필요) / **`ops_rules.link_visibility_policy` 하이브리드 정책 추가**(public_affiliate vs admin_only_proxy) | Amazon US B07MMQ4BZH · Consumer Reports · 에누리 2026-12-29 |
 | 2026-12-29 | v1.4.0 | new | U-01~U-12 · S-54~S-63 | **미국(US) 직배송 가성비 상품 12종 + 신규 미국 판매처 10곳**: 건강기능식품 4(Youtheory 콜라겐·CGN 크릴오일·CGN 프로바이오틱스·Enzymedica)·미국 뷰티 3(Eucerin·Mielle·CeraVe)·주방/텀블러 2(Owala·YETI)·패션/아웃도어 2(Carhartt·NB 990v6)·전자 1(Anker 737) / S-54 eBay EIS·S-55 Nordstrom ESW·S-56 Jomashop·S-57 B&H·S-58 Newegg·S-59 Walmart 조건부·S-60~S-63 미지원(참고) / `us_outbound`(미국발 $200·$150 통관, ₩40,000·$49 무료배송 문턱, 판단기준) | iHerb·Amazon·VitaPrice·camelcamelcamel·에누리·KREAM·각 사 공식 안내 2026-12-29 |
 | 2026-12-29 | v1.2.0 | new | K-01~K-12 · S-30~S-40 | **K-제품 한국→해외 1차 소싱**: 직배송 제품 12종(K-뷰티 6·K-푸드 3·K-팝 1·K-패션 1·K-리빙 1) + 직배송몰 6곳(Olive Young Global/US·Gmarket Global·Ktown4u·Weverse Global·StyleKorean) + 포워더 3곳(Delivered Korea·KORGOU·KoreanBuddy) + 셀러물류 2곳(Shipter·몰테일 역직구) + 우체국 EMS/항공소포/K-Packet 실효요금(고시 제2026-46호 2026-07-01 + 추가운송수수료 2026-11-16) + 판단기준·마진 예시(`kr_outbound`) | 웹 검증 2026-12-29 · 각 사 공식 페이지·우정사업본부 고시 |
 | 2026-12-29 | v1.1.0 | schema | ALL | 역마진 방지 필드 5종 + '역마진 방지 및 항시 업데이트 운영 규칙' 섹션 추가 | 사용자 강조(Steering) |
@@ -55,6 +56,13 @@
 - **역마진 가드 공식:** `최소 판매가 = ceil( (소싱가 × (1 + price_buffer_pct/100) + 국제배송비 + 결제수수료 + 예상 관부가세) / (1 − 목표 마진율) )`
 - 다음 중 하나면 **판매가 자동 갱신 또는 노출 중단**: ⓐ 소싱가가 기록가 대비 +`price_buffer_pct`% 초과 상승, ⓑ 세일 종료(정가 복귀), ⓒ 무료배송 문턱 미달로 배송비 발생, ⓓ 환율 ±5% 변동, ⓔ 재고 `out_of_stock`.
 - 국경일·연말·세일 기간(예: Amazon $49 무료배송 '기간 한정')에는 buffer **+2%p 추가** 권장.
+
+### ④ 링크 노출 정책 — 하이브리드 (`ops_rules.link_visibility_policy`, Lee 확정 2026-12-29)
+
+- **`mode: "hybrid"`** — 상품에 따라 원 판매처 링크 공개 여부를 나눈다.
+- **`public_affiliate`** (고객에게 원 판매처 링크 공개 + 어필리에이트 링크 연결): Amazon US(S-01)·iHerb(S-02)·Olive Young Global(S-30) 등 **고객이 쉽게 검색할 수 있는 대형 글로벌 몰**. 상품 카드·상세의 '판매처에서 보기' 버튼을 원 판매처(어필리에이트) 링크로 노출.
+- **`admin_only_proxy`** (원 판매처 링크는 관리자·내부 DB에만 보관, 고객 화면엔 숨김 → **Pickver 장바구니/구매대행 결제만 노출**): 로컬 특산품, **마진·차익이 큰 소싱템(태국·베트남·한국 합배송 등)**. 원 판매처 URL·몰명 비노출.
+- 상품별 지정 필드: `link_visibility` (`public_affiliate` | `admin_only_proxy`). 미지정 시 글로벌 대형 몰 상품은 `public_affiliate`, 로컬 특산품·합배송 소싱템은 `admin_only_proxy`로 판단. (예: U-13 TYMO RING = `public_affiliate`)
 
 ### 필드 사전 (상품·배송처 공통)
 
@@ -610,13 +618,13 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 
 ---
 
-## 12. 미국(US) 가성비 직배송 상품 (`us_outbound`, v1.4.0, 2026-12-29)
+## 12. 미국(US) 가성비 직배송 상품 (`us_outbound`, v1.4.1, 2026-12-29)
 
 **환율**: 1 USD = ₩1,339 (camelcamelcamel 12-29 환산) · 관세청 과세환율 ₩1,338.48 (12-27~01-02).
 **원칙**: `automation_level: "auto_direct"` — 온라인 주문만으로 결제→발송→트래킹이 끝나는 직배송만 1차 노출. iHerb(S-02)·Amazon US(S-01) 중심 + 신규 판매처 S-54~S-58.
 **통관**: 미국발 일반 물품 목록통관 **$200** 면세 / 건강기능식품·식품·기능성 화장품·전자(방통기자재) 등 수입신고 품목은 **$150**(건기식 총 6병). 한도 초과 시 초과분이 아니라 전체 과세(관세+부가세 10%).
 
-### 12.1 요약 표 (U-01~U-12)
+### 12.1 요약 표 (U-01~U-13)
 
 | ID | 상품 | 카테고리 | 판매처 | 미국가(USD·확인일) | 도착가(KRW, 관부가세 포함) | 국내 최저가(KRW) | 절감률 | 한국 직배송·배송비 | 면세 한도·처리 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -632,6 +640,7 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 | U-10 | **Carhartt Knit Cuffed Beanie (A18)** | 패션·아웃도어 | Amazon US (S-01) | **$19.99** (Heather Grey; Closeout $24.99) | 단품 ₩36,126 / 묶음 ₩26,767 | ₩33,000 (KREAM 최저호가 30,000+3,000) | 단품 +9.5%(비쌈) / **묶음 -18.9%** | ✅ AmazonGlobal — Expedited $6.99~ / $49↑ 무료 | $200 면세 · DDP |
 | U-11 | **New Balance Made in USA 990v6** | 패션·아웃도어 | Amazon US (S-01) | **$157.17** (12-27; 평균 $195.74) | ₩219,810~223,842 | ₩289,000 (뉴발란스 코리아 공식) | **-23.9%** | ✅ AmazonGlobal — Expedited $6.99~ + 중량 | $200 이하 면세(신발) · DDP |
 | U-12 | **Anker 737 Power Bank 24,000mAh 140W** | 전자·소형가전 | Amazon US (S-01) | **$109.99** (10% 쿠폰 $98.99) | ₩156,636 (쿠폰 ₩141,907) | ₩232,560 (에누리 최저, 12-29) | **-32.6%** | ⚠ 확인 필요 — 리튬이온 88.8Wh로 국제배송 제한 가능(결제 창 확인) | $200 면세 · DDP |
+| U-13 | **TYMO RING 헤어 스트레이트닝 브러시 (HC100 / 5단계 온도)** | 뷰티·헤어스타일링 | Amazon US (S-01) | **$47.99** (정가 $59.99, 20%↓ · Consumer Reports 추천) | 단품 ₩73,618 / $49 묶음 ₩64,259 | ₩83,700 (에누리 최저, 12-29) · 공식몰 ₩107,500~119,500 | **-23.2%** (묶음) / 단품 -12.0% / 공식몰 대비 -40.2% | ✅ AmazonGlobal — Expedited $6.99~ / 적격 $49↑ 무료($1.01 추가 시) | $200 면세 · DDP · 100-240V 프리볼트(미국 플러그→돼지코 필요) |
 
 ### 12.2 상품별 메모
 
@@ -647,6 +656,7 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 - **U-10 Carhartt Knit Cuffed Beanie** — $19.99(Heather Grey)/$24.99(Closeout). 단품 ₩36,126은 KREAM 최저(₩33,000)보다 비쌈 → $49 묶음 무료배송 시 ₩26,767(-18.9%). KREAM 최근 거래 ₩39,000(블랙).
 - **U-11 New Balance 990v6** — $157.17(12-27, 94일 29회 변동·최저 $137.55·평균 $195.74). 도착 ₩219,810~223,842로 공식몰 ₩289,000 대비 -23.9%. 미국판 → 국내 A/S 제한, 사이즈·색상별 가격·재고 차이 큼.
 - **U-12 Anker 737 Power Bank** — $109.99(10% 쿠폰 $98.99). 국내 최저 ₩232,560 대비 -32.6%. **리튬이온 88.8Wh 내장 — AmazonGlobal 국제배송 제한(hazmat) 가능 → 결제 화면에서 South Korea 배송 확인 후 노출. 불가 시 1차 노출 제외**(`automation_level: auto_direct_check_required`).
+- **U-13 TYMO RING 헤어 스트레이트닝 브러시** — Amazon $47.99(정가 $59.99·20%↓, Amazon 판매·TYMO US 배송, 4.3점·리뷰 86,241, 10K+ bought in past month). **Consumer Reports 'Best Deals Under $50' 추천**(Tymo Ring vs Drybar 비교). 에누리 최저 ₩83,700 대비 단품 도착 ₩73,618($47.99+$6.99, -12.0%)로 이득이 적고, **$49 무료배송 문턱에 $1.01만 더 채우면 ₩64,259(-23.2%, 공식몰 ₩107,500 대비 -40.2%)**. 100-240V 프리볼트지만 **미국 플러그 → 한국 돼지코(플러그 어댑터) 필요**. 배터리 없는 유선 제품이라 국제배송 제한 없음. 5단계 온도(266~410℉)·20초 예열·30분 자동 꺼짐·360° 회전 코드, 0.33kg.
 
 ### 12.3 신규 미국 판매처 (S-54~S-63)
 
@@ -679,6 +689,7 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 - **iHerb (S-02)**: ₩40,000↑ 무료 / 미만 약 ₩6,000. 최대 9kg·주문가 $150 이하·건기식 6병. **단품이 문턱 미달이면 배송비를 더해 비교**(U-06 1통 ₩20,862 vs 쿠팡 ₩19,603 → 비쌈 / 3통 ₩14,862 → -24.2%).
 - **Amazon US (S-01)**: Expedited $6.99~ / Priority $10.99~ + 품목별 중량. 적격 상품 $49↑ Standard 무료(기간 한정). DDP(Import Fees Deposit, 차액 환급). **단품 도착가가 국내보다 비싸면 '$49 묶음 시' 도착가로 병기**(U-07·U-10·U-09).
 - **리튬배터리·에어로졸·향수·식품**: AmazonGlobal 국제배송 제한 가능 → 결제 화면에서 South Korea 배송 불가 시 1차 노출 제외(U-12).
+- **전기·히팅 제품**: 배터리 없는 유선 히팅 제품은 국제배송 제한 없음. **100-240V 프리볼트 확인 + 미국 플러그 → 한국 돼지코(플러그 어댑터) 필요** 안내(U-13 TYMO RING).
 - **세일가·할인 코드**: iHerb 25% 장바구니 할인·NYPRE30, Amazon 10% 쿠폰 → `price_buffer_pct` 5% + 정가 기준 병행 계산. iHerb KR 쿠팡 대비 88% 저렴(5,176개 중 4,543개, VitaPrice 12-29).
 - **의류·신발**: $200 초과 시 관세 13%+부가세 10% → 즉시 비경제. US 사이즈 환산·국제 반품 비용 고려(U-11).
 - **1차 노출**: `automation_level` = `auto_direct`만. `auto_direct_check_required`는 결제 전 확인 후 노출, `forwarder_only`/`excluded` 판매처·상품은 비노출.
@@ -687,10 +698,11 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
 
 - iHerb 상품 페이지: https://kr.iherb.com/pr/youtheory-collagen-290-tablets/59088 · .../california-gold-nutrition-antarctic-krill-oil-...-500-mg-120-fish-gelatin-softgels/71630 · .../california-gold-nutrition-probiotics-...-10-strain-blend-25-billion-cfu-60-veggie-capsules/95327 · .../enzymedica-digest-basic-180-capsules/52046 · .../eucerin-advanced-repair-cream-dry-to-very-dry-skin-fragrance-free-16-oz-454-g/96829 · .../mielle-scalp-hair-strengthening-oil-rosemary-mint-2-fl-oz-59-ml/110487
 - VitaPrice (아이허브 vs 쿠팡): https://vitaprice.net/ (2026-12-29)
-- Amazon: https://www.amazon.com/dp/B00TTD9BRC (CeraVe) · .../dp/B0FK19911W (Owala) · .../dp/B0G67239QQ (YETI) · .../dp/B08Q3JZWD8 (Carhartt) · .../dp/B09VPHVT2Z (Anker 737)
+- Amazon: https://www.amazon.com/dp/B00TTD9BRC (CeraVe) · .../dp/B0FK19911W (Owala) · .../dp/B0G67239QQ (YETI) · .../dp/B08Q3JZWD8 (Carhartt) · .../dp/B09VPHVT2Z (Anker 737) · https://www.amazon.com/dp/B07MMQ4BZH (TYMO RING, $47.99·정가 $59.99)
+- Consumer Reports — Best Deals Under $50 · Tymo Ring vs Drybar Face-Off (2026-12-29 확인) · 에누리 TYMO RING 최저 ₩83,700 · 티모코리아 공식몰 ₩107,500~119,500 (2026-12-29)
 - camelcamelcamel.co.kr: /product/B0G67239QQ · /product/B0DNGB9JGB · /product/B0GLFP7T57
 - 국내가: 에누리 https://price.enuri.com/catalog/148892676 (CeraVe ₩30,020) · lowestprice.kr 오왈라 ₩64,000 · YETI 코리아 ₩55,000 · KREAM Carhartt ₩30,000~39,000 · 뉴발란스 코리아 ₩289,000 · 에누리 Anker 737 ₩232,560
 - 판매처: eBay International Shipping https://pages.ebay.com/international-shipping/ · Jomashop https://help.jomashop.com/hc/en-us/articles/11923118455835-Do-you-ship-internationally · 더캐시백 Jomashop https://www.thecashback.kr/guide/jomashop · B&H https://www.bhphotovideo.com/find/HelpCenter/International.jsp · Newegg https://kb.newegg.com/knowledge-base/newegg-shipping-information · Vitacost https://www.vitacost.com/pages/domestic-shipping · 더캐시백 Sephora https://www.thecashback.kr/guide/sephora · getusagoods https://getusagoods.com/us-stores-that-dont-ship-internationally/ · iwishbag Nordstrom https://www.iwishbag.com/how-to-buy-from/nordstrom/south-korea
 - Amazon Global Shipping Rates https://www.amazon.com/gp/help/customer/display.html?nodeId=G3RFBWEWS8HAFWZP · Shipping Restrictions ...nodeId=G8UUV583T397XQ3R
 
-_12장 끝. 이 문서는 `sourcing-db.json`(v1.4.0, `us_outbound`·U-01~U-12·S-54~S-63)과 같은 데이터로 작성._
+_12장 끝. 이 문서는 `sourcing-db.json`(v1.4.1, `us_outbound`·U-01~U-13·S-54~S-63)과 같은 데이터로 작성._

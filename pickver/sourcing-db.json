@@ -1,10 +1,10 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "created": "2026-12-29",
     "last_updated": "2026-12-29",
-    "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 72종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 12) + 배송처 63곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 가성비 소싱.",
+    "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 73종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 13) + 배송처 63곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 가성비 소싱.",
     "currency_base": "KRW",
     "exchange_rates": {
       "verified": "2026-12-29",
@@ -18,21 +18,32 @@
       "note": "가격 표시는 각 항목 local_price에 원문 통화를 병기. 환율 변동 시 원화 환산 재계산 필요."
     },
     "counts": {
-      "products_total": 72,
+      "products_total": 73,
       "seed_products": 26,
       "new_candidates": 8,
       "k_export_products": 12,
       "th_outbound_products": 14,
-      "us_direct_products": 12,
-      "products": 72,
+      "us_direct_products": 13,
+      "products": 73,
       "stores": 63,
       "store_shipping": 63,
       "affiliate_programs": 13,
-      "update_log_entries": 10
+      "update_log_entries": 11
     },
     "updated_at": "2026-12-29"
   },
   "update_log": [
+    {
+      "date": "2026-12-29",
+      "version": "v1.4.1",
+      "type": "new",
+      "id": "U-13",
+      "field": "products (US direct), us_outbound, ops_rules.link_visibility_policy",
+      "old": "미국 직배송 12종(U-01~U-12)",
+      "new": "미국 직배송 13종(U-01~U-13): U-13 TYMO RING 헤어 스트레이트닝 브러시(HC100·5단계 온도) — Amazon US ASIN B07MMQ4BZH $47.99(정가 $59.99) ≈ ₩64,259, 에누리 최저 ₩83,700 대비 -23.2%($49↑ 무료직배송 묶음 시)·공식몰 ₩107,500 대비 -40%, Consumer Reports 'Best Deals Under $50' 추천, 100-240V 프리볼트(미국 플러그→돼지코 필요), 0.33kg / ops_rules.link_visibility_policy(hybrid: public_affiliate vs admin_only_proxy) 추가",
+      "source": "Amazon US B07MMQ4BZH · Consumer Reports · 에누리 2026-12-29",
+      "note": "Lee 승인 — 검증 완료 TYMO RING 미국관 12번째 상품 추가. 링크 노출 정책 하이브리드(3번) 확정."
+    },
     {
       "date": "2026-12-29",
       "version": "v1.4.0",
@@ -222,6 +233,37 @@
         "오프라인 매입 후 배대지 수동 합배송",
         "WhatsApp 수동 견적·미등록 상품 소싱"
       ]
+    },
+    "link_visibility_policy": {
+      "mode": "hybrid",
+      "decided_by": "Lee",
+      "decided_at": "2026-12-29",
+      "summary": "상품에 따라 원 판매처 링크 공개 여부를 나눈다 — 대형 글로벌 몰은 공개+어필리에이트, 로컬 특산품·고마진 소싱템은 내부 보관(고객 화면엔 Pickver 장바구니/구매대행 결제만 노출).",
+      "public_affiliate": {
+        "description": "고객에게 원 판매처 링크를 공개하고 어필리에이트 링크를 연결한다.",
+        "examples": [
+          "Amazon US (S-01)",
+          "iHerb (S-02)",
+          "Olive Young Global (S-30)"
+        ],
+        "criteria": "고객이 쉽게 검색할 수 있는 대형 글로벌 몰",
+        "ui_rule": "상품 카드·상세에 '판매처에서 보기' 버튼을 원 판매처(어필리에이트) 링크로 노출. 어필리에이트 링크가 아직 없으면 원 판매처 URL 그대로 노출."
+      },
+      "admin_only_proxy": {
+        "description": "원 판매처 링크는 관리자·내부 DB에만 보관하고 고객 화면에는 숨긴다 → Pickver 장바구니/구매대행 결제만 노출한다.",
+        "examples": [
+          "로컬 특산품",
+          "마진·차익이 큰 소싱템(태국·베트남·한국 합배송 등)"
+        ],
+        "ui_rule": "원 판매처 URL·몰명 비노출. 상품 카드·상세에는 '장바구니 담기'/구매대행 안내만 노출하고, 원 판매처 정보는 관리자 화면·내부 DB에서만 조회."
+      },
+      "product_field": "link_visibility",
+      "product_field_values": [
+        "public_affiliate",
+        "admin_only_proxy"
+      ],
+      "default_when_missing": "글로벌 대형 몰 상품은 public_affiliate, 로컬 특산품·합배송 소싱템은 admin_only_proxy로 판단",
+      "note": "U-13 TYMO RING(Amazon US)은 link_visibility: public_affiliate."
     }
   },
   "korea_customs": {
@@ -4975,6 +5017,56 @@
       "price_buffer_pct": 5,
       "margin_risk_note": "국내 최저 ₩232,560 대비 $109.99 도착 ₩156,636(-32.6%). 단, 리튬배터리 88.8Wh 내장으로 AmazonGlobal 국제배송이 막힐 수 있음 → 결제 전 확인하고 불가 시 1차 노출 제외. 'Only 18 left' 재고.",
       "notes": "140W PD3.1·3포트·스마트 디스플레이. 국내가의 약 2/3. 배터리 국제배송 리스크로 automation_level은 auto_direct_check_required."
+    },
+    {
+      "id": "U-13",
+      "priority": "core",
+      "direction": "us_outbound_kr",
+      "origin": "US",
+      "automation_level": "auto_direct",
+      "status": "Verified Recommendation",
+      "name": "TYMO RING 헤어 스트레이트닝 브러시 (HC100 / 5단계 온도)",
+      "category": "뷰티·헤어스타일링",
+      "subcategory": "헤어 스트레이트너 브러시",
+      "brand": "TYMO",
+      "media_source": "Consumer Reports - Best Deals Under $50",
+      "store": "Amazon US",
+      "source_store": "Amazon US",
+      "source_store_id": "S-01",
+      "url": "https://www.amazon.com/dp/B07MMQ4BZH",
+      "source_url": "https://www.amazon.com/dp/B07MMQ4BZH",
+      "asin": "B07MMQ4BZH",
+      "currency": "USD",
+      "price_local": 47.99,
+      "price_usd": 47.99,
+      "price_krw": 64259,
+      "local_price": "$47.99 (2026-12-29, Amazon 판매·TYMO US 배송 · 정가 $59.99에서 20%↓ · 4.3점·리뷰 86,241 · 10K+ bought in past month)",
+      "regular_price_krw": 80327,
+      "price_type": "sale",
+      "weight_kg": 0.33,
+      "weight_basis": "추정(본체+내열장갑+클립 2개+파우치+포장)",
+      "ships_to_korea": true,
+      "ships_to_korea_condition": "Amazon.com 판매(TYMO US) — AmazonGlobal 한국 직배송 대상(결제 전 배송지 확인). 배터리 없는 유선 히팅 제품이라 리튬이온 국제배송 제한 없음",
+      "ships_globally": true,
+      "ships_globally_regions": "AmazonGlobal 100+ 국가",
+      "shipping_fee_to_kr": "한국행 Expedited $6.99~(≈₩9,360) + 품목별 중량 추가 · 적격 상품 $49↑ AmazonGlobal Standard 무료(기간 한정)",
+      "free_shipping_threshold": "적격 상품 $49 (AmazonGlobal Standard, 기간 한정) — $1.01만 더 채우면 무료배송",
+      "landed_1unit_krw": 73618,
+      "dest_lowest_price": 83700,
+      "kr_lowest_krw": 83700,
+      "kr_lowest_source": "에누리 최저 ₩83,700(무료배송, 2026-12-29) · 티모코리아 공식몰 ₩107,500~119,500",
+      "savings_pct": "-23.2%",
+      "savings_vs_kr_pct": 23.2,
+      "duty_free_limit": "미국발 목록통관 $200 이하 면세 — $47.99 한도 안",
+      "customs_note": "100-240V 프리볼트(미국 플러그→한국 돼지코 필요), 미국발 $200 이하 목록통관 면세, Amazon $49 이상 무료직배송($1.01 추가 시 무료배송)",
+      "affiliate_program": "Amazon Associates — 뷰티 3%(참고)",
+      "link_visibility": "public_affiliate",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "국내 최저 ₩83,700 대비 단품 도착 ₩73,618(-12.0%)로 이득이 적고, $49 무료배송 문턱을 $1.01만 더 채우면 ₩64,259(-23.2%, 공식몰 ₩107,500 대비 -40.2%). 정가 $59.99 복귀 시 +25% 위험(현재 20% Savings 표기).",
+      "notes": "Consumer Reports 'Best Deals Under $50' 추천(TYMO RING vs Drybar 비교). 5단계 온도(266~410℉)·20초 급속 예열·30분 자동 꺼짐·360° 회전 코드·100-240V 프리볼트. 미국 플러그 → 한국 돼지코(플러그 어댑터) 필요. 배터리 없는 유선 제품."
     }
   ],
   "ems_rates_kr_outbound": {
@@ -7504,7 +7596,7 @@
   "us_outbound": {
     "meta": {
       "name": "Pickver US → KR (미국 직배송) 가성비 상품 소싱",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "created": "2026-12-29",
       "last_updated": "2026-12-29",
       "currency_base": "KRW",
@@ -7516,11 +7608,11 @@
         "note": "camelcamelcamel.co.kr 12-29 환산 환율 $1=₩1,339, 관세청 고시 과세환율(12-27~01-02) ₩1,338.48"
       },
       "counts": {
-        "products": 12,
+        "products": 13,
         "new_stores": 10,
-        "sources": 31
+        "sources": 34
       },
-      "description": "미국 직배송 가성비 상품 12종(U-01~U-12: 건강기능식품 4·미국 뷰티 3·주방/텀블러 2·패션/아웃도어 2·전자 1) + 신규 미국 판매처 10곳(S-54~S-63, 직배송 5·조건부 1·미지원 4) + 미국발 통관·면세·라우트 판단기준",
+      "description": "미국 직배송 가성비 상품 13종(U-01~U-13: 건강기능식품 4·미국 뷰티 3·헤어 스타일링 1·주방/텀블러 2·패션/아웃도어 2·전자 1) + 신규 미국 판매처 10곳(S-54~S-63, 직배송 5·조건부 1·미지원 4) + 미국발 통관·면세·라우트 판단기준",
       "review_note": "가격·배송 조건은 2026-12-29 확인. 정기 재확인 2027-01-05(7일 규칙). 환율·세일가 변동 잦음."
     },
     "lane": {
@@ -7611,6 +7703,7 @@
       "1차 노출은 automation_level 'auto_direct' 상품만. 'auto_direct_check_required'는 결제 전 확인 후 노출, 'forwarder_only'/'excluded' 판매처는 비노출."
     ],
     "open_items": [
+      "U-13 TYMO RING — 단품은 Expedited $6.99로 도착 ₩73,618(-12.0%), $49 무료배송 문턱($1.01 추가) 묶음 시 ₩64,259(-23.2%). 정가($59.99) 복귀·배송비 변동 재확인.",
       "U-12 Anker 737 — AmazonGlobal 한국 직배송 가능 여부(리튬이온 88.8Wh) 결제 화면·주소 설정 후 확인 필요.",
       "U-11 New Balance 990v6 — 사이즈·색상 옵션별 Amazon 재고·가격 차이, 국내 쿠팡 최저가 재확인.",
       "U-09 YETI — 국내 병행(크로켓 ₩37,300)과 동급이므로 '공식가 대비'로 표기 유지 여부 검토.",
@@ -7650,7 +7743,10 @@
       "Sephora 미국 직구 안내(더캐시백) — https://www.thecashback.kr/guide/sephora (2026-12-08)",
       "Vitacost Domestic Shipping — https://www.vitacost.com/pages/domestic-shipping (2026-12-29)",
       "Target·Costco·Best Buy 등 해외배송 불가 — https://getusagoods.com/us-stores-that-dont-ship-internationally/ (2026-10-26)",
-      "Nordstrom international orders(ESW) 관련 안내 — https://www.iwishbag.com/how-to-buy-from/nordstrom/south-korea (2026-12-24)"
+      "Nordstrom international orders(ESW) 관련 안내 — https://www.iwishbag.com/how-to-buy-from/nordstrom/south-korea (2026-12-24)",
+      "Amazon US TYMO RING (B07MMQ4BZH) — https://www.amazon.com/dp/B07MMQ4BZH (2026-12-29, $47.99·정가 $59.99)",
+      "Consumer Reports — Best Deals Under $50 · Tymo Ring vs Drybar Face-Off (2026-12-29 확인, TYMO RING 추천)",
+      "에누리 TYMO RING 국내 최저가 ₩83,700 · 티모코리아 공식몰 ₩107,500~119,500 (2026-12-29 확인)"
     ]
   }
 }
