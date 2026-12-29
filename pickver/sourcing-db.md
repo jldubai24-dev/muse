@@ -591,3 +591,17 @@ _이 문서는 `sourcing-db.json`과 같은 데이터로 생성된 사람이 읽
 - popkr — StyleKorean US (12-23) — <https://www.popkr.com/guides/is-stylekorean-legit> (2026-12-23)
 
 _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S-30~S-40)과 같은 데이터로 작성._
+
+---
+
+## 11. 태국 → 두바이(UAE) 인기제품 · 직배송 · 포워더 (`th_outbound`, v1.3.0, 2026-12-29)
+
+- **환율 기준**: 1 USD = 34.05 THB = 3.6725 AED = ₩1,338.6 (1 AED = 9.2716 THB)
+- **최저가 운송**: 태국 우체국 **International Air Parcel (Zone 5 UAE)** — 1kg 830 / 2kg 1,010 / 5kg 1,700 / 10kg 2,850 THB (7~15일, DDU). EMS World 정가보다 전 구간 저렴.
+- **직배송·포워더**: BKK Shoppers (FedEx DDP, 1kg 2,400 / 5kg 4,600 THB), ThaiSnackOnline ($40↑ 무료), Thai Nexus (특송+배대지, 2kg 2,300 / 5kg 3,446 THB), RNP Express (1~3kg 1,300 / 5kg 2,015 THB).
+- **추천/비추천 핵심**:
+  - 🟢 **높음**: Poy-Sian 야돔(두바이 3.2배, 10kg 합배송 여유 +159%), Fairtex 무에타이 쇼츠(1.93배, +66%)
+  - 🟡 **중간(벌크 전용)**: ChaTraMue 타이티 400g (2.9배, 10kg 합배송 시 +23%, 1~2kg 단건은 역마진)
+  - ⚪ **갭 상품(두바이 현지 미확인)**: Snail White, Mistine, Cathy Doll, Madame Heng 비누, Karmakamet, Bath & Bloom
+  - 🔴 **비추천(두바이 noon이 더 쌈)**: Tiger Balm 30g(−49%), Dentiste 치약 100g(−25%)
+- **통관·제한**: UAE 특송 CIF AED 300 이하 면세·VAT 면제 (등록 이커머스 AED 1,000 이하 관세 면제), 태국 우체국 유리병 액체(`Pim-Saen 8cc` 주의)·배터리·알코올 향수 불가.

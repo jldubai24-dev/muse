@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "created": "2026-12-29",
     "last_updated": "2026-12-29",
     "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 46종(한국행 34 + 한국→해외 K-제품 12) + 배송처 40곳(해외직구 29 + K-제품 직배송·포워더·셀러물류 11) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 소싱.",
@@ -24,8 +24,11 @@
       "k_export_products": 12,
       "stores": 40,
       "affiliate_programs": 13,
-      "update_log_entries": 8
-    }
+      "update_log_entries": 8,
+      "products": 60,
+      "store_shipping": 53
+    },
+    "updated_at": "2026-12-29"
   },
   "update_log": [
     {
@@ -115,6 +118,12 @@
       "new": "시드 26종 제품(패션 14·생활/뷰티/전자 9·오래 쓰는 쪽 3) + 제휴 프로그램 11종 + EMS 추정 요금표 반영. 전체 DB 초기 구축",
       "source": "attachments/2026-12-29/소싱·제휴 정리 문서-ae1952a4f1364936a18f4376e2efa59b.md",
       "note": "F-91W는 2개 비교에 중복 — 고유 제품 기준 26행"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-29",
+      "author": "Pickle",
+      "summary": "태국→두바이(UAE) 인기제품 14종(T-01~T-14), 태국 직배송·포워더·두바이 현지 판매처 13곳(S-41~S-53), Thailand Post Air Parcel/EMS 요금표 및 th_outbound 섹션 추가"
     }
   ],
   "ops_rules": {
@@ -1167,6 +1176,276 @@
       "price_buffer_pct": 5,
       "margin_risk_note": "수수료 12%·최소 $12로 소액 주문 불리. 요금은 2차 출처(2026-07-22 갱신). 공식 홈페이지 확인 필요.",
       "notes": "180일 무료 보관, 버블랩 $2. 대리구매 중심(링크 제공 10%·검색 20% 구버전 사례)."
+    },
+    {
+      "id": "S-41",
+      "name": "BKK Shoppers (bkk-th.com) — 태국 온라인몰 + UAE 직배송(FedEx DDP)",
+      "type": "th_outbound_direct_store",
+      "role": "direct_store",
+      "dispatch_region": "방콕",
+      "source_url": "https://bkk-th.com/en/shipping-uae",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "ships_globally": true,
+      "ships_globally_regions": "38개국 (걸프 6개국·영국·유럽·미국·캐나다 등). UAE 7개 토후국 전 지역 문앞 배송",
+      "shipping_fee_to_uae": "FedEx 특송, 관세·VAT(5%) 포함: 1kg 2,400 / 2kg 3,000 / 3kg 3,600 / 4kg 4,100 / 5kg 4,600 / 6kg 5,600 / 7kg 6,150 / 8kg 6,500 / 9kg 7,300 / 10kg 7,800 / 11kg 8,100 / 12kg 9,050 / 13kg 9,450 / 14kg 9,700 / 15kg 10,000 / 16kg 11,250 / 17kg 11,650 / 18kg 12,100 / 19kg 12,400 / 20kg 12,950 THB (2026-12 기준)",
+      "free_shipping_threshold": "없음. 45kg↑ 공항발송(항공화물) 별도(3–4일, 관세·세금 미포함)",
+      "expected_days": "방콕 준비 2–3영업일 + 특송 5–7일",
+      "billing": "실중량 vs 부피중량(L×W×H÷5,000) 중 큰 값, 1kg 미만 올림. 부피중량 5kg↑이면 포장 1kg 추가",
+      "duty_handling": "DDP — 관세·VAT 5% 선납(수령 시 추가 없음)",
+      "product_categories": "태국 뷰티·스킨케어 브랜드: Srichand, Mistine, Oriental Princess, Cute Press, MizuMi, Smooth E, 4U2, Her Hyness, Rojukiss, Plantnery, Dentiste, Koh-Kae, ChaTraMue, NaRaYa, Lolane, THANN + WhatsApp로 원하는 태국 제품 소싱 요청 가능(별도 서비스비 협의)",
+      "exclusions": "배터리, 알코올 베이스 향수, 우드(oud) 불가",
+      "contact": "WhatsApp +66 80 190 9959",
+      "affiliate_program": "미확인",
+      "notes": "'제품가에 소액 서비스비 포함' 문구(사이트 안내). 사이트에 없는 제품은 사진/링크를 WhatsApp으로 보내면 찾아서 견적. UAE 주소는 우편번호 없는 대신 동/빌라명·랜드마크·+971 5X 번호·Makani 번호 필요.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "요금표 'Rates last updated: December 2026'. 결제 전 FAQ/계산기 재확인."
+    },
+    {
+      "id": "S-42",
+      "name": "Thai Nexus (thainexus.co.th) — 태국 특송 + parcel forwarding (태국 주소 → UAE)",
+      "type": "th_outbound_forwarder",
+      "role": "forwarder_courier",
+      "dispatch_region": "방콕/후아힌 창고",
+      "source_url": "https://thainexus.co.th/en/lanes/thailand-to-uae",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "ships_globally": true,
+      "ships_globally_regions": "200+국가",
+      "shipping_fee_to_uae": "Express (6–9영업일, 도어투도어): Prime DDP 0.5kg 1,619 / 1kg 1,918 / 2kg 2,300 / 5kg 3,446 / 10kg 5,457 THB · Flex DAP 0.5kg 1,599 / 1kg 1,911 / 2kg 2,326 / 5kg 3,567 / 10kg 5,802 THB (2026-12-27 확인). 화물: 항공 1–2일 BKK→DXB/AUH, 해상 LCL 10–16일 Jebel Ali, FCL 20ft $2,240–3,200 / 40ft $2,880–4,000",
+      "free_shipping_threshold": "없음",
+      "expected_days": "6–9영업일 (Express Flex DAP) · 계절성: 라마단 기간 2–4일 지연",
+      "duty_handling": "DDP(관세·세금 포함) / DAP(수취인 부담) 선택",
+      "product_categories": "Shopee Thailand·Lazada Thailand 구매 대행(Buy For Me) + 태국 주소 mailbox + 합배송(카톤 재포장)",
+      "fees": "합배송 handling THB 100/박스 (Lite·Basic) · Standard 월 5박스 무료 후 100 · Premium 무료. 인바운드 수령 무료. Shipment Protection 3.5%(DAP) / 5%(DDP), 최소 THB 50/박스, kg당 THB 10,000 한도",
+      "contact": "WhatsApp +66 92 327 7723",
+      "affiliate_program": "미확인",
+      "notes": "2026-12-20 1차 조사에서는 Prime DDP 5kg 2,590 / 10kg 4,601 THB로 기록됐으나 2026-12-27 공개 페이지 표는 5kg 3,446 / 10kg 5,457 THB — 박스 규격·견적 조건 차이 가능. 라이브 계산기가 binding quote(가격은 반드시 계산기로 확인).",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "가격 차이(2,590 vs 3,446) 원인 미확인 — 견적 시 계산기 캡처 보관."
+    },
+    {
+      "id": "S-43",
+      "name": "YallaBuyThai (yallabuythai.com) — 태국 구매대행·배대지 (UAE 배송)",
+      "type": "th_outbound_forwarder",
+      "role": "forwarder_buyfor_me",
+      "dispatch_region": "태국 좀티엔/파타야 창고",
+      "source_url": "https://yallabuythai.com/l/en/pricing",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "ships_globally": true,
+      "shipping_fee_to_uae": "국가·무게별 운송사 계산기(예시 견적: 제품 5개 1,200 THB + Buy For Me 20% 430 THB + 배송 1.2kg 950 THB = 합계 2,580 THB). UAE 배송비 표는 '추정 후 확정' — 공개 단가표 없음",
+      "fees": "Buy For Me 수수료: 제품가+배송비의 20% · 합배송(consolidation) 출시 후 3개월 무료(이후 소액) · 태국 주소 무료",
+      "expected_days": "운송사 선택에 따라 다름(계산기 표시)",
+      "duty_handling": "수취인 부담(DDU) — YallaBuyThai는 운송사가 아니며 관세 미대납",
+      "payment": "Visa / Mastercard / American Express / Apple Pay / Google Pay",
+      "notes": "상품 사진을 올리면 태국에서 찾아주는 기능. 사진·검수는 요청 시에만. 계산기 수치는 견적이 아님(확인 필요).",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "UAE 실측 운임 공개표 없음 — 실제 견적으로만 판단."
+    },
+    {
+      "id": "S-44",
+      "name": "ThaiSnackOnline (thaisnackonline.com) — 태국 스낵·식품 세계 직배송",
+      "type": "th_outbound_direct_store",
+      "role": "direct_store",
+      "dispatch_region": "방콕",
+      "source_url": "https://www.thaisnackonline.com/faq",
+      "ships_to_uae": true,
+      "ships_to_korea": true,
+      "ships_globally": true,
+      "ships_globally_regions": "64개국+ (UAE 포함 — UAE 통관 '지금까지 문제 없음' 안내)",
+      "shipping_fee_to_uae": "한국행도 동일 구조: $40 미만 flat $10 (12–21일) · $40↑ STANDARD 무료(12–21일) · $200↑ EXPRESS 무료(5–10일). EMS 유료 옵션 별도",
+      "expected_days": "준비 3–7일 + STANDARD 12–21일 / EXPRESS 5–10일",
+      "duty_handling": "관세 미포함(현지 세관 부과 가능)",
+      "product_categories": "태국 스낵·조미료·음료·스위트 등 식품 중심(화장품·의약품 없음)",
+      "contact": "Tel +66 91 562 0138 (06:00–18:00 GMT+7) · thaisnackonline@hotmail.com",
+      "affiliate_program": "미확인",
+      "notes": "'Real NET price with FREE shipping' · 배송 실패 시 100% 환불(조건). 주문 후 7일 내 송장번호. 이웃국가 30% 할인(NB30)은 한국 포함, UAE 미포함.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "식품 전용 — 뷰티·허브 제품엔 부적합."
+    },
+    {
+      "id": "S-45",
+      "name": "Thailand Post (태국 우체국) — EMS World / International Air Parcel / ePacket",
+      "type": "postal_operator",
+      "role": "postal",
+      "dispatch_region": "태국 전국 우체국",
+      "source_url": "https://www.thailandpost.co.th/un/article_detail/product/547/18455",
+      "ships_to_uae": true,
+      "ships_to_korea": true,
+      "shipping_fee_to_uae": "EMS World Zone 3: 0.5kg 1,500 / 1kg 1,720 / 2kg 2,160 / 5kg 3,480 / 10kg 5,680 / 20kg 10,080 THB (20% 할인 열: 0.5kg 1,200 / 1kg 1,376 / 2kg 1,728 / 5kg 2,784 / 10kg 4,544 / 20kg 8,064). International Air Parcel Zone 5: 1kg 830 / 2kg 1,010 / 5kg 1,700 / 10kg 2,850 / 20kg 5,290 / 30kg 7,750 THB. ePacket UAE 가능(계산기 기본가 189 THB — 중량별 미확인)",
+      "expected_days": "EMS World 아시아 존 3–5영업일 · Air Parcel 약 7–15일 · ePacket 7–14일",
+      "duty_handling": "DDU(관세·VAT 별도, 수취인 부담). EMS World·Air Parcel 모두 실중량 과금(부피중량 없음)",
+      "limits": "EMS World 최대 20kg(2015 zoning PDF)~30kg(2026 조건표) — 확인 필요 · Air Parcel 최대 30kg · ePacket 최대 2kg",
+      "notes": "EMS World 요금표 정가·20% 할인 열 병기. Air Parcel 2025-05-30 발효(2568) Zone 5(UAE) 30kg까지. 20% 할인이 상시 적용되는지 결제 전 우체국 계산기(thailandpost.co.th/un/rate_result)로 재확인 필요.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "공식 PDF 기준표라 안정적. 다만 20% 할인 적용 여부·최대 중량 확인 필요."
+    },
+    {
+      "id": "S-46",
+      "name": "RNP Express (rnpexpress.com) — 태국→UAE 항공 특송 (3–5영업일)",
+      "type": "th_outbound_courier",
+      "role": "forwarder_courier",
+      "dispatch_region": "방콕 라드끄라방",
+      "source_url": "https://www.rnpexpress.com/en/shipping-to-the-uae/",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "shipping_fee_to_uae": "1–3kg 1,300 THB · 4kg 1,690 · 5kg 2,015 · 6kg 2,405 · 7kg 2,730 · 8kg 3,120 · 9kg 3,510 · 10kg 3,835 · 11kg 4,225 · 12kg 4,550 · 13kg 4,940 · 14kg 5,330 · 15kg 5,655 · 16kg 6,045 · 17kg 6,435 · 18kg 6,760 · 19kg 7,150 · 20kg 7,475 · 21–44kg 371 THB/kg · 45–70kg 364 THB/kg · 71–99kg 358 THB/kg",
+      "expected_days": "3–5영업일 (도어투도어, 7개 토후국)",
+      "billing": "실중량 vs 부피중량(÷5,000) 중 큰 값. 방콕·논타부리·파툼타니·사뭇프라칸 무료 픽업",
+      "duty_handling": "미포함(DDU) — 사이트에 '물품가 $250 이하/주소로 관세 회피' 안내(공식 UAE 규정은 AED 300 면세). 영어 라벨 무료",
+      "contact": "LINE(공식), rnpexpress.com",
+      "notes": "2026-12-20 1차 조사 당시 '1~3kg 1,300' 기록과 2026-12-29 페이지 일치. 볼륨 중량 주의",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "부피중량(÷5,000) 과금이 커서 큰 박스 주의."
+    },
+    {
+      "id": "S-47",
+      "name": "LIDI Express (lidiexpress.com) — 태국→UAE 특송 (방콕 픽업)",
+      "type": "th_outbound_courier",
+      "role": "forwarder_courier",
+      "dispatch_region": "방콕",
+      "source_url": "https://www.lidiexpress.com/worldwide/uae/",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "shipping_fee_to_uae": "UAE 최저가 기준: 시작 917 THB / 최저 331 THB/kg (많이 보낼수록 kg당 저렴). 중량별 상세 요금표는 비공개(견적)",
+      "expected_days": "3–5일",
+      "billing": "실중량 vs 부피중량(÷5,000) 중 큰 값 · 연료할증·원거리할증 없음 · 방콕·주변 픽업",
+      "duty_handling": "미확인(견적 시 문의)",
+      "contact": "LINE @lidi · 088-946-4144 · 061-946-2464 · info@lidiexpress.com",
+      "notes": "보험 최대 3,000 THB. 모든 도시 도어투도어.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "세부 요금표 비공개 — 대량(50kg↑)에서 RNP·우체국보다 저렴할 수 있음(331 THB/kg)."
+    },
+    {
+      "id": "S-48",
+      "name": "ThaiBeautyShops (thaibeautyshops.com) — UAE 배송 불가 (참고)",
+      "type": "th_outbound_direct_store",
+      "role": "not_shipping_to_uae",
+      "dispatch_region": "태국",
+      "source_url": "https://thaibeautyshops.com/pages/shipping-policy",
+      "ships_to_uae": false,
+      "ships_to_korea": false,
+      "shipping_fee_to_uae": "해당 없음 — 배송 국가: 호주·오스트리아·벨기에·캐나다·체코·덴마크·핀란드·프랑스·독일·인도·아일랜드·이탈리아·일본·네덜란드·뉴질랜드·폴란드·포르투갈·스페인·스웨덴·영국·미국(UAE 미포함)",
+      "expected_days": "발송 후 8–12영업일(해당 국가)",
+      "duty_handling": "관세 포함(DDP) — 해당 국가만",
+      "notes": "브랜드: Hong Thai, Vaseline, Snake Brand, Smooth E, Plantnery, Srichand, Asantee, Poy-Sian, Madame Heng, MizuMi, Tiger Balm, Dettol. UAE 고객은 이용 불가 — 참고용.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "해당 없음."
+    },
+    {
+      "id": "S-49",
+      "name": "Thai Ranee (thairanee.com) — 두바이 현지 태국제품 온라인몰 (경쟁·가격 벤치마크)",
+      "type": "uae_local_store",
+      "role": "uae_local_benchmark",
+      "dispatch_region": "UAE (두바이·샤르자·아즈만)",
+      "source_url": "https://thairanee.com/",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "shipping_fee_to_uae": "UAE 배송: 25km 반경 무료 · AED 149 이상 무료 · 미만 AED 15 · 두바이·샤르자·아즈만 일부 지역 당일/익일",
+      "expected_days": "당일/익일(일부 지역) ~ 1–2일",
+      "duty_handling": "현지 판매 — 해당 없음",
+      "product_categories": "Poy-Sian(Mark II·Pim-Saen 8cc·12개입 박스), Tiger Balm Fever Patch, Supaporn·Bennett·Precious Skin 비누, Oriental Princess 세럼, Cathy Doll 마스크, Mistine Debutant Talc, A Bonne 로션, The Elf 젤 등",
+      "notes": "가격 예: Poy-Sian Mark II AED 10(정가 20) · Pim-Saen 8cc AED 10(정가 15) · 12개입 박스 AED 99 · Tiger Balm Fever Patch AED 34 · Bennett Extra White 130g AED 20 · Supaporn 비누 100g AED 19 · Mistine Talc AED 28 · Cathy Doll 마스크 AED 14",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "세일가 위주 — 정가 기준 비교 필요."
+    },
+    {
+      "id": "S-50",
+      "name": "EAT Thai Market / Thai Souk (eatthaimarket.com) — 두바이 워터프런트마켓 태국 슈퍼",
+      "type": "uae_local_store",
+      "role": "uae_local_benchmark",
+      "dispatch_region": "Dubai Waterfront Market (Thai Souk) + 온라인 (UAE·사우디·바레인)",
+      "source_url": "https://eatthaimarket.com/",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "product_categories": "태국 식품·스낵·허브·웰니스·뷰티 (Thai Souk Dubai, Suvarnabhumi Bahrain, Dammam)",
+      "notes": "가격 예: ChaTraMue Thai Tea 400g AED 29.95 · Poy-Sian Nasal Inhaler(톱픽) · THAYA 건조망고 200g AED 21 · I Love Fruits 건조망고 250g AED 25 · Kunna 초코망고 58g AED 30 · Doi Kham 140g AED 30 · Cafe Amazon 브라우니 AED 17 · Sutharos 똠얌세트 AED 15 · Healthy Boy 간장 700ml AED 15",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "가격은 사이트 게시 기준(일부 2022–2024 게시)."
+    },
+    {
+      "id": "S-51",
+      "name": "Haleemah Thai Mart (haleemahgroup.com) — 두바이 인터내셔널시티 태국 마트",
+      "type": "uae_local_store",
+      "role": "uae_local_benchmark",
+      "dispatch_region": "Dubai International City (Al Awir Rd)",
+      "source_url": "https://haleemahgroup.com/thai-mart-by-haleemah/",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "product_categories": "건식품·스낵·생활·퍼스널케어·음료·기념품·우드 (카테고리 수: 식품 357, 스낵 169, 생활 151, 퍼스널케어 136, 음료 110)",
+      "notes": "가격 예: ChaTraMue 400g AED 29.95 · Tiger Balm Red 19.4g AED 35 · 10g AED 25 · Mama 컵라면 87g AED 7.50 · Bennett Papaya Soap 160g AED 35 · Birdy 라떼 356g AED 32 · Pipo 젤리 AED 5 · Chaokoh 코코넛밀크 1L AED 22.95 · Sriraja Panich 칠리소스 570ml AED 14.95 · Taro 피시스낵 AED 4.5–8.99",
+      "contact": "+971 4 564 3659 · Sun–Thu 10–22, Fri–Sat 10–23",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "가격이 Thai Souk·noon보다 높은 품목 다수(예: Tiger Balm 19.4g AED 35 vs noon AED 7.99)."
+    },
+    {
+      "id": "S-52",
+      "name": "ThaiNex Wholesale (thainex.com/wholesale/uae) — 방콕 B2B 태국제품 도매 (UAE 수출)",
+      "type": "th_wholesale_b2b",
+      "role": "wholesale_b2b",
+      "dispatch_region": "방콕",
+      "source_url": "https://thainex.com/wholesale/uae",
+      "ships_to_uae": true,
+      "ships_to_korea": false,
+      "product_categories": "2,508개 제품·148개 태국 브랜드·6개 카테고리 (Cathy Doll, Sivanna Colors, Mistine, JOJI, Precious Skin, BeNice, Green Seven, NIVEA, Snake Brand, MizuMi, Handy Herb, Srichand, Tiger Balm, Namman Muay, Hanuman, Novolife, Rasyan, 4K Plus, Beauty Buffet 등)",
+      "shipping_fee_to_uae": "견적제(비공개) — 문의 시 서면 견적. 수입 통관·수입 허가(UAE)는 수입자 책임",
+      "notes": "두바이·아부다비·샤르자·아짐만 및 걸프 재수출 바이어 대상. English/Arabic/Thai 응대. 도매 발주(사입) 시 유력 채널.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "단가는 견적제."
+    },
+    {
+      "id": "S-53",
+      "name": "Konvy (konvy.com) — 태국 최대 뷰티몰 (해외배송 불가 → 포워더 경유)",
+      "type": "th_domestic_only_store",
+      "role": "domestic_only_use_forwarder",
+      "dispatch_region": "방콕",
+      "source_url": "https://www.konvy.com/",
+      "ships_to_uae": false,
+      "ships_to_korea": false,
+      "shipping_fee_to_uae": "해당 없음 — 국제배송 미지원(제3자 배대지 안내 기준). 태국 주소로 받아 S-42/S-43 포워더 경유",
+      "notes": "1,200+ 브랜드, 태국 내 ฿499↑ 무료배송, 1–3영업일. Thai Nexus·YallaBuyThai가 Shopee/Lazada의 'Buy For Me'·mailbox 서비스로 Konvy도 가능한지 확인 필요.",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "국제직배송 없음."
     }
   ],
   "products": [
@@ -2675,6 +2954,1254 @@
       "affiliate_program": "미확인",
       "margin_risk_note": "무게 0.8kg — 포워더 합배송 시 마진 -33%. 직배송 전용 상품(무료 문턱 채우기용).",
       "notes": "OY Global 베스트 8위. '품절대란템' 표기. 고체 방향제(액체·스프레이 아님) — 항공 가능성 높음."
+    },
+    {
+      "id": "T-01",
+      "priority": "core",
+      "name": "포이시안 마크II 야돔 (Poy-Sian Mark II Nasal Inhaler 2ml)",
+      "name_th": "ยาดมโป๊ยเซียน มาร์คทู 2 มล.",
+      "brand": "Poy-Sian (Gold Cup / Bertram Chemical)",
+      "category": "허브·웰니스",
+      "price_thb_low": 22,
+      "price_thb_high": 25,
+      "price_thb_typical": 24,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿22–25/개 (7-Eleven·Big C·Lotus's·약국). BigGo TH ฿22–23, ร้านยาออนไลน์ ฿24, vcare-plus 프로모 ฿15",
+      "price_source": "wantofly.com/th/pharmacy/poy-sian-nasal-inhaler (2026-12-10, BigGo TH 기준 ฿22–23) · moombhesaj.com ฿24 · 711thaisnacks.com $24.00 THB",
+      "weight_kg": 0.02,
+      "weight_basis": "추정(2ml 플라스틱 튜브 약 15g + 박스 지분)",
+      "direct_channels": [
+        "BKK Shoppers (WhatsApp 발주·소싱 가능)",
+        "Thai Nexus (Shopee/Lazada 구매→태국 mailbox→합배송)",
+        "YallaBuyThai (구매대행 20%)"
+      ],
+      "uae_local_low": 8.3,
+      "uae_local_high": 20.0,
+      "uae_local_examples": [
+        {
+          "store": "Thai Ranee (thairanee.com, UAE)",
+          "price_aed": 10.0,
+          "note": "세일가, 정가 AED 20 · Poy-Sian Brand Mark II Nasal Inhaler 1.7ml",
+          "url": "https://thairanee.com/collections/herbal-natural-wellness"
+        },
+        {
+          "store": "noon.com (UAE)",
+          "price_aed": 8.3,
+          "note": "Pack of 3 Mark-2 Nasal Stick AED 25 → 개당 8.33",
+          "url": "https://www.noon.com/api/pack-of-3-pim-saen-balm-oil-mark-2-nasal-stick/ZA4B63D171C0540CF5860Z/p/"
+        }
+      ],
+      "restriction": "액체(멘톨·유칼립투스 오일) 함유 — 태국 우체국 국제우편 액체 조건(비위험물·밀폐·유리용기 아님·태국 FDA 표기) 충족 필요. 소량은 보통 통과.",
+      "notes": "7-Eleven 계산대 옆 대표 효자상품. 두바이 현지 태국마트·noon·Thai Ranee 모두 취급 → 마진 낮음(도매 12개입 ฿289/12≈฿24). 세트·번들에 곁들이는 '트래픽 아이템'으로 적합.",
+      "margin_risk_note": "UAE 현지 최저가(noon 3개입 AED 25 → 개당 8.33) 기준 마크업 약 3.2배. 1kg 단독 발송 시 배송비가 상품가의 30배 이상 — 반드시 합배송.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 6,
+          "landed_thb": 30,
+          "landed_aed": 3.2,
+          "landed_krw": 1168
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 5,
+          "landed_thb": 29,
+          "landed_aed": 3.2,
+          "landed_krw": 1151
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 9,
+          "landed_thb": 33,
+          "landed_aed": 3.6,
+          "landed_krw": 1301
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 11,
+          "landed_thb": 35,
+          "landed_aed": 3.8,
+          "landed_krw": 1372
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 16,
+          "landed_thb": 40,
+          "landed_aed": 4.3,
+          "landed_krw": 1557
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 8,
+          "landed_thb": 32,
+          "landed_aed": 3.4,
+          "landed_krw": 1245
+        }
+      },
+      "thai_price_aed_equiv": 2.6,
+      "uae_lowest_markup_multiple": 3.21,
+      "uae_lowest_markup_pct": 221,
+      "headroom_air10_vs_uae_low_pct": 159,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "high"
+    },
+    {
+      "id": "T-02",
+      "priority": "core",
+      "name": "포이시안 핌사엔 밤오일 8cc (Poy-Sian Pim-Saen Balm Oil, cotton 8cc)",
+      "name_th": "พิมเสนน้ำโป๊ยเซียน แบบสำลี 8 ซีซี",
+      "brand": "Poy-Sian",
+      "category": "허브·웰니스",
+      "price_thb_low": 25,
+      "price_thb_high": 32,
+      "price_thb_typical": 28,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿25–32/병 (Shopee·약국). freshourmarket ฿32 · Shopee ฿25–35",
+      "price_source": "priceza.com (Poysian) — Shopee ฿25~35 · freshourmarket.com ฿32",
+      "weight_kg": 0.025,
+      "weight_basis": "추정(8cc 유리병 약 20g + 포장)",
+      "direct_channels": [
+        "BKK Shoppers (소싱)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai (구매대행)"
+      ],
+      "uae_local_low": 8.25,
+      "uae_local_high": 25.0,
+      "uae_local_examples": [
+        {
+          "store": "Thai Ranee (UAE)",
+          "price_aed": 10.0,
+          "note": "세일가 정가 AED 15 · Pim-Saen Balm Oil 8cc · 12개입 박스 AED 99 (개당 8.25)",
+          "url": "https://thairanee.com/products/poy-sian-pim-saen-balm-oil-8cc-12-pieces"
+        },
+        {
+          "store": "noon.com (UAE)",
+          "price_aed": 25.0,
+          "note": "Poy Sian Herbal Balm Oil 8cc 단품 AED 25 · 12개입 AED 180 (개당 15)",
+          "url": "https://www.noon.com/api/poy-sian-herbal-balm-oil-8cc/Z848F593AFDF4729D3B70Z/p/"
+        }
+      ],
+      "restriction": "액체·유리병 — 태국 우체국 액체 규정상 '유리 용기 불가' 조항 있음 → EMS/항공소포 반송 위험. BKK Shoppers·포워더/특송 또는 플라스틱 용기 제품 권장. 확인 필요.",
+      "notes": "12개입 박스가 도매 단위로 인기. 두바이 태국마트 진열 상품과 동일 — 경쟁 상품.",
+      "margin_risk_note": "유리병 액체라 우체국 반송 리스크. 두바이 현지 최저 AED 8.25(12개입) 기준 마크업 약 2.7배.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 7,
+          "landed_thb": 35,
+          "landed_aed": 3.8,
+          "landed_krw": 1381
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 7,
+          "landed_thb": 35,
+          "landed_aed": 3.7,
+          "landed_krw": 1361
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 11,
+          "landed_thb": 39,
+          "landed_aed": 4.2,
+          "landed_krw": 1547
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 14,
+          "landed_thb": 42,
+          "landed_aed": 4.5,
+          "landed_krw": 1637
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 20,
+          "landed_thb": 48,
+          "landed_aed": 5.1,
+          "landed_krw": 1867
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 10,
+          "landed_thb": 38,
+          "landed_aed": 4.1,
+          "landed_krw": 1478
+        }
+      },
+      "thai_price_aed_equiv": 3.0,
+      "uae_lowest_markup_multiple": 2.73,
+      "uae_lowest_markup_pct": 173,
+      "headroom_air10_vs_uae_low_pct": 117,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "high"
+    },
+    {
+      "id": "T-03",
+      "priority": "core",
+      "name": "타이거밤 레드/화이트 연고 30g (Tiger Balm Ointment)",
+      "name_th": "ยาหม่องไทเกอร์บาล์ม แดง/ขาว 30 ก.",
+      "brand": "Tiger Balm",
+      "category": "허브·웰니스",
+      "price_thb_low": 80,
+      "price_thb_high": 102,
+      "price_thb_typical": 92,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿80–102/30g (TOPS ฿102 · vcare ฿80 · Big C/Makro ฿92–102). 19.4g ฿82 (Big C/Tops, 2026-09)",
+      "price_source": "tops.co.th (฿102) · vcare-plus.com (฿80) · 123viajando.com 2026-09 (Big C·Makro·Tops ฿92–102, 19.4g ฿82)",
+      "weight_kg": 0.1,
+      "weight_basis": "추정(30g 유리병 약 90g + 박스)",
+      "direct_channels": [
+        "BKK Shoppers (소싱)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": 6.62,
+      "uae_local_high": 10.25,
+      "uae_local_examples": [
+        {
+          "store": "noon.com TIGER 공식스토어 (UAE)",
+          "price_aed": 6.62,
+          "note": "Red Ointment 30g AED 6.62 (정가 10.25, -35%) · White 30g AED 9~10.25 · 19.4g AED 7.99 · 10g AED 5",
+          "url": "https://www.noon.com/api/tiger/all-health-products-ae/"
+        },
+        {
+          "store": "Haleemah Thai Mart (Dubai International City)",
+          "price_aed": 35.0,
+          "note": "Tiger Balm Red Ointment 19.4g AED 35 · 10g AED 25 (태국마트 기준 고가)",
+          "url": "https://haleemahgroup.com/thai-mart-by-haleemah/"
+        }
+      ],
+      "restriction": "고체 연고(유리병) — 액체 아님. 위험물 아님.",
+      "notes": "noon 공식 유통가가 태국 소매가와 거의 동일(AED 6.62≈฿61) → 직배송 경쟁력 없음. 반면 두바이 태국마트는 3.5~4배 가격 → '태국마트 대비 싸게' 포지셔닝은 가능하나 noon과 비교당하면 약함.",
+      "margin_risk_note": "noon 대비 역마진 — 직배송 추천 대상 아님. 현지 태국마트 대비로만 가격 메리트.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 28,
+          "landed_thb": 120,
+          "landed_aed": 13.0,
+          "landed_krw": 4737
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 26,
+          "landed_thb": 118,
+          "landed_aed": 12.8,
+          "landed_krw": 4656
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 45,
+          "landed_thb": 137,
+          "landed_aed": 14.8,
+          "landed_krw": 5403
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 55,
+          "landed_thb": 147,
+          "landed_aed": 15.8,
+          "landed_krw": 5762
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 78,
+          "landed_thb": 170,
+          "landed_aed": 18.3,
+          "landed_krw": 6683
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 38,
+          "landed_thb": 130,
+          "landed_aed": 14.1,
+          "landed_krw": 5124
+        }
+      },
+      "thai_price_aed_equiv": 9.9,
+      "uae_lowest_markup_multiple": 0.67,
+      "uae_lowest_markup_pct": -33,
+      "headroom_air10_vs_uae_low_pct": -49,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "not_competitive"
+    },
+    {
+      "id": "T-04",
+      "priority": "core",
+      "name": "차트라뮤 타이티 믹스 400g (ChaTraMue Thai Tea Mix, Red Label / Extra Gold)",
+      "name_th": "ชาตรามือ ชาผงปรุงสำเร็จ 400 ก.",
+      "brand": "ChaTraMue (Number One)",
+      "category": "식품·음료",
+      "price_thb_low": 90,
+      "price_thb_high": 120,
+      "price_thb_typical": 97,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿90 (Big C 레드라벨 최저가·LINE 공식몰 ฿90) – ฿97 (Tops) – ฿120 (Big C Extra Gold)",
+      "price_source": "bigc.co.th (Extra Gold ฿120) · central.co.th Tops (Red Label ฿97) · thaikinaree.com (Big C 최저 ฿90) · shop.line.me/@chatramue.online ฿90",
+      "weight_kg": 0.45,
+      "weight_basis": "추정(400g 분말 + 지퍼백·박스 약 430–450g)",
+      "direct_channels": [
+        "BKK Shoppers (브랜드 취급 확인)",
+        "ThaiSnackOnline (스낵·식품 직배송, $40↑ 무료)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": 29.95,
+      "uae_local_high": 29.95,
+      "uae_local_examples": [
+        {
+          "store": "Haleemah Thai Mart (Dubai)",
+          "price_aed": 29.95,
+          "note": "Thai Tea Mix ChaTraMue Brand 400g AED 29.95",
+          "url": "https://haleemahgroup.com/thai-mart-by-haleemah/"
+        },
+        {
+          "store": "EAT Thai Market / Thai Souk (Dubai Waterfront Market)",
+          "price_aed": 29.95,
+          "note": "Top Picks에 Chatramue Thai Tea — AED 29.95(목록 기준)",
+          "url": "https://eatthaimarket.com/"
+        }
+      ],
+      "restriction": "식품 분말 — ePacket은 식품 불가(Thaifii 안내). EMS World·국제항공소포 가능. 태국 FDA·라벨 필요. UAE 식품(개인 소량) 통관 문제 사례 없음(ThaiSnackOnline UAE 'No issues').",
+      "notes": "두바이 태국마트·Thai Souk 베스트셀러. 중량(0.45kg)이 커서 1kg 단독 발송은 비경제적, 10kg 이상 합배송에서만 현지가 대비 우위.",
+      "margin_risk_note": "10kg 항공소포 기준 개당 원가 약 AED 24.3 vs 현지 AED 29.95 (+23%). 1kg 단독(0.45kg 배송비 373.5 THB)은 개당 AED 50 → 역마진.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 128,
+          "landed_thb": 225,
+          "landed_aed": 24.3,
+          "landed_krw": 8855
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 119,
+          "landed_thb": 216,
+          "landed_aed": 23.3,
+          "landed_krw": 8492
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 204,
+          "landed_thb": 301,
+          "landed_aed": 32.5,
+          "landed_krw": 11851
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 246,
+          "landed_thb": 343,
+          "landed_aed": 36.9,
+          "landed_krw": 13466
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 351,
+          "landed_thb": 448,
+          "landed_aed": 48.3,
+          "landed_krw": 17611
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 173,
+          "landed_thb": 270,
+          "landed_aed": 29.1,
+          "landed_krw": 10597
+        }
+      },
+      "thai_price_aed_equiv": 10.5,
+      "uae_lowest_markup_multiple": 2.86,
+      "uae_lowest_markup_pct": 186,
+      "headroom_air10_vs_uae_low_pct": 23,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "medium"
+    },
+    {
+      "id": "T-05",
+      "priority": "core",
+      "name": "스리찬드 트랜슬루센트 파우더 30g (Srichand Translucent Powder) / 10g·4.5g",
+      "name_th": "ศรีจันทร์ แป้งฝุ่นโปร่งแสง",
+      "brand": "Srichand",
+      "category": "뷰티",
+      "price_thb_low": 295,
+      "price_thb_high": 295,
+      "price_thb_typical": 295,
+      "price_type": "sale",
+      "regular_price_thb": 590,
+      "local_price": "30g ฿295 (Watsons 세일, 정가 ฿590). 10g ฿280 · 4.5g ฿139 (Srichand 공식 가격표 2018). 4.5g Gen3 ฿125 (BKK Shoppers 세일) · 컴팩트 7g ฿199 (Watsons 세일, 정가 ฿350)",
+      "price_source": "watsons.co.th/en/c/srichanb · bkk-th.com/en/thai-products · ryt9.com (정가표 4.5g ฿139/10g ฿280/30g ฿590)",
+      "weight_kg": 0.12,
+      "weight_basis": "추정(30g 컴팩트 + 박스)",
+      "direct_channels": [
+        "BKK Shoppers (Srichand 공식 취급·라이브 가격)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": 40.0,
+      "uae_local_high": 49.0,
+      "uae_local_examples": [
+        {
+          "store": "Kosmetic Box UAE (Al Rigga, Deira)",
+          "price_aed": 40.0,
+          "note": "Srichand Translucent Finish Powder 10g AED 40 (정가 55) — 품절 표기",
+          "url": "https://kosmeticboxuae.com/product/srichand-translucent-finish-powder-10g-2"
+        },
+        {
+          "store": "thainoor.com (UAE)",
+          "price_aed": 49.0,
+          "note": "Srichand Bare to Perfect Translucent Compact Powder 4.5g AED 49",
+          "url": "https://thainoor.com/produit/srichand-bare-to-perfect-tranlucent-compact-powder"
+        }
+      ],
+      "restriction": "분말 컴팩트 — 위험물 아님. 화장품: UAE 상업 수입은 MoIAT/Dubai Municipality 등록 필요(개인 소량 예외적).",
+      "notes": "UAE 현지 10g AED 40 vs 태국 10g ฿280(AED 30) → 겨우 1.3배. 직배송 시 배송비 포함 원가≈AED 32 → 현지가와 거의 동률. '희소성' 어필 외 마진 낮음.",
+      "margin_risk_note": "세일 종료 시 ฿590(AED 64) 복귀 — 30g 정가 기준이면 현지보다 비쌈. 세일가 전제 조건.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 34,
+          "landed_thb": 329,
+          "landed_aed": 35.5,
+          "landed_krw": 12941
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 32,
+          "landed_thb": 327,
+          "landed_aed": 35.2,
+          "landed_krw": 12844
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 55,
+          "landed_thb": 350,
+          "landed_aed": 37.7,
+          "landed_krw": 13740
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 65,
+          "landed_thb": 360,
+          "landed_aed": 38.9,
+          "landed_krw": 14171
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 94,
+          "landed_thb": 389,
+          "landed_aed": 41.9,
+          "landed_krw": 15276
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 46,
+          "landed_thb": 341,
+          "landed_aed": 36.8,
+          "landed_krw": 13405
+        }
+      },
+      "thai_price_aed_equiv": 31.8,
+      "uae_lowest_markup_multiple": 1.26,
+      "uae_lowest_markup_pct": 26,
+      "headroom_air10_vs_uae_low_pct": 13,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "low"
+    },
+    {
+      "id": "T-06",
+      "priority": "core",
+      "name": "스네일화이트 에브리데이 글로우 선스크린 SPF50 50ml (Snail White Everyday Glow Sunscreen)",
+      "name_th": "สเนลไวท์ เอฟวรี่เดย์ โกลว์ ซันสกรีน SPF50 50 มล.",
+      "brand": "Namu Life Snail White",
+      "category": "뷰티",
+      "price_thb_low": 174,
+      "price_thb_high": 690,
+      "price_thb_typical": 174,
+      "price_type": "sale",
+      "regular_price_thb": 590,
+      "local_price": "฿174 (Big C 프로모, 정가 ฿590, ~2026-12-31) · ฿259 (Watsons 프로모 과거) · ฿290–599 (Shopee/Lazada) · 51ml 선스크린 ฿690(정가)",
+      "price_source": "bigc.co.th (฿174/฿590) · salehere.co.th Watsons 프로모 ฿259 · priceza.com (฿290–690)",
+      "weight_kg": 0.1,
+      "weight_basis": "추정(50ml 튜브 + 박스)",
+      "direct_channels": [
+        "BKK Shoppers (소싱)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": null,
+      "uae_local_high": null,
+      "uae_local_examples": [
+        {
+          "store": "lobeautyuae.com (UAE)",
+          "price_aed": 15.0,
+          "note": "Snail White Brightening Day Cream SPF30 7ml×6 샘플 세트 AED 15 — 동일 제품(SPF50 50ml) 미확인",
+          "url": "https://lobeautyuae.com/products/snail-white-brightening-day-cream-spf-30-pa"
+        }
+      ],
+      "restriction": "로션(액체) — 비위험물·밀폐·비유리 용기. 태국 우체국 액체 규정 확인.",
+      "notes": "두바이 현지 정품 유통 미확인(갭 상품). 태국 내 1위 선스크린 브랜드 중 하나 — 태국인 고객에게 '한국/일본 브랜드 대안'으로 어필 가능.",
+      "margin_risk_note": "프로모 종료(12-31) 시 ฿590 복귀. 갭 상품이라 현지 비교가가 없어 판매가 설정 자유.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 28,
+          "landed_thb": 202,
+          "landed_aed": 21.8,
+          "landed_krw": 7960
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 26,
+          "landed_thb": 200,
+          "landed_aed": 21.6,
+          "landed_krw": 7880
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 45,
+          "landed_thb": 219,
+          "landed_aed": 23.7,
+          "landed_krw": 8626
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 55,
+          "landed_thb": 229,
+          "landed_aed": 24.7,
+          "landed_krw": 8985
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 78,
+          "landed_thb": 252,
+          "landed_aed": 27.2,
+          "landed_krw": 9906
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 38,
+          "landed_thb": 212,
+          "landed_aed": 22.9,
+          "landed_krw": 8347
+        }
+      },
+      "thai_price_aed_equiv": 18.8,
+      "uae_lowest_markup_multiple": null,
+      "uae_lowest_markup_pct": null,
+      "headroom_air10_vs_uae_low_pct": null,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 1,
+      "competitiveness": "gap_no_uae_retail"
+    },
+    {
+      "id": "T-07",
+      "priority": "core",
+      "name": "미스틴 Drunk Blush 듀얼 립틴트 1.5g+1.5g",
+      "name_th": "มิสทีน Drunk Blush ดับเบิ้ลลิปทินท์",
+      "brand": "Mistine",
+      "category": "뷰티",
+      "price_thb_low": 431,
+      "price_thb_high": 431,
+      "price_thb_typical": 431,
+      "price_type": "sale",
+      "regular_price_thb": 861,
+      "local_price": "฿431 (BKK Shoppers 세일, 정가 ฿861). Mistine Shine Water Lip Care ฿44",
+      "price_source": "bkk-th.com/en/thai-products (Drunk Blush ฿431/฿861)",
+      "weight_kg": 0.04,
+      "weight_basis": "추정(립틴트 3g + 박스)",
+      "direct_channels": [
+        "BKK Shoppers (Mistine 44종 취급)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": null,
+      "uae_local_high": null,
+      "uae_local_examples": [
+        {
+          "store": "Thai Ranee (UAE)",
+          "price_aed": 28.0,
+          "note": "Mistine Debutant Perfumed Talc 100g AED 28 (정가 35) — Mistine 브랜드는 유통되나 Drunk Blush 제품 미확인",
+          "url": "https://thairanee.com/collections/body-care"
+        }
+      ],
+      "restriction": "액체 화장품(립틴트) — 비위험물·밀폐 용기.",
+      "notes": "Mistine은 태국 1위 메이크업 브랜드. UAE 현지 취급은 제한적 → 갭 상품. 가볍고(0.04kg) 합배송 마진 좋음.",
+      "margin_risk_note": "세일 종료 시 ฿861(AED 93) 복귀 — 그때는 현지가와 비교 필요.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 11,
+          "landed_thb": 442,
+          "landed_aed": 47.7,
+          "landed_krw": 17391
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 11,
+          "landed_thb": 442,
+          "landed_aed": 47.6,
+          "landed_krw": 17359
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 18,
+          "landed_thb": 449,
+          "landed_aed": 48.4,
+          "landed_krw": 17657
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 22,
+          "landed_thb": 453,
+          "landed_aed": 48.8,
+          "landed_krw": 17801
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 31,
+          "landed_thb": 462,
+          "landed_aed": 49.9,
+          "landed_krw": 18169
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 15,
+          "landed_thb": 446,
+          "landed_aed": 48.1,
+          "landed_krw": 17546
+        }
+      },
+      "thai_price_aed_equiv": 46.5,
+      "uae_lowest_markup_multiple": null,
+      "uae_lowest_markup_pct": null,
+      "headroom_air10_vs_uae_low_pct": null,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 1,
+      "competitiveness": "gap_no_uae_retail"
+    },
+    {
+      "id": "T-08",
+      "priority": "core",
+      "name": "캐시돌 세라팩트 파우더 SPF50+ 12g (Cathy Doll Cera Pact Powder)",
+      "name_th": "เคธี ดอล เซร่า แพ็ค ผง SPF50+",
+      "brand": "Cathy Doll",
+      "category": "뷰티",
+      "price_thb_low": 132,
+      "price_thb_high": 132,
+      "price_thb_typical": 132,
+      "price_type": "sale",
+      "regular_price_thb": 342,
+      "local_price": "฿132 (BKK Shoppers 세일, 정가 ฿342). Cathy Doll CC Glow Sun Primer ฿62 등 브랜드 다수",
+      "price_source": "bkk-th.com/en/thai-products (Cathy Doll Cera Pact ฿132/฿342)",
+      "weight_kg": 0.06,
+      "weight_basis": "추정(12g 컴팩트 + 박스)",
+      "direct_channels": [
+        "BKK Shoppers",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": null,
+      "uae_local_high": null,
+      "uae_local_examples": [
+        {
+          "store": "Thai Ranee (UAE)",
+          "price_aed": 14.0,
+          "note": "Cathy Doll Pore Minimizing Yogurt Mask Sheet 25g AED 14 — Cathy Doll 브랜드 유통되나 Cera Pact 미확인",
+          "url": "https://thairanee.com/collections/beauty-cosmetics"
+        }
+      ],
+      "restriction": "분말 컴팩트 — 위험물 아님.",
+      "notes": "Cathy Doll은 ThaiNex 도매 카탈로그에도 있음(두바이 B2B 유통 가능). 소비자가격 기준 갭.",
+      "margin_risk_note": "세일 종료 시 ฿342(AED 37) 복귀.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 17,
+          "landed_thb": 149,
+          "landed_aed": 16.1,
+          "landed_krw": 5861
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 16,
+          "landed_thb": 148,
+          "landed_aed": 15.9,
+          "landed_krw": 5813
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 27,
+          "landed_thb": 159,
+          "landed_aed": 17.2,
+          "landed_krw": 6261
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 33,
+          "landed_thb": 165,
+          "landed_aed": 17.8,
+          "landed_krw": 6476
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 47,
+          "landed_thb": 179,
+          "landed_aed": 19.3,
+          "landed_krw": 7029
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 23,
+          "landed_thb": 155,
+          "landed_aed": 16.7,
+          "landed_krw": 6093
+        }
+      },
+      "thai_price_aed_equiv": 14.2,
+      "uae_lowest_markup_multiple": null,
+      "uae_lowest_markup_pct": null,
+      "headroom_air10_vs_uae_low_pct": null,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 1,
+      "competitiveness": "gap_no_uae_retail"
+    },
+    {
+      "id": "T-09",
+      "priority": "core",
+      "name": "덴티스테 프리미엄 내추럴 화이트 치약 100g (Dentiste)",
+      "name_th": "เดนทิสเต้ ยาสีฟัน 100 ก.",
+      "brand": "Dentiste",
+      "category": "구강·생활",
+      "price_thb_low": 260,
+      "price_thb_high": 275,
+      "price_thb_typical": 260,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿260 (Dentiste White 100g, Watsons) · ฿275 (Premium Care 100g) · ฿205–220 (Ultra Sensitive 100g)",
+      "price_source": "watsons.co.th (Dentiste White ฿260) · watsons.co.th/en/c/thaibranditems (Premium Care ฿275, Ultra Sensitive ฿205–220)",
+      "weight_kg": 0.15,
+      "weight_basis": "추정(100g 튜브 + 박스)",
+      "direct_channels": [
+        "BKK Shoppers (DE Dentiste 취급)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": 24.5,
+      "uae_local_high": 31.5,
+      "uae_local_examples": [
+        {
+          "store": "noon.com DENTISTE 스토어 (UAE)",
+          "price_aed": 31.5,
+          "note": "Premium Natural White 100g AED 31.50 (정가 45) · Plus Anti-Cavity 100g AED 24.50 (정가 35) · Nighttime 100g AED 28.35 · Anticavity 100g AED 55.13",
+          "url": "https://www.noon.com/api/beauty/personal-care-16343/dentiste/ad-LPADDSKJRAE/"
+        },
+        {
+          "store": "jazeerahealth.com (UAE)",
+          "price_aed": 40.0,
+          "note": "Dentiste Plus White Nighttime 100g AED 40 (정가 80)",
+          "url": "https://www.jazeerahealth.com/"
+        }
+      ],
+      "restriction": "치약(페이스트) — 위험물 아님.",
+      "notes": "noon 판매가(AED 24.5–31.5)가 태국가(฿260≈AED 28)와 동일 수준 → 직배송 경쟁력 없음. 두바이 약국(정가 AED 45)보다는 저렴.",
+      "margin_risk_note": "noon 대비 역마진 구간. 직배송 비추천.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 43,
+          "landed_thb": 303,
+          "landed_aed": 32.7,
+          "landed_krw": 11901
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 40,
+          "landed_thb": 300,
+          "landed_aed": 32.3,
+          "landed_krw": 11780
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 68,
+          "landed_thb": 328,
+          "landed_aed": 35.4,
+          "landed_krw": 12900
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 82,
+          "landed_thb": 342,
+          "landed_aed": 36.9,
+          "landed_krw": 13438
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 117,
+          "landed_thb": 377,
+          "landed_aed": 40.7,
+          "landed_krw": 14820
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 58,
+          "landed_thb": 318,
+          "landed_aed": 34.2,
+          "landed_krw": 12482
+        }
+      },
+      "thai_price_aed_equiv": 28.0,
+      "uae_lowest_markup_multiple": 0.87,
+      "uae_lowest_markup_pct": -13,
+      "headroom_air10_vs_uae_low_pct": -25,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "not_competitive"
+    },
+    {
+      "id": "T-10",
+      "priority": "core",
+      "name": "마담헹 오리지널 허벌 비누 160g (Madame Heng Original Formula Soap)",
+      "name_th": "สบู่มาดามเฮง 160 ก.",
+      "brand": "Madame Heng",
+      "category": "생활·뷰티",
+      "price_thb_low": 45,
+      "price_thb_high": 60,
+      "price_thb_typical": 45,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿45 (Lotus's 160g) · ฿60 (TOPS Adventure 150g) · ฿46 (thailandgoods 160g)",
+      "price_source": "lotuss.com/en/smartx (฿45) · tops.co.th (฿60, 150g) · thailandgoods.com (฿46, 160g)",
+      "weight_kg": 0.18,
+      "weight_basis": "추정(160g 비누 + 박스)",
+      "direct_channels": [
+        "BKK Shoppers (소싱)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": null,
+      "uae_local_high": 35.0,
+      "uae_local_examples": [
+        {
+          "store": "Haleemah Thai Mart (Dubai)",
+          "price_aed": 35.0,
+          "note": "Bennett Papaya Soap 160g AED 35 — 다른 태국 브랜드 비교",
+          "url": "https://haleemahgroup.com/thai-mart-by-haleemah/"
+        },
+        {
+          "store": "Thai Ranee (UAE)",
+          "price_aed": 19.0,
+          "note": "Supaporn Mangosteen Herbal Soap 100g AED 19 (세일) · Bennett Extra White 130g AED 20",
+          "url": "https://thairanee.com/collections/beauty-cosmetics"
+        }
+      ],
+      "restriction": "고체 비누 — 제한 없음.",
+      "notes": "Madame Heng은 두바이 온라인에서 미확인(갭). 태국 여행객 필수품. 가볍고 마진 좋음(비슷한 현지 비누 AED 19~35 vs 태국 ฿45≈AED 4.9).",
+      "margin_risk_note": "두바이 현지 동일 브랜드 미확인 — 경쟁 비교가 없음. 다른 태국 비누(AED 19~35)를 앵커로 가격 설정.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 51,
+          "landed_thb": 96,
+          "landed_aed": 10.4,
+          "landed_krw": 3786
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 48,
+          "landed_thb": 93,
+          "landed_aed": 10.0,
+          "landed_krw": 3640
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 82,
+          "landed_thb": 127,
+          "landed_aed": 13.7,
+          "landed_krw": 4984
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 98,
+          "landed_thb": 143,
+          "landed_aed": 15.4,
+          "landed_krw": 5630
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 140,
+          "landed_thb": 185,
+          "landed_aed": 20.0,
+          "landed_krw": 7288
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 69,
+          "landed_thb": 114,
+          "landed_aed": 12.3,
+          "landed_krw": 4483
+        }
+      },
+      "thai_price_aed_equiv": 4.9,
+      "uae_lowest_markup_multiple": null,
+      "uae_lowest_markup_pct": null,
+      "headroom_air10_vs_uae_low_pct": null,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 2,
+      "competitiveness": "gap_no_uae_retail"
+    },
+    {
+      "id": "T-11",
+      "priority": "core",
+      "name": "태국 건조 망고 100g (Royal Harvest / 7D / Thong Ampai / Very Thai)",
+      "name_th": "มะม่วงอบแห้ง 100 ก.",
+      "brand": "Royal Harvest·7D·ทองอำไพ·Very Thai 등",
+      "category": "식품·간식",
+      "price_thb_low": 48,
+      "price_thb_high": 148,
+      "price_thb_typical": 69,
+      "price_type": "mixed",
+      "regular_price_thb": null,
+      "local_price": "฿48 (Fruitio 세일, 정가 ฿73) · ฿69 (Thong Ampai) · ฿75 (Very Thai OTOP) · ฿79 (Royal Harvest 세일, 정가 ฿159) · ฿148 (7D 세일, 정가 ฿169)",
+      "price_source": "bigc.co.th (5개 브랜드 오늘 가격 확인)",
+      "weight_kg": 0.12,
+      "weight_basis": "추정(100g + 파우치)",
+      "direct_channels": [
+        "ThaiSnackOnline (식품 직배송, $40↑ 무료·$200↑ 5–10일 익스프레스 무료)",
+        "BKK Shoppers",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": 10.5,
+      "uae_local_high": 21.4,
+      "uae_local_examples": [
+        {
+          "store": "EAT Thai Market / Thai Souk (UAE)",
+          "price_aed": 21.0,
+          "note": "THAYA Soft Dried Mango 200g AED 21 (100g당 10.5) · I Love Fruits 250g AED 25 (100g당 10) · Doi Kham 140g AED 30 (100g당 21.4) · 40g AED 9–15",
+          "url": "https://eatthaimarket.com/product/thaya-soft-dried-mango-200g/"
+        }
+      ],
+      "restriction": "식품 — ePacket 불가, EMS/항공소포 가능(라벨·태국 FDA). UAE: 식품 개인 소량은 통관 이슈 사례 없음(ThaiSnackOnline).",
+      "notes": "중량 대비 단가가 낮아 박스 단위 합배송 필수. 200–250g 대용량이 UAE에서 더 잘 팔림.",
+      "margin_risk_note": "100g당 태국 ฿69≈AED 7.4 vs 현지 AED 10–21 — 10kg 합배송 시 원가 약 AED 8.9 → 현지 최저가 대비 약 +16% 여유. Fruitio ฿48 프로모(정가 ฿73) 기준이면 원가 AED 8.9 → 현지 최저 AED 10.5 대비 +15% 여유.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 34,
+          "landed_thb": 103,
+          "landed_aed": 11.1,
+          "landed_krw": 4057
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 32,
+          "landed_thb": 101,
+          "landed_aed": 10.9,
+          "landed_krw": 3960
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 55,
+          "landed_thb": 124,
+          "landed_aed": 13.3,
+          "landed_krw": 4856
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 65,
+          "landed_thb": 134,
+          "landed_aed": 14.5,
+          "landed_krw": 5287
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 94,
+          "landed_thb": 163,
+          "landed_aed": 17.5,
+          "landed_krw": 6392
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 46,
+          "landed_thb": 115,
+          "landed_aed": 12.4,
+          "landed_krw": 4521
+        }
+      },
+      "thai_price_aed_equiv": 7.4,
+      "uae_lowest_markup_multiple": 1.41,
+      "uae_lowest_markup_pct": 41,
+      "headroom_air10_vs_uae_low_pct": -5,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 1,
+      "competitiveness": "not_competitive"
+    },
+    {
+      "id": "T-12",
+      "priority": "core",
+      "name": "페어텍스 무에타이 쇼츠 (Fairtex Muay Thai Shorts BS1948 등)",
+      "name_th": "กางเกงมวยไทย แฟร์เท็กซ์",
+      "brand": "Fairtex",
+      "category": "스포츠·무에타이",
+      "price_thb_low": 1200,
+      "price_thb_high": 1200,
+      "price_thb_typical": 1200,
+      "price_type": "retail_shelf",
+      "regular_price_thb": null,
+      "local_price": "฿1,200 (Fairtex Thailand 공식몰, BS1948·BS1950 등)",
+      "price_source": "th.fairtex.com (฿1,200)",
+      "weight_kg": 0.7,
+      "weight_basis": "cxg.ae 제품표기 0.7kg(쇼츠 1벌)",
+      "direct_channels": [
+        "Fairtex Thailand 공식몰 (해외배송 정책 미확인 — 확인 필요)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai",
+        "BKK Shoppers (소싱 문의)"
+      ],
+      "uae_local_low": 250.0,
+      "uae_local_high": 291.0,
+      "uae_local_examples": [
+        {
+          "store": "cxg.ae (UAE)",
+          "price_aed": 250.0,
+          "note": "Fairtex Muay Thai Shorts BS1946 / BS1954 AED 250",
+          "url": "https://cxg.ae/product/fairtex-slim-cut-shorts-inferno-2"
+        },
+        {
+          "store": "mmafightshop.ae (Dubai, Al Wasl Rd)",
+          "price_aed": 290.99,
+          "note": "Fairtex BS1931 / BS1952 AED 290.99",
+          "url": "https://mmafightshop.ae/products/fairtex-muay-thai-shorts-bs1931-heart-of-gold"
+        },
+        {
+          "store": "trendyol.ae",
+          "price_aed": 380.49,
+          "note": "Fairtex Clubber BS1915 AED 380.49",
+          "url": "https://www.trendyol.ae/fairtex/clubber-bs1915-muay-thai-shorts-p-1240143908"
+        }
+      ],
+      "restriction": "섬유제품 — 제한 없음(사이즈·교환 리스크).",
+      "notes": "두바이 무에타이·피트니스 수요 큼. UAE 판매가 AED 250~291 vs 태국 ฿1,200(AED 129) → 1.9~2.3배. 사이즈 재고 리스크.",
+      "margin_risk_note": "10kg 항공소포 기준 개당 원가 약 AED 151 → 현지 최저 AED 250 대비 +40% 여유(DDP 기준 AED 171 → +32%).",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 200,
+          "landed_thb": 1400,
+          "landed_aed": 151.0,
+          "landed_krw": 55014
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 185,
+          "landed_thb": 1385,
+          "landed_aed": 149.4,
+          "landed_krw": 54450
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 318,
+          "landed_thb": 1518,
+          "landed_aed": 163.7,
+          "landed_krw": 59676
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 382,
+          "landed_thb": 1582,
+          "landed_aed": 170.6,
+          "landed_krw": 62188
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 546,
+          "landed_thb": 1746,
+          "landed_aed": 188.3,
+          "landed_krw": 68635
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 268,
+          "landed_thb": 1468,
+          "landed_aed": 158.4,
+          "landed_krw": 57725
+        }
+      },
+      "thai_price_aed_equiv": 129.4,
+      "uae_lowest_markup_multiple": 1.93,
+      "uae_lowest_markup_pct": 93,
+      "headroom_air10_vs_uae_low_pct": 66,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 3,
+      "competitiveness": "high"
+    },
+    {
+      "id": "T-13",
+      "priority": "bonus",
+      "name": "카르마카멧 룸 퍼퓸 디퓨저 200ml (Karmakamet Original Room Perfume Diffuser)",
+      "name_th": "คามาคาเมต ก้านไม้หอมกระจายกลิ่น 200 มล.",
+      "brand": "Karmakamet",
+      "category": "아로마·홈프래그런스",
+      "price_thb_low": 1187,
+      "price_thb_high": 1750,
+      "price_thb_typical": 1250,
+      "price_type": "mixed",
+      "regular_price_thb": 1250,
+      "local_price": "LazMall 공식 ฿1,250 (세일 ฿1,187) · ShopeeMall 공식 ฿1,750 (세일 ฿1,697) · 리필 ฿550–580 · 사셰 50g ฿490–550",
+      "price_source": "priceza.com (Karmakamet Diffuser, LazMall·ShopeeMall 공식) · travelthai.cc 2026-10",
+      "weight_kg": 0.9,
+      "weight_basis": "추정(200ml 병 + 스틱 + 박스)",
+      "direct_channels": [
+        "Karmakamet Official (ShopeeMall/LazMall — 태국 내 배송만)",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai",
+        "BKK Shoppers 문의"
+      ],
+      "uae_local_low": null,
+      "uae_local_high": null,
+      "uae_local_examples": [],
+      "restriction": "향료 오일 — 인화성 여부 확인 필요. 태국 우체국은 '향수(Perfume)' 반입 금지 품목으로 안내 → 디퓨저 오일도 반송 가능. 반드시 항공 가능 여부 확인(향료는 알코올 베이스가 아니지만 DG 표시 확인).",
+      "notes": "두바이 현지 유통 미확인(갭). 중동 고급 홈프래그런스 수요. 무겁고(0.9kg) 향료 제한 리스크 → 우선순위 낮음.",
+      "margin_risk_note": "고가·고중량·발송 제한 3중 리스크.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 256,
+          "landed_thb": 1506,
+          "landed_aed": 162.5,
+          "landed_krw": 59221
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 238,
+          "landed_thb": 1488,
+          "landed_aed": 160.5,
+          "landed_krw": 58495
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 409,
+          "landed_thb": 1659,
+          "landed_aed": 178.9,
+          "landed_krw": 65214
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 491,
+          "landed_thb": 1741,
+          "landed_aed": 187.8,
+          "landed_krw": 68444
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 702,
+          "landed_thb": 1952,
+          "landed_aed": 210.5,
+          "landed_krw": 76733
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 345,
+          "landed_thb": 1595,
+          "landed_aed": 172.1,
+          "landed_krw": 62705
+        }
+      },
+      "thai_price_aed_equiv": 134.8,
+      "uae_lowest_markup_multiple": null,
+      "uae_lowest_markup_pct": null,
+      "headroom_air10_vs_uae_low_pct": null,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 0,
+      "competitiveness": "gap_no_uae_retail"
+    },
+    {
+      "id": "T-14",
+      "priority": "bonus",
+      "name": "배스앤블룸 타이 자스민 바디로션 250ml (Bath & Bloom)",
+      "name_th": "บาธ แอนด์ บลูม โลชั่น 250 มล.",
+      "brand": "Bath & Bloom",
+      "category": "아로마·바디케어",
+      "price_thb_low": 600,
+      "price_thb_high": 715,
+      "price_thb_typical": 600,
+      "price_type": "sale",
+      "regular_price_thb": 715,
+      "local_price": "฿600 (King Power 세일, 정가 ฿715) · Central 공식 ฿650 (Thai Jasmine Body Lotion 250ml) · 300ml ฿1,620 (Karmakamet는 300ml)",
+      "price_source": "kingpower.com/en/brand/bath-n-bloom · central.co.th/en/bathandbloom",
+      "weight_kg": 0.35,
+      "weight_basis": "추정(250ml 펌프병 + 박스)",
+      "direct_channels": [
+        "Central 공식 (태국 내) — mailbox/포워더",
+        "Thai Nexus (mailbox)",
+        "YallaBuyThai"
+      ],
+      "uae_local_low": null,
+      "uae_local_high": null,
+      "uae_local_examples": [],
+      "restriction": "로션(액체) — 비위험물·밀폐 용기. 태국 우체국 액체 규정 확인.",
+      "notes": "태국 스파 브랜드. 두바이 현지 유통 미확인. 중량 대비 고가 → 합배송 시 마진 여유.",
+      "margin_risk_note": "두바이 현지 비교가 없음 — 가격 자유. 세일 종료 시 ฿715 복귀.",
+      "landed_estimates": {
+        "thai_post_air_parcel_10kg": {
+          "ship_thb": 100,
+          "landed_thb": 700,
+          "landed_aed": 75.5,
+          "landed_krw": 27507
+        },
+        "thai_post_air_parcel_20kg": {
+          "ship_thb": 93,
+          "landed_thb": 693,
+          "landed_aed": 74.7,
+          "landed_krw": 27225
+        },
+        "thai_post_ems_world_10kg_disc20": {
+          "ship_thb": 159,
+          "landed_thb": 759,
+          "landed_aed": 81.9,
+          "landed_krw": 29838
+        },
+        "thai_nexus_prime_ddp_10kg": {
+          "ship_thb": 191,
+          "landed_thb": 791,
+          "landed_aed": 85.3,
+          "landed_krw": 31094
+        },
+        "bkk_shoppers_fedex_10kg": {
+          "ship_thb": 273,
+          "landed_thb": 873,
+          "landed_aed": 94.2,
+          "landed_krw": 34318
+        },
+        "rnp_express_10kg": {
+          "ship_thb": 134,
+          "landed_thb": 734,
+          "landed_aed": 79.2,
+          "landed_krw": 28862
+        }
+      },
+      "thai_price_aed_equiv": 64.7,
+      "uae_lowest_markup_multiple": null,
+      "uae_lowest_markup_pct": null,
+      "headroom_air10_vs_uae_low_pct": null,
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "direction": "th_outbound_ae",
+      "ships_to_korea": false,
+      "ships_globally_available": true,
+      "uae_local_examples_count": 0,
+      "competitiveness": "gap_no_uae_retail"
     }
   ],
   "ems_rates_kr_outbound": {
@@ -4094,6 +5621,1110 @@
         "title": "popkr — StyleKorean US (12-23)",
         "url": "https://www.popkr.com/guides/is-stylekorean-legit",
         "checked": "2026-12-23"
+      }
+    ]
+  },
+  "th_outbound": {
+    "meta": {
+      "name": "Pickver TH → AE (태국 → 두바이/UAE) 소싱 조사 드래프트",
+      "schema": "pickver-sourcing-db-draft (th_outbound)",
+      "version": "0.1.0-draft",
+      "created": "2026-12-29",
+      "last_updated": "2026-12-29",
+      "status": "draft_for_review — work/muse-pickver 에 직접 커밋·push 하지 않음",
+      "location": "outputs/thai-sourcing-db-draft.json",
+      "merge_target": "work/muse-pickver/pickver/sourcing-db.json 및 sourcing-db.md — 새 top-level 'th_outbound' 키 + products T-01..T-14 + store_shipping S-41..S-53 (S-41~S-53 은 아직 미사용 ID)",
+      "description": "태국→두바이(UAE) 직배송 가능 태국 인기제품 12종(+보너스 2) · 태국→UAE 직배송몰·포워더 12곳 · 두바이 현지 태국마트 4곳 · Thailand Post EMS World(Zone 3)/Air Parcel(Zone 5) 공식 요금표 · Thai Nexus/RNP/LIDI/BKK Shoppers 요금 · UAE 통관·금지품목 · 시나리오 4건",
+      "currency_base": "THB",
+      "exchange_rates": {
+        "verified": "2026-12-29",
+        "usd_krw": 1338.6,
+        "usd_thb": 34.05,
+        "usd_aed": 3.6725,
+        "aed_thb": 9.2716,
+        "thb_aed": 0.10786,
+        "thb_krw": 39.31,
+        "aed_krw": 144.4,
+        "source": "open.er-api.com 2026-12-29"
+      },
+      "counts": {
+        "products_core": 12,
+        "products_bonus": 2,
+        "stores": 13,
+        "shipping_rate_tables": 9,
+        "scenarios": 4,
+        "sources": 60
+      },
+      "review_note": "가격·요금은 2026-12-29 확인. 정기 재확인 2027-01-05(7일 규칙). '미확인' 항목은 open_items 참조."
+    },
+    "lane": {
+      "id": "TH→AE",
+      "origin": "Thailand (Bangkok)",
+      "destination": "United Arab Emirates (Dubai)",
+      "primary_customer": "두바이 거주 태국인 커뮤니티(방문판매·D2C)",
+      "note": "사용자(이현철)의 태국인 친구가 두바이에서 태국인 고객 대상 방문판매 중 — '한국 제품(K-샵)'에 더해 '태국 제품 직배송/태국 해외배송업체 경유' 라인 추가용"
+    },
+    "shipping_rates": {
+      "thailand_post_ems_world": {
+        "source_url": "https://www.thailandpost.co.th/un/article_detail/product/547/18455",
+        "rate_pdf": "https://file.thailandpost.com/upload/content/ems_world_573c35e68d3d1.pdf",
+        "zoning_pdf": "https://file.thailandpost.com/upload/content/Zoning_ems-world(eng)_56ceaeeca9019.pdf",
+        "zone_uae": 3,
+        "currency": "THB",
+        "basis": "공식 EMS World 요금표 Zone 3 · Merchandise(물품) 열. 표에 'ลด 20%'(20% 할인) 열이 함께 있음 — 모든 중량·모든 목적지에 적용된다고 표기. 적용 여부는 결제 전 우체국 계산기로 재확인.",
+        "effective": "2024-02-01 적용(2024-01-10 공고). 2026-03-04 일부 목적지 요금 개정 공지 — UAE 포함 여부 미확인",
+        "max_weight_kg": "20 (2015 Zoning PDF: U.A.E Zone 3 max 20kg) — 2026 조건표 PDF에는 U.A.E 30kg 표기. 확인 필요",
+        "billing": "실중량만(부피중량 없음). 요금에 연료할증·VAT 없음(순액).",
+        "transit_standard": "아시아 zone 3–5영업일(태국우체국 표준, 접수일·통관일 제외)",
+        "bands": [
+          {
+            "band_upto_kg": 0.25,
+            "normal_thb": 1400,
+            "disc20_thb": 1120,
+            "normal_aed": 151.0,
+            "disc20_aed": 120.8
+          },
+          {
+            "band_upto_kg": 0.5,
+            "normal_thb": 1500,
+            "disc20_thb": 1200,
+            "normal_aed": 161.8,
+            "disc20_aed": 129.4
+          },
+          {
+            "band_upto_kg": 1,
+            "normal_thb": 1720,
+            "disc20_thb": 1376,
+            "normal_aed": 185.5,
+            "disc20_aed": 148.4
+          },
+          {
+            "band_upto_kg": 1.5,
+            "normal_thb": 1940,
+            "disc20_thb": 1552,
+            "normal_aed": 209.2,
+            "disc20_aed": 167.4
+          },
+          {
+            "band_upto_kg": 2,
+            "normal_thb": 2160,
+            "disc20_thb": 1728,
+            "normal_aed": 233.0,
+            "disc20_aed": 186.4
+          },
+          {
+            "band_upto_kg": 2.5,
+            "normal_thb": 2380,
+            "disc20_thb": 1904,
+            "normal_aed": 256.7,
+            "disc20_aed": 205.4
+          },
+          {
+            "band_upto_kg": 3,
+            "normal_thb": 2600,
+            "disc20_thb": 2080,
+            "normal_aed": 280.4,
+            "disc20_aed": 224.3
+          },
+          {
+            "band_upto_kg": 3.5,
+            "normal_thb": 2820,
+            "disc20_thb": 2256,
+            "normal_aed": 304.2,
+            "disc20_aed": 243.3
+          },
+          {
+            "band_upto_kg": 4,
+            "normal_thb": 3040,
+            "disc20_thb": 2432,
+            "normal_aed": 327.9,
+            "disc20_aed": 262.3
+          },
+          {
+            "band_upto_kg": 4.5,
+            "normal_thb": 3260,
+            "disc20_thb": 2608,
+            "normal_aed": 351.6,
+            "disc20_aed": 281.3
+          },
+          {
+            "band_upto_kg": 5,
+            "normal_thb": 3480,
+            "disc20_thb": 2784,
+            "normal_aed": 375.4,
+            "disc20_aed": 300.3
+          },
+          {
+            "band_upto_kg": 5.5,
+            "normal_thb": 3700,
+            "disc20_thb": 2960,
+            "normal_aed": 399.1,
+            "disc20_aed": 319.3
+          },
+          {
+            "band_upto_kg": 6,
+            "normal_thb": 3920,
+            "disc20_thb": 3136,
+            "normal_aed": 422.8,
+            "disc20_aed": 338.2
+          },
+          {
+            "band_upto_kg": 7,
+            "normal_thb": 4360,
+            "disc20_thb": 3488,
+            "normal_aed": 470.3,
+            "disc20_aed": 376.2
+          },
+          {
+            "band_upto_kg": 8,
+            "normal_thb": 4800,
+            "disc20_thb": 3840,
+            "normal_aed": 517.7,
+            "disc20_aed": 414.2
+          },
+          {
+            "band_upto_kg": 9,
+            "normal_thb": 5240,
+            "disc20_thb": 4192,
+            "normal_aed": 565.2,
+            "disc20_aed": 452.1
+          },
+          {
+            "band_upto_kg": 10,
+            "normal_thb": 5680,
+            "disc20_thb": 4544,
+            "normal_aed": 612.6,
+            "disc20_aed": 490.1
+          },
+          {
+            "band_upto_kg": 15,
+            "normal_thb": 7880,
+            "disc20_thb": 6304,
+            "normal_aed": 849.9,
+            "disc20_aed": 679.9
+          },
+          {
+            "band_upto_kg": 20,
+            "normal_thb": 10080,
+            "disc20_thb": 8064,
+            "normal_aed": 1087.2,
+            "disc20_aed": 869.8
+          }
+        ],
+        "notes": "문서·서식(서류)와 물품(merchandise) 요금이 다름 — 상품은 merchandise 사용."
+      },
+      "thailand_post_air_parcel": {
+        "source_url": "https://www.thailandpost.co.th/un/article_detail/product/564/1909",
+        "rate_pdf": "https://file.thailandpost.com/upload/content/Update!%20%202568_683801bed4199.pdf",
+        "zone_uae": 5,
+        "currency": "THB",
+        "basis": "공식 'International Air Parcel Post Service Rates' 2025(2568) 판 — Zone 5(UAE) 열",
+        "effective": "2025-05-30 (공고 2025-05-15)",
+        "max_weight_kg": 30,
+        "billing": "실중량 결제(부피중량 없음). 0–1,000g = 830 THB부터 1kg 밴드별",
+        "transit_standard": "항공소포 통상 약 7–15일(검색 출처 기준; 공식 표준은 우체국 확인)",
+        "bands": [
+          {
+            "band_upto_kg": 1,
+            "thb": 830,
+            "aed": 89.5,
+            "krw": 32627
+          },
+          {
+            "band_upto_kg": 2,
+            "thb": 1010,
+            "aed": 108.9,
+            "krw": 39703
+          },
+          {
+            "band_upto_kg": 3,
+            "thb": 1240,
+            "aed": 133.7,
+            "krw": 48744
+          },
+          {
+            "band_upto_kg": 4,
+            "thb": 1470,
+            "aed": 158.6,
+            "krw": 57786
+          },
+          {
+            "band_upto_kg": 5,
+            "thb": 1700,
+            "aed": 183.4,
+            "krw": 66827
+          },
+          {
+            "band_upto_kg": 6,
+            "thb": 1930,
+            "aed": 208.2,
+            "krw": 75868
+          },
+          {
+            "band_upto_kg": 7,
+            "thb": 2160,
+            "aed": 233.0,
+            "krw": 84910
+          },
+          {
+            "band_upto_kg": 8,
+            "thb": 2390,
+            "aed": 257.8,
+            "krw": 93951
+          },
+          {
+            "band_upto_kg": 9,
+            "thb": 2620,
+            "aed": 282.6,
+            "krw": 102992
+          },
+          {
+            "band_upto_kg": 10,
+            "thb": 2850,
+            "aed": 307.4,
+            "krw": 112034
+          },
+          {
+            "band_upto_kg": 11,
+            "thb": 3080,
+            "aed": 332.2,
+            "krw": 121075
+          },
+          {
+            "band_upto_kg": 12,
+            "thb": 3325,
+            "aed": 358.6,
+            "krw": 130706
+          },
+          {
+            "band_upto_kg": 13,
+            "thb": 3575,
+            "aed": 385.6,
+            "krw": 140533
+          },
+          {
+            "band_upto_kg": 14,
+            "thb": 3820,
+            "aed": 412.0,
+            "krw": 150164
+          },
+          {
+            "band_upto_kg": 15,
+            "thb": 4065,
+            "aed": 438.5,
+            "krw": 159795
+          },
+          {
+            "band_upto_kg": 16,
+            "thb": 4310,
+            "aed": 464.9,
+            "krw": 169426
+          },
+          {
+            "band_upto_kg": 17,
+            "thb": 4555,
+            "aed": 491.3,
+            "krw": 179057
+          },
+          {
+            "band_upto_kg": 18,
+            "thb": 4800,
+            "aed": 517.7,
+            "krw": 188688
+          },
+          {
+            "band_upto_kg": 19,
+            "thb": 5045,
+            "aed": 544.2,
+            "krw": 198319
+          },
+          {
+            "band_upto_kg": 20,
+            "thb": 5290,
+            "aed": 570.6,
+            "krw": 207950
+          },
+          {
+            "band_upto_kg": 21,
+            "thb": 5540,
+            "aed": 597.5,
+            "krw": 217777
+          },
+          {
+            "band_upto_kg": 22,
+            "thb": 5785,
+            "aed": 624.0,
+            "krw": 227408
+          },
+          {
+            "band_upto_kg": 23,
+            "thb": 6030,
+            "aed": 650.4,
+            "krw": 237039
+          },
+          {
+            "band_upto_kg": 24,
+            "thb": 6275,
+            "aed": 676.8,
+            "krw": 246670
+          },
+          {
+            "band_upto_kg": 25,
+            "thb": 6520,
+            "aed": 703.2,
+            "krw": 256301
+          },
+          {
+            "band_upto_kg": 26,
+            "thb": 6765,
+            "aed": 729.7,
+            "krw": 265932
+          },
+          {
+            "band_upto_kg": 27,
+            "thb": 7010,
+            "aed": 756.1,
+            "krw": 275563
+          },
+          {
+            "band_upto_kg": 28,
+            "thb": 7260,
+            "aed": 783.1,
+            "krw": 285391
+          },
+          {
+            "band_upto_kg": 29,
+            "thb": 7505,
+            "aed": 809.5,
+            "krw": 295022
+          },
+          {
+            "band_upto_kg": 30,
+            "thb": 7750,
+            "aed": 835.9,
+            "krw": 304652
+          }
+        ],
+        "notes": "EMS World(0.5kg 1,500 / 1kg 1,720 / 5kg 3,480)보다 훨씬 저렴(1kg 830 / 5kg 1,700 / 10kg 2,850). 대신 느림. 20kg 5,290 THB = 264.5 THB/kg로 최저 단가."
+      },
+      "thailand_post_epacket": {
+        "available_to_uae": true,
+        "source_url": "https://www.thailandpost.co.th/un/rate_result",
+        "note": "UAE ePacket 가능(2026-06-01 공지 목록 ✔). 우체국 요금계산기 웹서비스 기본값 189 THB만 수신 — 중량별 요금 미확인. 최대 2kg. 식품·영양제 불가(제3자 안내)."
+      },
+      "thai_nexus_prime_ddp": {
+        "rates_thb": {
+          "0.5": 1619,
+          "1": 1918,
+          "2": 2300,
+          "5": 3446,
+          "10": 5457
+        },
+        "days": "6–9영업일",
+        "includes": "duty·tax 포함",
+        "source_url": "https://thainexus.co.th/en/lanes/thailand-to-uae",
+        "checked": "2026-12-27"
+      },
+      "thai_nexus_flex_dap": {
+        "rates_thb": {
+          "0.5": 1599,
+          "1": 1911,
+          "2": 2326,
+          "5": 3567,
+          "10": 5802
+        },
+        "days": "6–9영업일",
+        "includes": "duty·tax 미포함(수취인 부담)",
+        "source_url": "https://thainexus.co.th/en/lanes/thailand-to-uae",
+        "checked": "2026-12-27"
+      },
+      "bkk_shoppers_fedex_incl_duty": {
+        "rates_thb": {
+          "1": 2400,
+          "2": 3000,
+          "3": 3600,
+          "4": 4100,
+          "5": 4600,
+          "6": 5600,
+          "7": 6150,
+          "8": 6500,
+          "9": 7300,
+          "10": 7800,
+          "11": 8100,
+          "12": 9050,
+          "13": 9450,
+          "14": 9700,
+          "15": 10000,
+          "16": 11250,
+          "17": 11650,
+          "18": 12100,
+          "19": 12400,
+          "20": 12950
+        },
+        "days": "준비 2–3일 + 5–7일",
+        "includes": "duty·VAT 포함",
+        "source_url": "https://bkk-th.com/en/shipping-uae",
+        "checked": "2026-12-29",
+        "volumetric_divisor": 5000
+      },
+      "rnp_express_air": {
+        "rates_thb": {
+          "1": 1300,
+          "2": 1300,
+          "3": 1300,
+          "4": 1690,
+          "5": 2015,
+          "6": 2405,
+          "7": 2730,
+          "8": 3120,
+          "9": 3510,
+          "10": 3835,
+          "11": 4225,
+          "12": 4550,
+          "13": 4940,
+          "14": 5330,
+          "15": 5655,
+          "16": 6045,
+          "17": 6435,
+          "18": 6760,
+          "19": 7150,
+          "20": 7475
+        },
+        "21_44_per_kg_thb": 371,
+        "45_70_per_kg_thb": 364,
+        "71_99_per_kg_thb": 358,
+        "days": "3–5영업일",
+        "volumetric_divisor": 5000,
+        "source_url": "https://www.rnpexpress.com/en/shipping-to-the-uae/",
+        "checked": "2026-12-29"
+      },
+      "rnp_express_note": "RNP 표는 1kg부터 — 1kg 미만도 1,300 THB 전후로 추정",
+      "lidi_express": {
+        "start_thb": 917,
+        "min_per_kg_thb": 331,
+        "days": "3–5일",
+        "volumetric_divisor": 5000,
+        "source_url": "https://www.lidiexpress.com/worldwide/uae/",
+        "checked": "2026-12-29",
+        "note": "상세 중량표 비공개 — 견적 필요"
+      },
+      "thaisnackonline": {
+        "flat_under_40_usd": 10,
+        "free_standard_over_usd": 40,
+        "free_express_over_usd": 200,
+        "standard_days": "12–21",
+        "express_days": "5–10",
+        "prep_days": "3–7",
+        "source_url": "https://www.thaisnackonline.com/faq",
+        "note": "UAE 통관 이슈 없음 안내(2026-12-29 확인)"
+      },
+      "yallabuythai": {
+        "buy_for_me_fee_pct": 20,
+        "thai_address": "Jomtien/Pattaya",
+        "consolidation": "launch 후 첫 3개월 무료",
+        "source_url": "https://yallabuythai.com/l/en/pricing",
+        "note": "계산기 수치는 추정, 확정 견적 필요"
+      },
+      "comparison_by_weight": [
+        {
+          "weight_kg": 0.5,
+          "thai_post_air_parcel_zone5_thb": 830,
+          "thai_post_ems_world_zone3_normal_thb": 1500,
+          "thai_post_ems_world_zone3_disc20_thb": 1200,
+          "rnp_express_thb": null,
+          "thai_nexus_prime_ddp_thb": 1619,
+          "thai_nexus_flex_dap_thb": 1599,
+          "bkk_shoppers_fedex_thb": null,
+          "cheapest_option": "thai_post_air_parcel_zone5",
+          "cheapest_thb": 830,
+          "cheapest_aed": 89.5,
+          "cheapest_krw": 32627
+        },
+        {
+          "weight_kg": 1,
+          "thai_post_air_parcel_zone5_thb": 830,
+          "thai_post_ems_world_zone3_normal_thb": 1720,
+          "thai_post_ems_world_zone3_disc20_thb": 1376,
+          "rnp_express_thb": 1300,
+          "thai_nexus_prime_ddp_thb": 1918,
+          "thai_nexus_flex_dap_thb": 1911,
+          "bkk_shoppers_fedex_thb": 2400,
+          "cheapest_option": "thai_post_air_parcel_zone5",
+          "cheapest_thb": 830,
+          "cheapest_aed": 89.5,
+          "cheapest_krw": 32627
+        },
+        {
+          "weight_kg": 2,
+          "thai_post_air_parcel_zone5_thb": 1010,
+          "thai_post_ems_world_zone3_normal_thb": 2160,
+          "thai_post_ems_world_zone3_disc20_thb": 1728,
+          "rnp_express_thb": 1300,
+          "thai_nexus_prime_ddp_thb": 2300,
+          "thai_nexus_flex_dap_thb": 2326,
+          "bkk_shoppers_fedex_thb": 3000,
+          "cheapest_option": "thai_post_air_parcel_zone5",
+          "cheapest_thb": 1010,
+          "cheapest_aed": 108.9,
+          "cheapest_krw": 39703
+        },
+        {
+          "weight_kg": 5,
+          "thai_post_air_parcel_zone5_thb": 1700,
+          "thai_post_ems_world_zone3_normal_thb": 3480,
+          "thai_post_ems_world_zone3_disc20_thb": 2784,
+          "rnp_express_thb": 2015,
+          "thai_nexus_prime_ddp_thb": 3446,
+          "thai_nexus_flex_dap_thb": 3567,
+          "bkk_shoppers_fedex_thb": 4600,
+          "cheapest_option": "thai_post_air_parcel_zone5",
+          "cheapest_thb": 1700,
+          "cheapest_aed": 183.4,
+          "cheapest_krw": 66827
+        },
+        {
+          "weight_kg": 10,
+          "thai_post_air_parcel_zone5_thb": 2850,
+          "thai_post_ems_world_zone3_normal_thb": 5680,
+          "thai_post_ems_world_zone3_disc20_thb": 4544,
+          "rnp_express_thb": 3835,
+          "thai_nexus_prime_ddp_thb": 5457,
+          "thai_nexus_flex_dap_thb": 5802,
+          "bkk_shoppers_fedex_thb": 7800,
+          "cheapest_option": "thai_post_air_parcel_zone5",
+          "cheapest_thb": 2850,
+          "cheapest_aed": 307.4,
+          "cheapest_krw": 112034
+        },
+        {
+          "weight_kg": 20,
+          "thai_post_air_parcel_zone5_thb": 5290,
+          "thai_post_ems_world_zone3_normal_thb": 10080,
+          "thai_post_ems_world_zone3_disc20_thb": 8064,
+          "rnp_express_thb": 7475,
+          "thai_nexus_prime_ddp_thb": null,
+          "thai_nexus_flex_dap_thb": null,
+          "bkk_shoppers_fedex_thb": 12950,
+          "cheapest_option": "thai_post_air_parcel_zone5",
+          "cheapest_thb": 5290,
+          "cheapest_aed": 570.6,
+          "cheapest_krw": 207950
+        }
+      ]
+    },
+    "uae_customs": {
+      "checked": "2026-12-29",
+      "sources": [
+        "https://www.adcustoms.gov.ae/Policies-and-Regulations/Restricted-Banned-Commodities/",
+        "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance",
+        "https://qrrier.com/guides/shipping/shipping-to-dubai",
+        "https://thainexus.co.th/en/lanes/thailand-to-uae"
+      ],
+      "duty_threshold_aed": 300,
+      "duty_threshold_note": "특송 소포: CIF 가액 AED 300 이하 → 관세·VAT 면제 가능(Thai Nexus 2026-12-27). 초과 시 통상 관세 5% + VAT 5%(CIF+관세 기준).",
+      "dubai_ecommerce_exemption_2026": "Dubai Customs Notice 16/2026 (2026-08-03 발효): 등록 이커머스 플랫폼·업체를 통한 B2C 이커머스 물품 CIF AED 1,000 이하 → 관세(duty) 면제. VAT는 면제 아님. 담배·전자담배·니코틴액·알코올 제외. 일반 개인 소포 경로와 구분해서 적용.",
+      "vat_pct": 5,
+      "duty_pct_typical": 5,
+      "duty_note": "일반 품목 5% flat. 자유무역지대(Jebel Ali Free Zone) 반입은 본토 반출 시까지 유예.",
+      "passenger_allowance_note": "흔히 알려진 AED 3,000은 여행객 휴대품 면세 한도 — 소포에는 적용된다고 가정하지 말 것 (Parcelle).",
+      "prohibited": [
+        "마약류",
+        "위조 화폐",
+        "이슬람 교리·공공도덕에 반하는 출판물·이미지",
+        "도박 도구",
+        "나스와르",
+        "빈랑(betel/paan) 잎",
+        "3겹 나일론 어망",
+        "적색 레이저 펜",
+        "중고·재생 타이어",
+        "석면",
+        "오존층 파괴 물질",
+        "방사능 오염 물질",
+        "유해 폐기물",
+        "생돼지(live swine)",
+        "불법·위조품"
+      ],
+      "restricted": [
+        "의약품·의료기기 → 보건부(MoHAP) 승인",
+        "화장품·퍼스널케어·식품 → 두바이 시청(Dubai Municipality) / MoIAT 등록(상업 수입)",
+        "전자담배·전자훅카·니코틴액 → 100% 소비세 + 규제",
+        "알코올 → 두바이 경찰·내무부 승인, 관세 50%",
+        "담배 → 관세 100% + 소비세 100%",
+        "무선·통신기기 → TDRA",
+        "살아있는 동식물·비료·농약 → 기후변화환경부",
+        "무기·폭발물 → 내무부/국방부"
+      ],
+      "shipping_advice": "태국 마트·방문판매 대상: ① 향수·알코올 함유(우드·퍼퓸) 제외 ② 돼지고기·젤라틴 함유 식품 제외(라멘·스낵 주의 — 할랄 표시) ③ 의약품(야돔 등)은 개인 소량만 ④ 소포 하나 AED 1,000 이하로 나눠 보내고 상업성 대량은 화장품·식품 등록 경로를 별도 검토.",
+      "address_tips": "UAE 우편번호 없음: 에미리트·지역·도로, 타워/빌라명·동·호수, 인근 랜드마크, +971 5X XXX XXXX 번호, 두바이 Makani 번호를 적으면 정확."
+    },
+    "restrictions": {
+      "checked": "2026-12-29",
+      "sources": [
+        "https://www.thailandpost.co.th/un/article_detail/product/550/30773",
+        "https://file.thailandpost.com/upload/content/Prohibited_5b11312eb5503.pdf",
+        "https://thaifii.com/thaifii/prohibited-items/",
+        "https://in-thai.com/en/daily-life/shipping-international-parcels-out-of-thailand-post-customs"
+      ],
+      "thailand_post_prohibited": "향수(Perfume) 항공 금지 · 보조배터리·단독 리튬배터리 불가 · 인화성 액체·에어로졸 불가 · 화폐·귀금속괴·살아있는 동물·위조품·불상(13cm 초과, 허가 필요)·CITES 동식물 등",
+      "liquids": "액체 함유 제품: IATA DGR 위험물 아니어야 함 · 밀폐·유리 용기 불가 · 온도관리 불필요 · 태국 อย.(FDA) 라벨·성분 표기. 액체 허용 목록은 별첨(우체국 문의 1545). 항공사 재량으로 반송 가능.",
+      "cosmetics": "완제품 화장품은 가능. 단, 용기에 화기(DG) 표시 있으면 불가. 스프레이·인화성 성분 확인.",
+      "food": "라벨·표기 완제품 가능(EMS World·항공소포). ePacket은 식품·영양제 불가(제3자 안내). 육류가공품·돼지고기 함유 제품은 UAE 측 제한.",
+      "medicines": "야돔·연고 등 태국 가정상비약(ยาสามัญประจำบ้าน) — 개인 소량. UAE 대량 상업 수입은 보건부 승인 필요.",
+      "batteries": "단독 리튬배터리·보조배터리 불가. 배터리 내장 기기도 우체국 비권장. Courier Post는 기기당 2개까지 허용 조건.",
+      "bkk_shoppers_exclusions": "배터리, 알코올 베이스 향수, 우드(oud) 불가",
+      "note": "Poy-Sian Pim-Saen 8cc는 유리병 → 우체국 액체 규정(유리 용기 불가)에 걸릴 수 있음. Poy-Sian Mark II(플라스틱 2ml 튜브)가 우체국 발송에 안전."
+    },
+    "scenarios": [
+      {
+        "id": "SC-01",
+        "title": "소량 1kg 단건 (ChaTraMue 400g×2 + Poy-Sian MarkII×10)",
+        "contents": "2×฿90 + 10×฿24 = ฿420 · 약 1.1kg → 2kg 밴드",
+        "routes": [
+          {
+            "route": "Thai Post Air Parcel 2kg",
+            "shipping_thb": 1010,
+            "total_thb": 1430,
+            "total_aed": 154.2,
+            "vs_uae_local_aed": 142.9,
+            "note": "현지 최저가(AED 142.9)와 동률 — 마진 없음"
+          },
+          {
+            "route": "RNP Express 2kg",
+            "shipping_thb": 1300,
+            "total_thb": 1720,
+            "total_aed": 185.5,
+            "note": "현지 대비 +30%"
+          },
+          {
+            "route": "Thai Post EMS World 2kg (20% 할인 1,728)",
+            "shipping_thb": 1728,
+            "total_thb": 2148,
+            "total_aed": 231.7,
+            "note": "현지 대비 +62%"
+          },
+          {
+            "route": "Thai Nexus Prime DDP 2kg",
+            "shipping_thb": 2300,
+            "total_thb": 2720,
+            "total_aed": 293.4,
+            "note": "현지 대비 +106%"
+          },
+          {
+            "route": "BKK Shoppers FedEx 2kg (DDP)",
+            "shipping_thb": 3000,
+            "total_thb": 3420,
+            "total_aed": 368.9,
+            "note": "현지 대비 +158%"
+          }
+        ],
+        "conclusion": "1–2kg 단건 직배송은 두바이 현지가와 비슷하거나 더 비쌈. 방문판매용으로는 '현지 태국마트보다 싸다'는 메시지가 어려움. 소량은 합배송 대기."
+      },
+      {
+        "id": "SC-02",
+        "title": "10kg 합배송 (ChaTraMue 12 + Poy-Sian MarkII 60 + Madame Heng 20)",
+        "contents": "12×฿90 + 60×฿24 + 20×฿45 = ฿3,420 · 약 10.2kg → 11kg 밴드 3,080 THB",
+        "total_thb": 6500,
+        "total_aed": 701.1,
+        "total_krw": 255515,
+        "uae_local_equiv_aed": 1237.4,
+        "headroom_pct": 43.3,
+        "breakdown": "ChaTraMue 12×29.95=359.4 · Poy-Sian 60×8.3=498 · Madame Heng 20×19(현지 태국 비누 앵커)=380",
+        "conclusion": "현지 최저가 대비 약 43% 여유. 다만 Poy-Sian은 noon 3개입(개당 8.3 AED)을 이겨야 하고 Madame Heng은 동일 브랜드 현지가 없음."
+      },
+      {
+        "id": "SC-03",
+        "title": "20kg 도매 벌크 — ChaTraMue 400g 40개 (18kg)",
+        "contents": "40×฿90 = ฿3,600 + Air Parcel 20kg ฿5,290 = ฿8,890 → 개당 ฿222 = AED 24.0",
+        "total_thb": 8890,
+        "total_aed": 958.9,
+        "per_unit_aed": 23.97,
+        "uae_local_aed": 29.95,
+        "headroom_pct": 20.0,
+        "conclusion": "20kg 벌크에서만 현지가(29.95) 대비 20% 우위. 두바이 태국인 커뮤니티 선주문(주 1회 발송) 구조에 적합."
+      },
+      {
+        "id": "SC-04",
+        "title": "같은 5kg을 보낼 때 경로 비교 (배송비만)",
+        "rows": [
+          {
+            "route": "Thai Post Air Parcel 5kg",
+            "thb": 1700,
+            "aed": 183.4,
+            "days": "7–15일",
+            "duty": "DDU"
+          },
+          {
+            "route": "RNP Express 5kg",
+            "thb": 2015,
+            "aed": 217.3,
+            "days": "3–5영업일",
+            "duty": "DDU"
+          },
+          {
+            "route": "Thai Post EMS World 5kg (20% 할인)",
+            "thb": 2784,
+            "aed": 300.3,
+            "days": "3–5영업일",
+            "duty": "DDU"
+          },
+          {
+            "route": "Thai Nexus Prime DDP 5kg",
+            "thb": 3446,
+            "aed": 371.7,
+            "days": "6–9영업일",
+            "duty": "DDP 포함"
+          },
+          {
+            "route": "Thai Post EMS World 5kg (정가)",
+            "thb": 3480,
+            "aed": 375.4,
+            "days": "3–5영업일",
+            "duty": "DDU"
+          },
+          {
+            "route": "Thai Nexus Flex DAP 5kg",
+            "thb": 3567,
+            "aed": 384.7,
+            "days": "6–9영업일",
+            "duty": "DDU"
+          },
+          {
+            "route": "BKK Shoppers FedEx 5kg (DDP 포함)",
+            "thb": 4600,
+            "aed": 496.2,
+            "days": "5–7일+준비 2–3일",
+            "duty": "DDP 포함"
+          }
+        ],
+        "conclusion": "가성비 1순위 Air Parcel, 속도+면세 통합 1순위 Thai Nexus DDP(6–9일) 또는 EMS World(3–5일, 20% 할인가). BKK Shoppers는 간편하지만 가장 비쌈(FedEx DDP, 제품 소싱까지 대행)."
+      }
+    ],
+    "decision_rules": [
+      "1) 카트(합배송) 예상 중량이 1kg 이하 → 직배송 비추천: 두바이 현지 태국마트·Thai Ranee·noon 구매가 더 싸거나 같음(예: ChaTraMue 400g AED 29.95 vs 태국 ฿90).",
+      "2) 5kg 이상 쌓이면 Thai Post International Air Parcel(Zone 5: 5kg 1,700 / 10kg 2,850 / 20kg 5,290 THB)이 최저 단가(264–340 THB/kg). 도착까지 7–15일 걸려도 선주문이면 OK.",
+      "3) 빠르게(3–5영업일) + 관세 신경 안 쓰고 싶으면 RNP Express(1–3kg 1,300 / 5kg 2,015 / 10kg 3,835) 또는 Thai Post EMS World(아시아 3–5영업일, 20% 할인 시 1kg 1,376 / 5kg 2,784).",
+      "4) 관세·VAT를 미리 내고 문앞배송(DDP) 원하면 Thai Nexus Prime DDP(0.5kg 1,619 / 1kg 1,918 / 5kg 3,446 / 10kg 5,457) 또는 BKK Shoppers FedEx(1kg 2,400 / 5kg 4,600 / 10kg 7,800 — DDP 포함, 브랜드몰 소싱 대행).",
+      "5) 태국 내 최저가 구매: Shopee TH·Lazada TH(플래시 세일·ShopeeMall/LazMall 공식스토어), Big C Online, Lotus's Online, Tops Online, Watsons TH, Konvy(뷰티) → 태국 주소로 받아 S-42(Thai Nexus) / S-43(YallaBuyThai)로 합배송. 해외 카드가 막히면 Buy For Me(수수료 20%, YallaBuyThai) 또는 Thai Nexus Buy For Me.",
+      "6) 경쟁력 우선순위: [높음] Poy-Sian(현지 3–8배) · Fairtex 쇼츠(현지 250–291 AED vs ฿1,200) · ChaTraMue(벌크 시) · Madame Heng(갭) · Snail White/Mistine/Cathy Doll(갭) / [낮음] Tiger Balm·Dentiste(noon과 동률~역마진) · Srichand(현지 1.3배, 세일가 전제).",
+      "7) 판매가 가이드: 매입가(THB) × 환율 + 합배송 배송비 × 1.05 버퍼 + 목표마진 15~25%. 맞추기 어려우면 세트 구성(야돔 6개입+타이거밤+차트라뮤)으로 객단가 올리기.",
+      "8) 발송 제한 체크: 향수·우드·알코올 베이스 제품 불가. 액체(야돔 오일·로션)는 비위험물·비유리 용기. Pim-Saen 8cc(유리병)는 우체국 대신 특송·포워더. 식품은 EMS/항공소포만(ePacket 불가).",
+      "9) UAE 통관: 소포 CIF AED 300 이하 면세·VAT 면제(특송), 두바이 이커머스 채널은 AED 1,000까지 관세 면제(2026-08-03~, VAT는 별도). 상업 수량 화장품·식품·의약품은 등록/승인 필요 — 방문판매는 개인 소량 범위로.",
+      "10) 7일 재확인 규칙 동일 적용: last_verified/shipping_last_verified 2026-12-29 → 재확인 2027-01-05. 세일(ChaTraMue·Srichand·Snail White·Cathy Doll·Mistine·Fairtex) 정가 복귀 시 판매가 재산정."
+    ],
+    "open_items": [
+      "Thai Post EMS World '20% 할인' 열이 실제 접수 시 적용되는지 — 우체국 계산기·1545 확인 필요(실제 적용 시 EMS 0.5kg 1,200 / 1kg 1,376 / 5kg 2,784 / 10kg 4,544).",
+      "Thai Post EMS World UAE 최대 중량: 2015 Zoning PDF는 20kg, 2026 조건표 PDF는 U.A.E 30kg으로 표기 — 확인 필요.",
+      "Thai Post ePacket UAE 중량별 요금 미확인(계산기 API 기본값 189 THB만 확인).",
+      "Thai Nexus Express 요금 불일치: 2026-12-20 조사(5kg 2,590 / 10kg 4,601 DDP) vs 2026-12-27 공개 표(5kg 3,446 / 10kg 5,457 DDP) — 박스 규격·견적 조건 확인 필요. 라이브 계산기가 binding.",
+      "LIDI Express 중량별 단가표 비공개(시작 917 THB, 최저 331 THB/kg, 3–5일) — 견적으로만 확인.",
+      "BKK Shoppers 사이트 가격 목록에 ChaTraMue는 브랜드 목록만 있고 개별 가격 미확인(WhatsApp 문의 필요).",
+      "Snail White / Mistine / Cathy Doll / Karmakamet / Bath & Bloom / Madame Heng: 두바이 현지 동일 제품 판매처·가격 미확인(간접 비교만).",
+      "Srichand 30g UAE 적정 비교가: Kosmetic Box 10g AED 40(품절), thainoor 4.5g AED 49 — 30g UAE 가격 미확인.",
+      "건조 망고 UAE 100g 환산가는 Thai Souk 온라인 가격(2022–2024 게시) 기준.",
+      "Fairtex 공식몰(th.fairtex.com) 해외배송 가능 여부 미확인 — mailbox/포워더 경유 가정.",
+      "UAE 식품·화장품 개인 소량 통관 실무: 상업 수량은 등록 필요 — 방문판매 규모·빈도에 따라 달라질 수 있음(관세사 확인 권장).",
+      "konvy.com·Shopee TH·Lazada TH 해외 카드 결제 가능 여부 미확인 — 'Buy For Me' 경로 필요할 수 있음."
+    ],
+    "sources": [
+      {
+        "title": "Thai Snack Online FAQ (shipping, free thresholds)",
+        "url": "https://www.thaisnackonline.com/faq",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Snack Online — Shipping & Customs (UAE: no issues)",
+        "url": "https://www.thaisnackonline.com/customs",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — EMS World product page",
+        "url": "https://www.thailandpost.co.th/un/article_detail/product/547/18455",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — EMS World rate PDF (Zone 3, Merchandise, 20% column)",
+        "url": "https://file.thailandpost.com/upload/content/ems_world_573c35e68d3d1.pdf",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — EMS World Zoning PDF (U.A.E Zone 3)",
+        "url": "https://file.thailandpost.com/upload/content/Zoning_ems-world(eng)_56ceaeeca9019.pdf",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — International Air Parcel page 2025",
+        "url": "https://www.thailandpost.co.th/un/article_detail/product/564/1909",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — International Air Parcel rates 2568 PDF (Zone 5 = UAE, 30kg)",
+        "url": "https://file.thailandpost.com/upload/content/Update!%20%202568_683801bed4199.pdf",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — rate calculator",
+        "url": "https://www.thailandpost.co.th/un/rate_result",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — liquids rules (product/550/30773)",
+        "url": "https://www.thailandpost.co.th/un/article_detail/product/550/30773",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thailand Post — prohibited items PDF",
+        "url": "https://file.thailandpost.com/upload/content/Prohibited_5b11312eb5503.pdf",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Nexus — Thailand to UAE lane (Prime DDP / Flex DAP table)",
+        "url": "https://thainexus.co.th/en/lanes/thailand-to-uae",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Nexus — Package Consolidation fees",
+        "url": "https://thainexus.co.th/en/services/package-consolidation",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Nexus — Mail forwarding to UAE",
+        "url": "https://thainexus.co.th/en/mail-forwarding-thailand-to-uae",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Nexus — Parcel forwarding (Shopee/Lazada mailbox)",
+        "url": "https://thainexus.co.th/en/services/parcel-forwarding",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "BKK Shoppers — Shipping from Thailand to the UAE (rate table)",
+        "url": "https://bkk-th.com/en/shipping-uae",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "BKK Shoppers — Thai products / brand prices",
+        "url": "https://bkk-th.com/en/thai-products",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "YallaBuyThai — Pricing & Fees",
+        "url": "https://yallabuythai.com/l/en/pricing",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "YallaBuyThai — Shipping rates UAE",
+        "url": "https://yallabuythai.com/l/en/shipping-rates",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "RNP Express — Shipping to the UAE (rate table)",
+        "url": "https://www.rnpexpress.com/en/shipping-to-the-uae/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "LIDI Express — UAE (start 917 THB, min 331 THB/kg)",
+        "url": "https://www.lidiexpress.com/worldwide/uae/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "ThaiBeautyShops — Shipping policy (no UAE)",
+        "url": "https://thaibeautyshops.com/pages/shipping-policy",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Ranee — UAE Thai store (herbal & wellness)",
+        "url": "https://thairanee.com/collections/herbal-natural-wellness",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Ranee — Poy-Sian 12-pack",
+        "url": "https://thairanee.com/products/poy-sian-pim-saen-balm-oil-8cc-12-pieces",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "EAT Thai Market / Thai Souk Dubai",
+        "url": "https://eatthaimarket.com/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Haleemah Thai Mart (Dubai International City)",
+        "url": "https://haleemahgroup.com/thai-mart-by-haleemah/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "ThaiNex Wholesale — UAE",
+        "url": "https://thainex.com/wholesale/uae",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "noon.com — TIGER store UAE",
+        "url": "https://www.noon.com/api/tiger/all-health-products-ae/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "noon.com — Poy-Sian Herbal Balm Oil 8cc",
+        "url": "https://www.noon.com/api/poy-sian-herbal-balm-oil-8cc/Z848F593AFDF4729D3B70Z/p/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "noon.com — Poy-Sian Pack of 3 Mark-2",
+        "url": "https://www.noon.com/api/pack-of-3-pim-saen-balm-oil-mark-2-nasal-stick/ZA4B63D171C0540CF5860Z/p/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "noon.com — DENTISTE store UAE",
+        "url": "https://www.noon.com/api/beauty/personal-care-16343/dentiste/ad-LPADDSKJRAE/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Big C — ChaTraMue Extra Gold 400g ฿120",
+        "url": "https://www.bigc.co.th/en/product/chatramue-thai-tea-mix-extra-gold-400-g-8850370841114.72424",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Tops/Central — ChaTraMue Red Label 400g ฿97",
+        "url": "https://www.central.co.th/en/tops-cha-tra-mue-thai-tea-mixed-red-lable-400g-mkp1093232196",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thai Kinaree — ChaTraMue Red Label lowest shelf ฿90 (Big C)",
+        "url": "https://thaikinaree.com/product/chatramue-thai-tea-mix-red-label-400-g/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Watsons TH — Srichand base makeup prices",
+        "url": "https://www.watsons.co.th/en/c/srichanb",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Watsons TH — Thai Brand items (Dentiste)",
+        "url": "https://www.watsons.co.th/en/c/thaibranditems",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Lotus's — Madame Heng Original 160g ฿45",
+        "url": "https://www.lotuss.com/en/smartx/product/madam-heng-original-herbal-soap-160g-12095907",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "TOPS — Tiger Balm 30g ฿102",
+        "url": "https://www.tops.co.th/en/tiger-balm-30g-8851990201036",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "vcare-plus — Tiger Balm Red 30g ฿80",
+        "url": "https://vcare-plus.com/tiger-balm-red-30g",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Big C — Snail White Everyday Glow Sunscreen 50g ฿174 (from ฿590)",
+        "url": "https://www.bigc.co.th/product/namu-life-snail-white-glow-sunscreen-spf50-pa-50-g.3541588",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Big C — dried mango (Royal Harvest / 7D / Thong Ampai)",
+        "url": "https://www.bigc.co.th/product/royal-harvest-soft-dried-mango-100-g-0791101817535.4252141",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Fairtex Thailand — Muay Thai shorts ฿1,200",
+        "url": "https://th.fairtex.com/products/fairtex-muay-thai-shorts-bs1948-grunge-white",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "cxg.ae — Fairtex shorts AED 250 (0.7kg)",
+        "url": "https://cxg.ae/product/fairtex-slim-cut-shorts-inferno-2",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "mmafightshop.ae — Fairtex shorts AED 290.99",
+        "url": "https://mmafightshop.ae/products/fairtex-muay-thai-shorts-bs1931-heart-of-gold",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Kosmetic Box UAE — Srichand Translucent 10g AED 40",
+        "url": "https://kosmeticboxuae.com/product/srichand-translucent-finish-powder-10g-2",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "thainoor — Srichand Bare to Perfect Translucent Compact 4.5g AED 49",
+        "url": "https://thainoor.com/produit/srichand-bare-to-perfect-tranlucent-compact-powder",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "lobeautyuae — Snail White Brightening Day Cream 7ml×6 AED 15",
+        "url": "https://lobeautyuae.com/products/snail-white-brightening-day-cream-spf-30-pa",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "wantofly — Poy-Sian Mark II ฿22–23 (BigGo TH)",
+        "url": "https://wantofly.com/th/pharmacy/poy-sian-nasal-inhaler/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Priceza — Poysian prices (Shopee ฿25–35, 12-pack ฿289)",
+        "url": "https://www.priceza.com/b/health-and-beauty/%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%A0%E0%B8%B2%E0%B8%9E/poysian",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Priceza — Karmakamet diffuser (LazMall ฿1,187–1,750)",
+        "url": "https://www.priceza.com/s/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/karmakamet-diffuser",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "King Power — Bath & Bloom prices",
+        "url": "https://www.kingpower.com/en/brand/bath-n-bloom",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "UAE Abu Dhabi Customs — Restricted and Prohibited Goods",
+        "url": "https://www.adcustoms.gov.ae/Policies-and-Regulations/Restricted-Banned-Commodities/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "UAE Government portal — Customs clearance",
+        "url": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Qrrier — Shipping to Dubai 2026 (Dubai Customs Notice 16/2026)",
+        "url": "https://qrrier.com/guides/shipping/shipping-to-dubai",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Send2Hub — UAE duty exemption AED 1,000 e-commerce (2026-08-03)",
+        "url": "https://www.send2hub.com/pages/country/united-arab-emirates",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Parcelle — India to UAE guide (prohibited/restricted)",
+        "url": "https://parcelle.in/guides/send-parcel-india-to-uae/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Thaifii — prohibited items (Thailand Post rules)",
+        "url": "https://thaifii.com/thaifii/prohibited-items/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "InThai — Thailand Post international parcel guide (2026-11-23)",
+        "url": "https://in-thai.com/en/daily-life/shipping-international-parcels-out-of-thailand-post-customs",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "SME Shipping — Thailand Post international prohibited items",
+        "url": "https://smeshipping.com/en/thailand-post-international-delivery/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "123viajando — Tiger Balm Thailand prices 2026-09 (Big C/Makro/Tops ฿92–102)",
+        "url": "https://www.123viajando.com/tailandia/balsamo-del-tigre-y-otros-balsamos-tailandeses/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Open Exchange Rates — USD/THB/AED/KRW (2026-12-29)",
+        "url": "https://open.er-api.com/v6/latest/USD",
+        "checked": "2026-12-29"
       }
     ]
   }
