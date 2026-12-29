@@ -1,10 +1,10 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "created": "2026-12-29",
     "last_updated": "2026-12-29",
-    "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 34종(시드 26 + 신규 8) + 배송처 29곳 + 통관 규칙 + 제휴 프로그램 + EMS 요금.",
+    "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 46종(한국행 34 + 한국→해외 K-제품 12) + 배송처 40곳(해외직구 29 + K-제품 직배송·포워더·셀러물류 11) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 소싱.",
     "currency_base": "KRW",
     "exchange_rates": {
       "verified": "2026-12-29",
@@ -18,15 +18,27 @@
       "note": "가격 표시는 각 항목 local_price에 원문 통화를 병기. 환율 변동 시 원화 환산 재계산 필요."
     },
     "counts": {
-      "products_total": 34,
+      "products_total": 46,
       "seed_products": 26,
       "new_candidates": 8,
-      "stores": 29,
+      "k_export_products": 12,
+      "stores": 40,
       "affiliate_programs": 13,
-      "update_log_entries": 6
+      "update_log_entries": 8
     }
   },
   "update_log": [
+    {
+      "date": "2026-12-29",
+      "version": "v1.2.0",
+      "type": "new",
+      "id": "K-01~K-12, S-30~S-40",
+      "field": "kr_outbound (direct shipping + forwarders + Korea Post 2026 rates)",
+      "old": "-",
+      "new": "K-제품 한국→해외 1차 소싱: 직배송 12종(K-뷰티 6·K-푸드 3·K-팝 1·K-패션 1·K-리빙 1) + 직배송몰 6곳(Olive Young Global/US·Gmarket Global·Ktown4u·Weverse Global·StyleKorean) + 포워더 3곳(Delivered Korea·KORGOU·KoreanBuddy) + 셀러물류 2곳(Shipter·몰테일 역직구) + 우체국 EMS/항공소포/K-Packet 실효요금(2026-07-01 기본 + 2026-11-16 추가운송수수료) + 판단기준·마진 예시",
+      "source": "웹 검증 2026-12-29 (각 사 공식 페이지·우정사업본부 고시)",
+      "note": "Lee 요청 '한국에서 인기 있는 제품 중 해외배송되는 제품/국내배송 후 해외배송업체' → Pickver K-제품 소싱 1차."
+    },
     {
       "date": "2026-12-29",
       "version": "1.1.1",
@@ -891,6 +903,270 @@
       "price_buffer_pct": 5,
       "margin_risk_note": "시세 기반 가격 변동.",
       "notes": ""
+    },
+    {
+      "id": "S-30",
+      "name": "Olive Young Global (global.oliveyoung.com)",
+      "type": "kr_outbound_direct",
+      "dispatch_region": "한국 출고",
+      "source_url": "https://global.oliveyoung.com/foot-info/footer-contents?foterMenuSeq=10",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 고객은 국내몰(oliveyoung.co.kr) 사용",
+      "ships_globally": true,
+      "ships_globally_regions": "60개국 이상(공식 'over 60 countries'). 미국 50개주·DC 제외(미국은 us.oliveyoung.com 별도). 페루·아르헨티나·스페인·브라질·인도 미지원(2026-12-06 확인). 주요: UAE·사우디·이스라엘·캐나다·멕시코·푸에르토리코·호주·뉴질랜드·영국·프랑스·독일·네덜란드·스웨덴·덴마크·카자흐스탄·몽골·홍콩·마카오·일본·싱가포르·대만·필리핀 + 'Other Regions'(15일)",
+      "shipping_fee_to_kr": "해당 없음 — 해외배송비: US$60↑ 무료(대만 US$35↑·일본 ¥3,900↑). US$60 미만 US$25(싱가포르·말레이시아 US$5, 일본 ¥500) — 이하 금액은 제3자 안내(공식 배송표 미표기, 결제창 확인)",
+      "free_shipping_threshold": "US$60 (Taiwan US$35 / Japan ¥3,900) — 할인·포인트 차감 후 상품가 기준(배송비·세금 제외)",
+      "expected_days": "DHL·LX Pantos·FedEx·UPS·EMS — 영국 4~5일 / UAE 7일 / 캐나다 8~11일 / 호주 7~9일 / 기타 15일. 포장 1~3영업일 추가",
+      "duty_handling": "DDU — 상품가·배송비에 세금 미포함. 싱가포르·영국·호주 등은 결제 시, 캐나다·이스라엘 등은 수령 시",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인 (Olive Young Global 제휴 프로그램 미확인)",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "세일가 변동 잦음(예: BOJ 더블팩 US$25.99, 12-30 종료). US$60 미달 시 US$25 배송비 — 단품 직배송 비경제. 미국 주소 불가.",
+      "notes": "한국가가 글로벌가보다 20~50% 낮은 상품 다수. EMS 배송 시 K-Pop 앨범 5개 이상은 DHL로 자동 전환. 제휴: 미확인."
+    },
+    {
+      "id": "S-31",
+      "name": "Olive Young US (us.oliveyoung.com)",
+      "type": "kr_outbound_direct",
+      "dispatch_region": "미국(캘리포니아 창고)",
+      "source_url": "https://us.oliveyoung.com/products/UA53025014",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 미국 전용 스토어",
+      "ships_globally": true,
+      "ships_globally_regions": "미국 50개주+DC만(미국령·PO Box·군부대 불가)",
+      "shipping_fee_to_kr": "해당 없음 — 해외배송비: US$35↑ 무료 / 미만 US$6.95",
+      "free_shipping_threshold": "US$35",
+      "expected_days": "2~7일(표준)",
+      "duty_handling": "관세 없음 — 가격에 포함",
+      "duty_free_limit": "미국 내 배송 — 해당 없음",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "2026-05-29 출시로 OY Global의 미국 배송 중단. 상품 범위는 글로벌보다 좁음. 한국→미국 소싱 경로가 아님(미국 판매 경쟁 채널).",
+      "notes": "미국 고객은 이 스토어가 직배송 경로. 글로벌 가격·한국가와 직접 비교 필요."
+    },
+    {
+      "id": "S-32",
+      "name": "Gmarket Global (global.gmarket.co.kr)",
+      "type": "kr_outbound_direct",
+      "dispatch_region": "한국 출고",
+      "source_url": "https://global.gmarket.co.kr/InternationalShippingInfo/",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 국내 구매는 gmarket.co.kr",
+      "ships_globally": true,
+      "ships_globally_regions": "100개 이상 국가·지역(공식). Gmarket Global Shipping: 홍콩·대만·태국·동/서말레이시아·싱가포르·필리핀·호주·뉴질랜드(+계산기 미국·카자흐스탄). EMS 약 30개국(캐나다·일본·중국·브라질·멕시코·유럽 등, 미국은 EMS 목록 없음). SF Express: 홍콩·마카오·싱가포르·대만. DHL·FedEx. 셀러·상품별 해외배송 가능 여부 상이",
+      "shipping_fee_to_kr": "해당 없음 — 해외배송비: 중량 0.5kg 단위·최대 30kg, 목적지별 요금(결제창 계산). 실측 차액 추가 결제 가능",
+      "free_shipping_threshold": "없음(해외배송 무료 기준 없음)",
+      "expected_days": "해외배송 평균 5~15영업일",
+      "duty_handling": "DDU — 구매자(수취인) 부담",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "글로벌몰 상품 일부는 'Korea Domestic Shipping Only'(한국 내 배송만) — 상품페이지 International Shipping Availability 확인. 해외배송 후 단순변심 반품 불가.",
+      "notes": "국내 gmarket.co.kr 상품도 '해외배송 가능' 표기 상품은 해외 70여 개국·최대 30kg 묶음배송 가능(예: 신라면 20개입 ₩16,890)."
+    },
+    {
+      "id": "S-33",
+      "name": "Ktown4u (ktown4u.com)",
+      "type": "kr_outbound_direct",
+      "dispatch_region": "한국 출고",
+      "source_url": "https://www.ktown4u.com/faqs?category=delivery",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 국내 구매는 kr.ktown4u.com",
+      "ships_globally": true,
+      "ships_globally_regions": "243개국(회사 안내) — 국가·배송사별 상이",
+      "shipping_fee_to_kr": "해당 없음 — 해외배송비: 결제 시 배송사·무게별 산정. DHL·UPS(3~10영업일) / EMS(5~10) / K-Packet·Registered Small Packet(20~40) / Aramex·SF·FedEx·DOORA",
+      "free_shipping_threshold": "없음(무게·배송사별)",
+      "expected_days": "DHL·UPS 3~10영업일 / EMS 5~10 / K-Packet·소형포장 20~40",
+      "duty_handling": "DDU — 수취인 부담(미국 UPS 통관 수수료 US$12 별도 사례)",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "2026-02-01부터 국제배송비 7% 인상. 한국 사이트(₩)와 글로벌(USD) 가격 병행 — 원/달러 차이 확인.",
+      "notes": "K-Pop 앨범·시즌그리팅·굿즈 + K-beauty·K-food·패션. 한국 사이트 한정 특전(선주문·럭키드로우)은 국내 구매 후 포워더 경로."
+    },
+    {
+      "id": "S-34",
+      "name": "Weverse Shop Global (shop.weverse.io)",
+      "type": "kr_outbound_direct",
+      "dispatch_region": "한국 출고",
+      "source_url": "https://help.weverse.io/weverse/article?faq-id=000005586&language=en",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — Weverse Global 한국 배송은 ₩50,000↑ 무료·미만 ₩3,000",
+      "ships_globally": true,
+      "ships_globally_regions": "국가별 — 배송 불가 국가(2026-07-15 공지): 미얀마·콩고민주공화국·이라크·이란·레바논·말리·러시아·안도라·우크라이나·벨라루스·아프가니스탄·네덜란드령앤틸리스·이스라엘·튀르키예. 동남아·미국·일본 등 가능",
+      "shipping_fee_to_kr": "해당 없음 — 해외배송비: 목적지 국가·상품 종류·수량·무게별 결제창 산정(DHL·FedEx·UPS·USPS 등, 일부 13개국 배송사 선택)",
+      "free_shipping_threshold": "없음(국제배송 무료 기준 미공개)",
+      "expected_days": "배송사·국가별 상이",
+      "duty_handling": "2026-02-03부터 해외 주소는 세금 별도 표시 후 결제 시 선납(Prepaid Duties & Taxes, 일부 국가 제외). 수령인 부담 원칙",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "제재국(러시아·벨라루스 등) 배송 불가. 세금 선납으로 결제가가 변동.",
+      "notes": "아티스트 공식 굿즈·앨범. 국가별 세율 반영."
+    },
+    {
+      "id": "S-35",
+      "name": "StyleKorean (stylekorean.com)",
+      "type": "kr_outbound_direct",
+      "dispatch_region": "한국 출고",
+      "source_url": "https://www.stylekorean.com/en/cs/shipping-delivery",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 해외 고객 전용",
+      "ships_globally": true,
+      "ships_globally_regions": "미국·호주·캐나다·말레이시아·필리핀·베트남·싱가포르·캄보디아·영국·프랑스·독일·덴마크·이탈리아·헝가리·노르웨이·폴란드·스위스·아일랜드·대만·홍콩·뉴질랜드·UAE·바레인·오만·사우디·이집트·요르단·쿠웨이트·카타르·오스트리아·체코·스페인·네덜란드·이스라엘·벨기에·불가리아·그리스·포르투갈·스웨덴·크로아티아·루마니아·인도네시아·멕시코",
+      "shipping_fee_to_kr": "해당 없음 — 해외배송비: 국가·배송사별 무료배송 문턱(아래) 미달 시 무게별 산정. 미국 US$35(Delivered Korea)/US$60(FedEx), 호주·캐나다 US$60, 말레이시아·필리핀·베트남·싱가포르·캄보디아·대만·홍콩·인도네시아 US$50, 영국·프랑스·독일 등 유럽 US$80(일부 US$90), UAE·사우디 등 중동 US$80, 뉴질랜드 US$100, 일본 없음(목록 미확인)",
+      "free_shipping_threshold": "위 국가별 문턱 — Beauty 카테고리만(K-POP 앨범 제외)",
+      "expected_days": "보통 5영업일 내 출고",
+      "duty_handling": "DDU — 수취인 부담(미국·캐나다 등은 결제 시 customs 15% 선징수 안내)",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "1회 주문 US$500 한도. 무료배송은 Beauty만 — 앨범 등은 별도. 배송사로 Delivered Korea를 쓰는 국가 다수.",
+      "notes": "2026-05-29 OY Global 미국 배송 중단 이후 미국향 대안 직배송몰(2026-12-23 보도). COSRX·Beauty of Joseon 공식 판매처."
+    },
+    {
+      "id": "S-36",
+      "name": "Delivered Korea (delivered.co.kr) — 포워더",
+      "type": "kr_outbound_forwarder",
+      "dispatch_region": "부산 창고",
+      "source_url": "https://www.delivered.co.kr/en/pricing",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국→해외 포워더",
+      "ships_globally": true,
+      "ships_globally_regions": "220개국 이상(한국→남미 목록: 콜롬비아·아르헨티나·칠레·브라질·페루). 중동: UAE·이스라엘·튀르키예·카타르·사우디·쿠웨이트. 동남아·일본·미국·캐나다·유럽 등",
+      "shipping_fee_to_kr": "해당 없음 — 국제배송비: 운송사·무게·부피별(EMS·K-Packet·EMS Premium·FedEx·UPS·DHL·CJ·한진택배·Aramex·CU편의점택배 등)",
+      "free_shipping_threshold": "없음",
+      "expected_days": "운송사별 상이",
+      "duty_handling": "DDU(수취인 부담) — 통관 안내 지원",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "You Buy, We Ship: 수령·보관 무료(45일), 합배송 KeepBox $2/박스·Unbox $3/박스, 재포장 $3, 사진 $1.5/$4, 버블랩 $1. We Buy and Ship(대리구매): 핸들링 Light $1.5·Standard $3·Premium $5/주문(공식 페이지 $150↑ Light/Standard 무료, 번장·포카마켓 제외 — 헬프센터 $200 문구 상충). 휴대폰 본인인증 불가 상점은 We Buy 이용.",
+      "notes": "화장품·향수·배터리·스프레이 등 제한 품목 규정 별도. 스타일코리안 등 한국몰이 미국·베트남 등 배송사로 채용. 45일 이후 보관 $1/일/박스."
+    },
+    {
+      "id": "S-37",
+      "name": "KORGOU (korgou.com) — 포워더",
+      "type": "kr_outbound_forwarder",
+      "dispatch_region": "경기 성남 창고",
+      "source_url": "https://korgou.com/service-pricing/",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국→해외 포워더",
+      "ships_globally": true,
+      "ships_globally_regions": "전 세계 — EMS·K-Packet·DHL·UPS·FedEx·항공/해상",
+      "shipping_fee_to_kr": "해당 없음 — 국제배송비: 운송사 표준요금 + 처리비 ₩3,000/kg(Normal)·₩6,000/kg(Priority). 합배송 무료, 2개 이상 박스 분할 ₩1,000/박스, 보험 ₩20,000/박스, 컴팩트 포장 ₩30,000, 대리구매 5%(최소 ₩5,000)",
+      "free_shipping_threshold": "없음",
+      "expected_days": "특송 평균 1~10일(SEA 제외)",
+      "duty_handling": "DDU(수취인 부담)",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "보관 180일 무료(연장 별도), 60일 미결제 시 폐기. DHL/UPS/FedEx 박스당 최대 30kg. EMS·K-Packet·AIR/SEA는 국가별 제한. 처리비 kg당 징수(1kg 미만 올림 여부 미표기).",
+      "notes": "합배송 무료가 장점. 대리구매(Assisted purchase) 5%. 2025-01-25 처리비 인상(1,500→3,000원/kg) 공지."
+    },
+    {
+      "id": "S-38",
+      "name": "쉽터 Shipter (shipter.kr) — 셀러 해외물류",
+      "type": "kr_outbound_seller_logistics",
+      "dispatch_region": "인천 크로스보더센터",
+      "source_url": "https://shipter.kr/",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 셀러용 해외배송",
+      "ships_globally": true,
+      "ships_globally_regions": "전 세계(인천 → 주 25개 이상 공항 직결; 미국·유럽·러시아 현지 법인). OZON Global·JOOM·Lotmi 한국 공식 물류 집하지",
+      "shipping_fee_to_kr": "해당 없음 — 견적제(도착 국가·품목·포장 후 크기·무게·월 발송량). 4가지 서비스(경제·항공·특송·세금 올인 DDP), EMS·FedEx·UPS·DHL 등",
+      "free_shipping_threshold": "없음",
+      "expected_days": "서비스별 상이",
+      "duty_handling": "서비스별 — '세금 올인' DDP 옵션 있음",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "개인 소량 포워더가 아닌 셀러용 B2B — 가입 후 견적 필요.",
+      "notes": "가입 2,000+, 글로벌 물류 채널 40+, 현지 배송사 30+ 직계약. KOTRA·중진공 물류사업 참여. 화장품 인플루언서 시딩 샘플 발송 가능."
+    },
+    {
+      "id": "S-39",
+      "name": "몰테일 역직구 (malltail.com / 메이크샵글로벌) — 셀러 B2B",
+      "type": "kr_outbound_seller_logistics",
+      "dispatch_region": "인천 역직구 물류센터",
+      "source_url": "http://makeglob.com/logistics",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — B2B 셀러 역직구",
+      "ships_globally": true,
+      "ships_globally_regions": "109개국(2024-06-27 보도) — 물류센터 8개국 12개(한국 포함)",
+      "shipping_fee_to_kr": "해당 없음 — 미국향 일반화물 0.5kg ₩16,155~ / 1kg 미국 ₩19,386·일본 ₩8,550·호주 ₩29,250(메이크샵글로벌 제휴 최대 할인, 2024년 5월 기준)",
+      "free_shipping_threshold": "없음",
+      "expected_days": "오후 3시까지 입고 시 당일 출고(센터 안내)",
+      "duty_handling": "수출신고·통관 대행, CS(영·일·중)",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "요금이 2024년 기준 — 최신 견적 확인 필요. 개인 소량보다 셀러(사업자) 용.",
+      "notes": "인천 센터 7,000평·일 3만 건. 검수·재포장·인보이스·수출신고. 담당 070-5129-5731."
+    },
+    {
+      "id": "S-40",
+      "name": "KoreanBuddy (koreanbuddy.com) — 구매대행",
+      "type": "kr_outbound_forwarder",
+      "dispatch_region": "한국(창고)",
+      "source_url": "https://www.ivisitkorea.com/korean-buying-services/",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국→해외 구매대행",
+      "ships_globally": true,
+      "ships_globally_regions": "전 세계(EMS·K-Packet)",
+      "shipping_fee_to_kr": "해당 없음 — 구매 수수료 12%(최소 US$12) + 국제배송비(EMS/K-Packet 무게별) + PayPal 3%",
+      "free_shipping_threshold": "없음",
+      "expected_days": "EMS 통상 4~10일",
+      "duty_handling": "DDU(수취인 부담)",
+      "duty_free_limit": "목적지 국가 규정",
+      "pcc_required": false,
+      "affiliate_program": "미확인",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "unverified",
+      "price_buffer_pct": 5,
+      "margin_risk_note": "수수료 12%·최소 $12로 소액 주문 불리. 요금은 2차 출처(2026-07-22 갱신). 공식 홈페이지 확인 필요.",
+      "notes": "180일 무료 보관, 버블랩 $2. 대리구매 중심(링크 제공 10%·검색 20% 구버전 사례)."
     }
   ],
   "products": [
@@ -1811,6 +2087,594 @@
       "price_buffer_pct": 5,
       "margin_risk_note": "가격 하루 단위 변동(90일 $19.79~$21.99). 새 계정 'Welcome Deal' 표시가 혼재 — 일반 회원가 기준 소싱. KC 인증 없는 직구품 — 판매·드롭십 시 KC 대상/named사용 확인 필요.",
       "notes": "4.85점·1,223+ 판매. 표시정가 $49.98는 상시 할인가 기준이라 사실상 정가 아님."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-01",
+      "name": "조선미녀 맑은쌀 선크림 더블기획세트 (Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++, 50ml×2)",
+      "category": "K-뷰티",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA220615265",
+      "price_krw": 24000,
+      "regular_price_krw": 26000,
+      "price_type": "sale",
+      "local_price": "₩24,000 (올리브영 국내 12-28 확인, 90일 통상 ₩26,000) / OY Global US$25.99 (정가 US$30, ~12-30)",
+      "weight_kg": 0.16,
+      "weight_basis": "추정(50ml×2 튜브 + 박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외·미국은 us.oliveyoung.com). UAE·캐나다·멕시코·호주·영국·일본·싱가포르·대만 등. 페루 미지원",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60 (대만 US$35·일본 ¥3,900)",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA220615265",
+      "export_price_usd": 25.99,
+      "export_price_krw": 34697,
+      "export_price_type": "sale",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내). 미국 US몰은 $35↑ 무료",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 4000,
+          "margin_krw": 6697,
+          "margin_pct": 19.3
+        },
+        "TH": {
+          "ship_krw": 2104,
+          "margin_krw": 8593,
+          "margin_pct": 24.8
+        },
+        "AE": {
+          "ship_krw": 3320,
+          "margin_krw": 7377,
+          "margin_pct": 21.3
+        },
+        "PE": {
+          "ship_krw": 4064,
+          "margin_krw": 6633,
+          "margin_pct": 19.1
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도(수령인 부담)",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "OY Global 세일 12-30 종료 — 정가 US$30(₩40,050) 복귀 시 마진↑. 한국 통상가 ₩26,000 기준이면 미국 마진 약 13.5%로 축소.",
+      "notes": "OY Global 베스트 상위(1,000위 내). 2개입 세트라 단위원가 유리. SPF 기능성 화장품 — 항공 DG 마크 확인 필요."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-02",
+      "name": "코스알엑스 어드벤스드 스네일 96 뮤신 파워 에센스 100ml (COSRX Advanced Snail 96 Mucin Power Essence)",
+      "category": "K-뷰티",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA210000530",
+      "price_krw": 23000,
+      "regular_price_krw": 23000,
+      "price_type": "regular",
+      "local_price": "₩23,000 (올리브영 국내 정가) / OY Global US$22.00 (12-29, 최저 관측 $15.98) / 세일 ₩19,660 관측(10~11월)",
+      "weight_kg": 0.25,
+      "weight_basis": "추정(100ml 유리병 + 박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외). 페루 미지원",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA210000530",
+      "export_price_usd": 22.0,
+      "export_price_krw": 29370,
+      "export_price_type": "regular",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내)",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 6250,
+          "margin_krw": 120,
+          "margin_pct": 0.4
+        },
+        "TH": {
+          "ship_krw": 3288,
+          "margin_krw": 3082,
+          "margin_pct": 10.5
+        },
+        "AE": {
+          "ship_krw": 5188,
+          "margin_krw": 1182,
+          "margin_pct": 4.0
+        },
+        "PE": {
+          "ship_krw": 6350,
+          "margin_krw": 20,
+          "margin_pct": 0.1
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "정가 기준 마진 0.4%로 사실상 없음 — 세일가(₩19,660) 구매 시 미국 기준 약 12%, 태국 약 22%로 개선. OY Global도 $15.98까지 내려간 적 있음.",
+      "notes": "세계적으로 가장 알려진 K-뷰티 에센스 중 하나. 정가 직구는 메리트 낮음 — 세일·국내 구매+합배송용."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-03",
+      "name": "메디큐브 PDRN 핑크 펩타이드 앰플 50ml 2026 어워즈 한정기획 (110ml 대용량)",
+      "category": "K-뷰티",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://global.oliveyoung.com/global/brands/medicube",
+      "price_krw": 25600,
+      "regular_price_krw": 50000,
+      "price_type": "sale",
+      "local_price": "₩25,600 (올리브영 국내, 정가 ₩50,000 -48%) / OY Global US$29.69 (정가 US$58)",
+      "weight_kg": 0.2,
+      "weight_basis": "추정(50ml+리필+10ml 세트 + 박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/kr/search/results?query=medicube%20PDRN%20Pink%20Peptide%20Ampoule",
+      "export_price_usd": 29.69,
+      "export_price_krw": 39636,
+      "export_price_type": "sale",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내)",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 5000,
+          "margin_krw": 9036,
+          "margin_pct": 22.8
+        },
+        "TH": {
+          "ship_krw": 2630,
+          "margin_krw": 11406,
+          "margin_pct": 28.8
+        },
+        "AE": {
+          "ship_krw": 4150,
+          "margin_krw": 9886,
+          "margin_pct": 24.9
+        },
+        "PE": {
+          "ship_krw": 5080,
+          "margin_krw": 8956,
+          "margin_pct": 22.6
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "한국 48% 어워즈 세일 — 종료 시 정가 ₩50,000 복귀(마진 소멸). 2026 어워즈 한정기획 재고 한정.",
+      "notes": "OY Global 베스트 상위(18위). 국내 36% 저렴. 개별 상품 URL은 검색 링크."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-04",
+      "name": "정샘물 에센셜 스킨 누더 쿠션 (리필 포함) (JUNGSAEMMOOL Essential Skin Nuder Cushion)",
+      "category": "K-뷰티",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145160",
+      "price_krw": 38400,
+      "regular_price_krw": 48000,
+      "price_type": "sale",
+      "local_price": "₩38,400 (올리브영 국내, 정가 ₩48,000 -20%) / OY Global US$36.00 (정가 US$45)",
+      "weight_kg": 0.15,
+      "weight_basis": "추정(쿠션+리필+퍼프)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145160",
+      "export_price_usd": 36.0,
+      "export_price_krw": 48060,
+      "export_price_type": "sale",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내)",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 3750,
+          "margin_krw": 5910,
+          "margin_pct": 12.3
+        },
+        "TH": {
+          "ship_krw": 1972,
+          "margin_krw": 7688,
+          "margin_pct": 16.0
+        },
+        "AE": {
+          "ship_krw": 3112,
+          "margin_krw": 6548,
+          "margin_pct": 13.6
+        },
+        "PE": {
+          "ship_krw": 3810,
+          "margin_krw": 5850,
+          "margin_pct": 12.2
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "OY Global 세일 12-30 종료 → 정가 $45(₩60,075) 복귀. 12색상 — 색상별 재고.",
+      "notes": "OY 글로벌 3위·국내 4위. 정샘물 쿠션."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-05",
+      "name": "토리든 다이브인 저분자 히알루론산 세럼 50ml (Torriden Dive In Serum)",
+      "category": "K-뷰티",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA260540586",
+      "price_krw": 16500,
+      "regular_price_krw": 22000,
+      "price_type": "sale",
+      "local_price": "₩16,500 (올리브영 국내 세일, 정가 ₩22,000 — 12-08 확인) / OY Global US$19.50 (정가 US$26, 세일 ~01-31)",
+      "weight_kg": 0.15,
+      "weight_basis": "추정(50ml 병 + 박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA260540586",
+      "export_price_usd": 19.5,
+      "export_price_krw": 26032,
+      "export_price_type": "sale",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내)",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 3750,
+          "margin_krw": 5782,
+          "margin_pct": 22.2
+        },
+        "TH": {
+          "ship_krw": 1972,
+          "margin_krw": 7560,
+          "margin_pct": 29.0
+        },
+        "AE": {
+          "ship_krw": 3112,
+          "margin_krw": 6420,
+          "margin_pct": 24.7
+        },
+        "PE": {
+          "ship_krw": 3810,
+          "margin_krw": 5722,
+          "margin_pct": 22.0
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "한국 세일가 기준 — 정가 ₩22,000이면 마진 -1%. OY Global 세일 01-31까지(정가 $26).",
+      "notes": "OY 국내 25위. 리필·세트 변형 다수 — ml당 비교 필요."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-06",
+      "name": "메디힐 에센셜 마스크팩 10+1매 기획 (MEDIHEAL Essential Mask Sheet 10ea Set +1ea)",
+      "category": "K-뷰티",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA240824996",
+      "price_krw": 10000,
+      "regular_price_krw": 20000,
+      "price_type": "sale",
+      "local_price": "₩10,000 (올리브영 국내, 정가 ₩20,000 -50%, 7종) / OY Global US$13.50 (정가 US$27, ~12-30)",
+      "weight_kg": 0.2,
+      "weight_basis": "추정(마스크 10매 + 박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA240824996",
+      "export_price_usd": 13.5,
+      "export_price_krw": 18022,
+      "export_price_type": "sale",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내)",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 5000,
+          "margin_krw": 3022,
+          "margin_pct": 16.8
+        },
+        "TH": {
+          "ship_krw": 2630,
+          "margin_krw": 5392,
+          "margin_pct": 29.9
+        },
+        "AE": {
+          "ship_krw": 4150,
+          "margin_krw": 3872,
+          "margin_pct": 21.5
+        },
+        "PE": {
+          "ship_krw": 5080,
+          "margin_krw": 2942,
+          "margin_pct": 16.3
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "세일 종료 시 정가 복귀(₩20,000/$27) — 지금이 한국 구매 최적. 15년 연속 1위.",
+      "notes": "OY Global 베스트 2위·국내 2위. 가볍고 마진 좋아 합배송 효율 1순위."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-07",
+      "name": "농심 신라면 120g×20봉 멀티팩",
+      "category": "K-푸드",
+      "source_store": "G마켓 국내 (gmarket.co.kr)",
+      "source_url": "https://item.gmarket.co.kr/Item?goodscode=4108056484",
+      "price_krw": 16890,
+      "regular_price_krw": 20730,
+      "price_type": "coupon",
+      "local_price": "₩16,890 (G마켓 쿠폰가, 정가 ₩20,730) / Gmarket Global 표시 US$14.23(₩18,500) — 단 'Korea Domestic Shipping Only'",
+      "weight_kg": 3.8,
+      "weight_basis": "상품 등록 중량 3.8kg(20봉)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "G마켓 '해외배송 가능' 상품(해외 70여 개국·최대 30kg 묶음). 글로벌몰은 일부 상품만",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "없음 — G마켓 해외배송비 무게별(0.5kg 단위·최대 30kg)",
+      "export_site": "Gmarket Global (해외배송)",
+      "export_url": "https://global.gmarket.co.kr/item?goodscode=1563279101",
+      "export_price_usd": null,
+      "export_price_krw": null,
+      "export_price_type": "n/a",
+      "export_shipping": "G마켓 해외배송비 무게별·국가별(결제창). 목적지 통관 거절 사례 주의",
+      "export_margin_est": null,
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도. 미국·호주 등 식품 반입 규정 확인 필요",
+      "affiliate_program": "미확인(쿠팡 파트너스 아님)",
+      "margin_risk_note": "3.8kg — 미국 항공소포 4kg 약 ₩85,500(수수료 포함) → 제품가 ₩16,890보다 배송비가 5배. 동남아(태국 4kg ₩33,600)만 간신히 가능. 무거운 식품은 직배송·현지 유통이 정답.",
+      "notes": "G마켓 국내 상품 페이지 '본 상품은 해외배송이 가능합니다' 표기. 글로벌몰 동일 상품은 한국 내 배송만."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-08",
+      "name": "삼양 불닭볶음면 멀티팩 40개입 한 박스",
+      "category": "K-푸드",
+      "source_store": "G마켓 국내 (gmarket.co.kr)",
+      "source_url": "https://global.gmarket.co.kr/item?goodscode=2339529533",
+      "price_krw": 43900,
+      "regular_price_krw": 43900,
+      "price_type": "regular",
+      "local_price": "₩43,900 (G마켓) / Gmarket Global 표시 US$33.76(₩43,900) — 'Korea Domestic Shipping Only'",
+      "weight_kg": 3.8,
+      "weight_basis": "상품 등록 중량 3.8kg(40개입)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "G마켓 '해외배송 가능' 상품(70여 개국)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "없음",
+      "export_site": "Gmarket Global (해외배송)",
+      "export_url": "https://global.gmarket.co.kr/item?goodscode=2339529533",
+      "export_price_usd": 33.76,
+      "export_price_krw": 45070,
+      "export_price_type": "regular",
+      "export_shipping": "G마켓 해외배송비 무게별·국가별(결제창)",
+      "export_margin_est": null,
+      "duty_free_limit": "DDU — 목적지 규정. 식품·라면(스프 포함) 미국 반입 제한 안내 있음",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "중량 3.8kg — 원거리 항공 불리. 불닭 글로벌 수요는 크나 미국·EU는 식품 통관 확인 필요.",
+      "notes": "삼양 불닭 시리즈 글로벌 인기. 판매자 '자뻑몰'."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-09",
+      "name": "오리온 초코파이 12pcs×4박스 (480g×4, 1.93kg)",
+      "category": "K-푸드",
+      "source_store": "G마켓 글로벌/국내",
+      "source_url": "https://global.gmarket.co.kr/item?goodscode=1609654951",
+      "price_krw": 19500,
+      "regular_price_krw": 19500,
+      "price_type": "regular",
+      "local_price": "₩19,500 (Gmarket Global US$15.00, 'Ship to South Korea Available') / 국내 단품 12p ₩5,090~5,700",
+      "weight_kg": 1.93,
+      "weight_basis": "상품 등록 중량 1.93kg(4박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "G마켓 해외배송 가능 상품(70여 개국)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "없음",
+      "export_site": "Gmarket Global",
+      "export_url": "https://global.gmarket.co.kr/item?goodscode=1609654951",
+      "export_price_usd": 15.0,
+      "export_price_krw": 20025,
+      "export_price_type": "regular",
+      "export_shipping": "G마켓 해외배송비 무게별·국가별(결제창)",
+      "export_margin_est": null,
+      "duty_free_limit": "DDU — 목적지 규정",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "2kg — 미국 항공소포 2kg ₩50,000 → 총 ₩69,500(≈$52). 현지 한인마트 가격과 비교 필요.",
+      "notes": "초코파이 정 인기. 박스 1.93kg."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-10",
+      "name": "방탄소년단 (BTS) - ARIRANG (Living Legend Ver.) — Ktown4u",
+      "category": "K-팝",
+      "source_store": "Ktown4u 국내 (kr.ktown4u.com)",
+      "source_url": "https://kr.ktown4u.com/iteminfo?goods_no=155846",
+      "price_krw": 27500,
+      "regular_price_krw": 34000,
+      "price_type": "sale",
+      "local_price": "₩27,500 (Ktown4u 국내, 정가 ₩34,000 -19%) / Ktown4u 글로벌 USD 22.89 (정가 USD 28.29)",
+      "weight_kg": 0.8,
+      "weight_basis": "추정(아웃박스 205×287×25mm + 포스터북 등)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Ktown4u 243개국(DHL·UPS·EMS·K-Packet·Aramex 등)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "없음 — Ktown4u 무게·배송사별",
+      "export_site": "Ktown4u 글로벌",
+      "export_url": "https://www.ktown4u.com/iteminfo?goods_no=155846",
+      "export_price_usd": 22.89,
+      "export_price_krw": 30558,
+      "export_price_type": "sale",
+      "export_shipping": "Ktown4u 결제 시 배송사·무게별",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 20000,
+          "margin_krw": -16942,
+          "margin_pct": -55.4
+        },
+        "TH": {
+          "ship_krw": 10520,
+          "margin_krw": -7462,
+          "margin_pct": -24.4
+        },
+        "AE": {
+          "ship_krw": 16600,
+          "margin_krw": -13542,
+          "margin_pct": -44.3
+        },
+        "PE": {
+          "ship_krw": 20320,
+          "margin_krw": -17262,
+          "margin_pct": -56.5
+        }
+      },
+      "duty_free_limit": "DDU — 수취인 부담",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "무게 0.8kg — 포워더 합배송 시 마진 -56%. Ktown4u 글로벌 직배송이 정답. 한국 한정 특전(선주문·럭키드로우)은 포워더로만.",
+      "notes": "판매 23,821건. Ktown4u 글로벌 USD 22.89."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-11",
+      "name": "무신사 스탠다드 헤비웨이트 오버사이즈 후디드 스웨트셔츠 [미디엄 그레이] (MUSINSA STANDARD Heavyweight Oversized Hooded Sweatshirt)",
+      "category": "K-패션",
+      "source_store": "무신사 국내 (musinsa.com)",
+      "source_url": "https://www.musinsa.com/products/3662041",
+      "price_krw": 49900,
+      "regular_price_krw": 49900,
+      "price_type": "sale",
+      "local_price": "₩49,900 (무신사 선착순 특가) / 무신사 글로벌 USD 가격 미확인(JS 페이지)",
+      "weight_kg": 0.8,
+      "weight_basis": "추정(헤비웨이트 후디 + 포장)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "무신사 글로벌 13개 시장(미국·캐나다·호주·뉴질랜드·싱가포르·말레이시아·태국·베트남·인도네시아·필리핀·홍콩·대만·일본). UAE·페루 없음",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "무신사 글로벌 미국 $250(배송비 $35)·태국 THB6,500 등",
+      "export_site": "무신사 글로벌",
+      "export_url": "https://global.musinsa.com/us/products/1642904",
+      "export_price_usd": null,
+      "export_price_krw": null,
+      "export_price_type": "n/a",
+      "export_shipping": "무신사 글로벌 주문당 정액 — 미국 $35 / 태국 THB650 / 베트남 VND500,000 / 일본 JPY550 등. 할인 후 $250↑ 무료",
+      "export_margin_est": null,
+      "duty_free_limit": "DDP — 무신사 글로벌 관세·부가세 결제 시 포함",
+      "affiliate_program": "무신사 큐레이터 최대 10%(국내몰) — 글로벌몰 해당 여부 확인",
+      "margin_risk_note": "무게 0.8kg — 포워더 합배송 시 US 국제배송비 약 ₩20,000. 무신사 글로벌 단품 배송비 $35($250↑ 무료)와 비교해 결제창에서 선택.",
+      "notes": "후기 19,703개. 글로벌 페이지는 동적 렌더링으로 USD 가격 미확인."
+    },
+    {
+      "direction": "kr_outbound",
+      "last_verified": "2026-12-29",
+      "shipping_last_verified": "2026-12-29",
+      "stock_status": "in_stock",
+      "price_buffer_pct": 5,
+      "id": "K-12",
+      "name": "헤트라스 고체탈취제 300g 2개입 (Hetras Solid Air Freshener, 5종)",
+      "category": "K-리빙",
+      "source_store": "올리브영 국내 (oliveyoung.co.kr)",
+      "source_url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000261733",
+      "price_krw": 18500,
+      "regular_price_krw": 18800,
+      "price_type": "sale",
+      "local_price": "₩18,500 (올리브영 국내, 정가 ₩18,800) / OY Global US$21.64",
+      "weight_kg": 0.8,
+      "weight_basis": "추정(300g×2 + 박스)",
+      "ships_to_korea": false,
+      "ships_to_korea_condition": "해당 없음 — 한국 출고 K-제품",
+      "ships_globally": true,
+      "ships_globally_regions": "Olive Young Global 60개국+(미국 제외)",
+      "shipping_fee_to_kr": "해당 없음(한국→해외) — export_shipping 참조",
+      "free_shipping_threshold": "OY Global US$60",
+      "export_site": "Olive Young Global",
+      "export_url": "https://global.oliveyoung.com/kr/search/results?query=Hetras%20Solid%20Air%20Freshener",
+      "export_price_usd": 21.64,
+      "export_price_krw": 28889,
+      "export_price_type": "regular",
+      "export_shipping": "US$60↑ 무료 / 미만 US$25(제3자 안내)",
+      "export_margin_est": {
+        "US": {
+          "ship_krw": 20000,
+          "margin_krw": -9611,
+          "margin_pct": -33.3
+        },
+        "TH": {
+          "ship_krw": 10520,
+          "margin_krw": -131,
+          "margin_pct": -0.5
+        },
+        "AE": {
+          "ship_krw": 16600,
+          "margin_krw": -6211,
+          "margin_pct": -21.5
+        },
+        "PE": {
+          "ship_krw": 20320,
+          "margin_krw": -9931,
+          "margin_pct": -34.4
+        }
+      },
+      "duty_free_limit": "DDU — 목적지 관세·부가세 별도",
+      "affiliate_program": "미확인",
+      "margin_risk_note": "무게 0.8kg — 포워더 합배송 시 마진 -33%. 직배송 전용 상품(무료 문턱 채우기용).",
+      "notes": "OY Global 베스트 8위. '품절대란템' 표기. 고체 방향제(액체·스프레이 아님) — 항공 가능성 높음."
     }
   ],
   "ems_rates_kr_outbound": {
@@ -1921,7 +2785,337 @@
         "US": "현지 스토어",
         "judgment": "현지 스토어 링크+제휴 구조."
       }
-    ]
+    ],
+    "effective_base_date": "2026-07-01 (고시 제2026-46호)",
+    "surcharge_date": "2026-11-16 (공고 제2026-146호)",
+    "surcharge_per_kg": {
+      "US": 6500,
+      "TH": 400,
+      "VN": 600,
+      "MY": 1500,
+      "SG": 800,
+      "AE": 5000,
+      "PE": 5900,
+      "GB": 6800,
+      "CA": 6500,
+      "AU": 3400,
+      "JP": 1000,
+      "CN": 500,
+      "HK": 700,
+      "TW": 2300,
+      "ID": 2300,
+      "PH": 2100,
+      "DE": 4600,
+      "FR": 3800
+    },
+    "ems_nondoc_effective_krw": {
+      "US": {
+        "0.5": 42250,
+        "1": 52500,
+        "2": 81500,
+        "3": 105500,
+        "5": 161000
+      },
+      "TH": {
+        "0.5": 20700,
+        "1": 22400,
+        "2": 26300,
+        "3": 29200,
+        "5": 39000
+      },
+      "VN": {
+        "0.5": 18300,
+        "1": 20100,
+        "2": 24700,
+        "3": 29800,
+        "5": 39000
+      },
+      "MY": {
+        "0.5": 21250,
+        "1": 24500,
+        "2": 30500,
+        "3": 36000,
+        "5": 51000
+      },
+      "SG": {
+        "0.5": 14400,
+        "1": 17300,
+        "2": 24100,
+        "3": 29900,
+        "5": 42500
+      },
+      "AE": {
+        "0.5": 40000,
+        "1": 48500,
+        "2": 64500,
+        "3": 79500,
+        "5": 111000
+      },
+      "PE": {
+        "0.5": 44450,
+        "1": 55400,
+        "2": 75800,
+        "3": 94700,
+        "5": 147500
+      },
+      "GB": {
+        "0.5": 42900,
+        "1": 51300,
+        "2": 69100,
+        "3": 86900,
+        "5": 125000
+      },
+      "CA": {
+        "0.5": 33250,
+        "1": 42500,
+        "2": 62500,
+        "3": 81500,
+        "5": 122000
+      },
+      "AU": {
+        "0.5": 35200,
+        "1": 43900,
+        "2": 61800,
+        "3": 73200,
+        "5": 98000
+      },
+      "JP": {
+        "0.5": 26500,
+        "1": 29500,
+        "2": 37500,
+        "3": 41000,
+        "5": 48500
+      },
+      "CN": {
+        "0.5": 17750,
+        "1": 20500,
+        "2": 27500,
+        "3": 31500,
+        "5": 41500
+      },
+      "HK": {
+        "0.5": 26350,
+        "1": 28700,
+        "2": 33400,
+        "3": 36100,
+        "5": 42500
+      },
+      "TW": {
+        "0.5": 23650,
+        "1": 27800,
+        "2": 36600,
+        "3": 42900,
+        "5": 57000
+      },
+      "ID": {
+        "0.5": 24150,
+        "1": 28800,
+        "2": 38600,
+        "3": 46400,
+        "5": 61500
+      },
+      "PH": {
+        "0.5": 23550,
+        "1": 27600,
+        "2": 34200,
+        "3": 40800,
+        "5": 55000
+      },
+      "DE": {
+        "0.5": 45800,
+        "1": 54600,
+        "2": 69700,
+        "3": 82800,
+        "5": 111500
+      },
+      "FR": {
+        "0.5": 33400,
+        "1": 39800,
+        "2": 52600,
+        "3": 65900,
+        "5": 92500
+      }
+    },
+    "air_parcel_effective_krw": {
+      "US": {
+        "0.5": 26750,
+        "1": 34500,
+        "2": 50000,
+        "3": 67500,
+        "5": 103500
+      },
+      "TH": {
+        "0.5": 17200,
+        "1": 20400,
+        "2": 26300,
+        "3": 28700,
+        "5": 35500
+      },
+      "VN": {
+        "0.5": 12800,
+        "1": 14600,
+        "2": 18200,
+        "3": 22300,
+        "5": 31000
+      },
+      "MY": {
+        "0.5": 16750,
+        "1": 20500,
+        "2": 27500,
+        "3": 31800,
+        "5": 44000
+      },
+      "SG": {
+        "0.5": 16900,
+        "1": 18800,
+        "2": 22600,
+        "3": 28400,
+        "5": 34000
+      },
+      "AE": {
+        "0.5": 23000,
+        "1": 29500,
+        "2": 41500,
+        "3": 54000,
+        "5": 78500
+      },
+      "PE": {
+        "0.5": 24950,
+        "1": 33400,
+        "2": 50800,
+        "3": 69700,
+        "5": 107500
+      },
+      "GB": {
+        "0.5": 29400,
+        "1": 37300,
+        "2": 47600,
+        "3": 57400,
+        "5": 85000
+      },
+      "CA": {
+        "0.5": 26250,
+        "1": 33500,
+        "2": 48000,
+        "3": 62500,
+        "5": 91500
+      },
+      "AU": {
+        "0.5": 20200,
+        "1": 24400,
+        "2": 35300,
+        "3": 46700,
+        "5": 69000
+      },
+      "JP": {
+        "0.5": 17500,
+        "1": 19000,
+        "2": 23000,
+        "3": 26500,
+        "5": 33500
+      },
+      "CN": {
+        "0.5": 17250,
+        "1": 20000,
+        "2": 24500,
+        "3": 29000,
+        "5": 37500
+      },
+      "HK": {
+        "0.5": 17350,
+        "1": 19700,
+        "2": 23400,
+        "3": 27100,
+        "5": 34500
+      },
+      "TW": {
+        "0.5": 15150,
+        "1": 18300,
+        "2": 24600,
+        "3": 28900,
+        "5": 39500
+      },
+      "ID": {
+        "0.5": 18150,
+        "1": 22300,
+        "2": 29600,
+        "3": 34900,
+        "5": 48500
+      },
+      "PH": {
+        "0.5": 17050,
+        "1": 21100,
+        "2": 28700,
+        "3": 33300,
+        "5": 43500
+      }
+    },
+    "kp_packet_effective_krw": {
+      "US": {
+        "0.5": 18530,
+        "1": 29930,
+        "2": 58690
+      },
+      "TH": {
+        "0.5": 9240,
+        "1": 14670,
+        "2": 23300
+      },
+      "VN": {
+        "0.5": 8440,
+        "1": 12550,
+        "2": 18940
+      },
+      "MY": {
+        "0.5": 10290,
+        "1": 16570,
+        "2": 26870
+      },
+      "SG": {
+        "0.5": 9610,
+        "1": 15340,
+        "2": 24600
+      },
+      "JP": {
+        "0.5": 9840,
+        "1": 15090,
+        "2": 22880
+      },
+      "CA": {
+        "0.5": 15560,
+        "1": 25390,
+        "2": 46800
+      },
+      "AU": {
+        "0.5": 12060,
+        "1": 19290,
+        "2": 32890
+      },
+      "GB": {
+        "0.5": 14870,
+        "1": 24390,
+        "2": 46190
+      }
+    },
+    "kg_rate_2kg_air_parcel_krw": {
+      "US": 25000,
+      "TH": 13150,
+      "VN": 9100,
+      "MY": 13750,
+      "SG": 11300,
+      "AE": 20750,
+      "PE": 25400,
+      "GB": 23800,
+      "CA": 24000,
+      "AU": 17650,
+      "JP": 11500,
+      "CN": 12250,
+      "HK": 11700,
+      "TW": 12300,
+      "ID": 14800,
+      "PH": 14350
+    },
+    "note_v1_2": "K-제품(한국→해외) 조사에서 2026-07-01 고시 요금 + 2026-11-16 추가운송수수료를 합산한 실효요금표 추가. 기존 rates_krw(말레이시아·미국 6단계)는 수수료 제외 기본요금."
   },
   "affiliate_programs": [
     {
@@ -2041,5 +3235,866 @@
       "method": "-",
       "targets": "-"
     }
-  ]
+  ],
+  "kr_outbound": {
+    "created": "2026-12-29",
+    "version": "1.0.0",
+    "title": "한국→해외(K-제품) 직배송·포워더 소싱 1차 조사",
+    "exchange_used": {
+      "krw_per_usd": 1335,
+      "note": "2026-12-28 한국수출입은행 시장 매매기준율 1,335.4 반올림. 관세청 과세환율 1,338.48(12-27~01-02)."
+    },
+    "direct_store_ids": [
+      "S-10",
+      "S-15",
+      "S-16",
+      "S-30",
+      "S-31",
+      "S-32",
+      "S-33",
+      "S-34",
+      "S-35"
+    ],
+    "forwarder_ids": [
+      "S-36",
+      "S-37",
+      "S-40"
+    ],
+    "seller_logistics_ids": [
+      "S-38",
+      "S-39"
+    ],
+    "inbound_only_note": "이하넥스(ehanex)는 한진의 해외→한국 배송대행 전용(한국 출고 역직구 서비스 아님). 몰테일도 개인용은 해외→한국이며 한국→해외는 B2B 역직구(S-39)만.",
+    "duty_free_shop_note": "롯데면세점·신라면세점 온라인은 출국자(탑승권) 전용 — 수령이 공항 출국장이므로 해외 고객 직배송 소싱에는 사용 불가.",
+    "korea_post_rates": {
+      "effective_date": "2026-07-01 (과학기술정보통신부 고시 제2026-46호)",
+      "surcharge_effective_date": "2026-11-16 (우정사업본부 공고 제2026-146호)",
+      "note": "아래 effective_* 값은 고시 기본요금 + 2026-11-16 추가운송수수료(원/kg×중량) 합산. 실중량과 부피중량(가로×세로×높이 cm ÷ 6,000) 중 큰 값 과금. 접수 시 우체국 요금계산기로 최종 확인. EMS 미국행은 DDP(발송인 관세 선납)만 가능(2025-09-22~), 미국 $800 소액면세는 2025-08-29 폐지.",
+      "surcharge_per_kg_2026_11_16": {
+        "US": 6500,
+        "TH": 400,
+        "VN": 600,
+        "MY": 1500,
+        "SG": 800,
+        "AE": 5000,
+        "PE": 5900,
+        "GB": 6800,
+        "CA": 6500,
+        "AU": 3400,
+        "JP": 1000,
+        "CN": 500,
+        "HK": 700,
+        "TW": 2300,
+        "ID": 2300,
+        "PH": 2100,
+        "DE": 4600,
+        "FR": 3800
+      },
+      "ems_nondoc_base_krw": {
+        "US": {
+          "0.5": 39000,
+          "1": 46000,
+          "2": 68500,
+          "3": 86000,
+          "5": 128500
+        },
+        "TH": {
+          "0.5": 20500,
+          "1": 22000,
+          "2": 25500,
+          "3": 28000,
+          "5": 37000
+        },
+        "VN": {
+          "0.5": 18000,
+          "1": 19500,
+          "2": 23500,
+          "3": 28000,
+          "5": 36000
+        },
+        "MY": {
+          "0.5": 20500,
+          "1": 23000,
+          "2": 27500,
+          "3": 31500,
+          "5": 43500
+        },
+        "SG": {
+          "0.5": 14000,
+          "1": 16500,
+          "2": 22500,
+          "3": 27500,
+          "5": 38500
+        },
+        "AE": {
+          "0.5": 37500,
+          "1": 43500,
+          "2": 54500,
+          "3": 64500,
+          "5": 86000
+        },
+        "PE": {
+          "0.5": 41500,
+          "1": 49500,
+          "2": 64000,
+          "3": 77000,
+          "5": 118000
+        },
+        "GB": {
+          "0.5": 39500,
+          "1": 44500,
+          "2": 55500,
+          "3": 66500,
+          "5": 91000
+        },
+        "CA": {
+          "0.5": 30000,
+          "1": 36000,
+          "2": 49500,
+          "3": 62000,
+          "5": 89500
+        },
+        "AU": {
+          "0.5": 33500,
+          "1": 40500,
+          "2": 55000,
+          "3": 63000,
+          "5": 81000
+        },
+        "JP": {
+          "0.5": 26000,
+          "1": 28500,
+          "2": 35500,
+          "3": 38000,
+          "5": 43500
+        },
+        "CN": {
+          "0.5": 17500,
+          "1": 20000,
+          "2": 26500,
+          "3": 30000,
+          "5": 39000
+        },
+        "HK": {
+          "0.5": 26000,
+          "1": 28000,
+          "2": 32000,
+          "3": 34000,
+          "5": 39000
+        },
+        "TW": {
+          "0.5": 22500,
+          "1": 25500,
+          "2": 32000,
+          "3": 36000,
+          "5": 45500
+        },
+        "ID": {
+          "0.5": 23000,
+          "1": 26500,
+          "2": 34000,
+          "3": 39500,
+          "5": 50000
+        },
+        "PH": {
+          "0.5": 22500,
+          "1": 25500,
+          "2": 30000,
+          "3": 34500,
+          "5": 44500
+        },
+        "DE": {
+          "0.5": 43500,
+          "1": 50000,
+          "2": 60500,
+          "3": 69000,
+          "5": 88500
+        },
+        "FR": {
+          "0.5": 31500,
+          "1": 36000,
+          "2": 45000,
+          "3": 54500,
+          "5": 73500
+        }
+      },
+      "ems_nondoc_effective_krw": {
+        "US": {
+          "0.5": 42250,
+          "1": 52500,
+          "2": 81500,
+          "3": 105500,
+          "5": 161000
+        },
+        "TH": {
+          "0.5": 20700,
+          "1": 22400,
+          "2": 26300,
+          "3": 29200,
+          "5": 39000
+        },
+        "VN": {
+          "0.5": 18300,
+          "1": 20100,
+          "2": 24700,
+          "3": 29800,
+          "5": 39000
+        },
+        "MY": {
+          "0.5": 21250,
+          "1": 24500,
+          "2": 30500,
+          "3": 36000,
+          "5": 51000
+        },
+        "SG": {
+          "0.5": 14400,
+          "1": 17300,
+          "2": 24100,
+          "3": 29900,
+          "5": 42500
+        },
+        "AE": {
+          "0.5": 40000,
+          "1": 48500,
+          "2": 64500,
+          "3": 79500,
+          "5": 111000
+        },
+        "PE": {
+          "0.5": 44450,
+          "1": 55400,
+          "2": 75800,
+          "3": 94700,
+          "5": 147500
+        },
+        "GB": {
+          "0.5": 42900,
+          "1": 51300,
+          "2": 69100,
+          "3": 86900,
+          "5": 125000
+        },
+        "CA": {
+          "0.5": 33250,
+          "1": 42500,
+          "2": 62500,
+          "3": 81500,
+          "5": 122000
+        },
+        "AU": {
+          "0.5": 35200,
+          "1": 43900,
+          "2": 61800,
+          "3": 73200,
+          "5": 98000
+        },
+        "JP": {
+          "0.5": 26500,
+          "1": 29500,
+          "2": 37500,
+          "3": 41000,
+          "5": 48500
+        },
+        "CN": {
+          "0.5": 17750,
+          "1": 20500,
+          "2": 27500,
+          "3": 31500,
+          "5": 41500
+        },
+        "HK": {
+          "0.5": 26350,
+          "1": 28700,
+          "2": 33400,
+          "3": 36100,
+          "5": 42500
+        },
+        "TW": {
+          "0.5": 23650,
+          "1": 27800,
+          "2": 36600,
+          "3": 42900,
+          "5": 57000
+        },
+        "ID": {
+          "0.5": 24150,
+          "1": 28800,
+          "2": 38600,
+          "3": 46400,
+          "5": 61500
+        },
+        "PH": {
+          "0.5": 23550,
+          "1": 27600,
+          "2": 34200,
+          "3": 40800,
+          "5": 55000
+        },
+        "DE": {
+          "0.5": 45800,
+          "1": 54600,
+          "2": 69700,
+          "3": 82800,
+          "5": 111500
+        },
+        "FR": {
+          "0.5": 33400,
+          "1": 39800,
+          "2": 52600,
+          "3": 65900,
+          "5": 92500
+        }
+      },
+      "air_parcel_base_krw": {
+        "US": {
+          "0.5": 23500,
+          "1": 28000,
+          "2": 37000,
+          "3": 48000,
+          "5": 71000
+        },
+        "TH": {
+          "0.5": 17000,
+          "1": 20000,
+          "2": 25500,
+          "3": 27500,
+          "5": 33500
+        },
+        "VN": {
+          "0.5": 12500,
+          "1": 14000,
+          "2": 17000,
+          "3": 20500,
+          "5": 28000
+        },
+        "MY": {
+          "0.5": 16000,
+          "1": 19000,
+          "2": 24500,
+          "3": 27300,
+          "5": 36500
+        },
+        "SG": {
+          "0.5": 16500,
+          "1": 18000,
+          "2": 21000,
+          "3": 26000,
+          "5": 30000
+        },
+        "AE": {
+          "0.5": 20500,
+          "1": 24500,
+          "2": 31500,
+          "3": 39000,
+          "5": 53500
+        },
+        "PE": {
+          "0.5": 22000,
+          "1": 27500,
+          "2": 39000,
+          "3": 52000,
+          "5": 78000
+        },
+        "GB": {
+          "0.5": 26000,
+          "1": 30500,
+          "2": 34000,
+          "3": 37000,
+          "5": 51000
+        },
+        "CA": {
+          "0.5": 23000,
+          "1": 27000,
+          "2": 35000,
+          "3": 43000,
+          "5": 59000
+        },
+        "AU": {
+          "0.5": 18500,
+          "1": 21000,
+          "2": 28500,
+          "3": 36500,
+          "5": 52000
+        },
+        "JP": {
+          "0.5": 17000,
+          "1": 18000,
+          "2": 21000,
+          "3": 23500,
+          "5": 28500
+        },
+        "CN": {
+          "0.5": 17000,
+          "1": 19500,
+          "2": 23500,
+          "3": 27500,
+          "5": 35000
+        },
+        "HK": {
+          "0.5": 17000,
+          "1": 19000,
+          "2": 22000,
+          "3": 25000,
+          "5": 31000
+        },
+        "TW": {
+          "0.5": 14000,
+          "1": 16000,
+          "2": 20000,
+          "3": 22000,
+          "5": 28000
+        },
+        "ID": {
+          "0.5": 17000,
+          "1": 20000,
+          "2": 25000,
+          "3": 28000,
+          "5": 37000
+        },
+        "PH": {
+          "0.5": 16000,
+          "1": 19000,
+          "2": 24500,
+          "3": 27000,
+          "5": 33000
+        }
+      },
+      "air_parcel_effective_krw": {
+        "US": {
+          "0.5": 26750,
+          "1": 34500,
+          "2": 50000,
+          "3": 67500,
+          "5": 103500
+        },
+        "TH": {
+          "0.5": 17200,
+          "1": 20400,
+          "2": 26300,
+          "3": 28700,
+          "5": 35500
+        },
+        "VN": {
+          "0.5": 12800,
+          "1": 14600,
+          "2": 18200,
+          "3": 22300,
+          "5": 31000
+        },
+        "MY": {
+          "0.5": 16750,
+          "1": 20500,
+          "2": 27500,
+          "3": 31800,
+          "5": 44000
+        },
+        "SG": {
+          "0.5": 16900,
+          "1": 18800,
+          "2": 22600,
+          "3": 28400,
+          "5": 34000
+        },
+        "AE": {
+          "0.5": 23000,
+          "1": 29500,
+          "2": 41500,
+          "3": 54000,
+          "5": 78500
+        },
+        "PE": {
+          "0.5": 24950,
+          "1": 33400,
+          "2": 50800,
+          "3": 69700,
+          "5": 107500
+        },
+        "GB": {
+          "0.5": 29400,
+          "1": 37300,
+          "2": 47600,
+          "3": 57400,
+          "5": 85000
+        },
+        "CA": {
+          "0.5": 26250,
+          "1": 33500,
+          "2": 48000,
+          "3": 62500,
+          "5": 91500
+        },
+        "AU": {
+          "0.5": 20200,
+          "1": 24400,
+          "2": 35300,
+          "3": 46700,
+          "5": 69000
+        },
+        "JP": {
+          "0.5": 17500,
+          "1": 19000,
+          "2": 23000,
+          "3": 26500,
+          "5": 33500
+        },
+        "CN": {
+          "0.5": 17250,
+          "1": 20000,
+          "2": 24500,
+          "3": 29000,
+          "5": 37500
+        },
+        "HK": {
+          "0.5": 17350,
+          "1": 19700,
+          "2": 23400,
+          "3": 27100,
+          "5": 34500
+        },
+        "TW": {
+          "0.5": 15150,
+          "1": 18300,
+          "2": 24600,
+          "3": 28900,
+          "5": 39500
+        },
+        "ID": {
+          "0.5": 18150,
+          "1": 22300,
+          "2": 29600,
+          "3": 34900,
+          "5": 48500
+        },
+        "PH": {
+          "0.5": 17050,
+          "1": 21100,
+          "2": 28700,
+          "3": 33300,
+          "5": 43500
+        }
+      },
+      "kp_packet_base_krw": {
+        "US": {
+          "0.5": 15280,
+          "1": 23430,
+          "2": 45690
+        },
+        "TH": {
+          "0.5": 9040,
+          "1": 14270,
+          "2": 22500
+        },
+        "VN": {
+          "0.5": 8140,
+          "1": 11950,
+          "2": 17740
+        },
+        "MY": {
+          "0.5": 9540,
+          "1": 15070,
+          "2": 23870
+        },
+        "SG": {
+          "0.5": 9210,
+          "1": 14540,
+          "2": 23000
+        },
+        "JP": {
+          "0.5": 9340,
+          "1": 14090,
+          "2": 20880
+        },
+        "CA": {
+          "0.5": 12310,
+          "1": 18890,
+          "2": 33800
+        },
+        "AU": {
+          "0.5": 10360,
+          "1": 15890,
+          "2": 26090
+        },
+        "GB": {
+          "0.5": 11470,
+          "1": 17590,
+          "2": 32590
+        }
+      },
+      "kp_packet_effective_krw": {
+        "US": {
+          "0.5": 18530,
+          "1": 29930,
+          "2": 58690
+        },
+        "TH": {
+          "0.5": 9240,
+          "1": 14670,
+          "2": 23300
+        },
+        "VN": {
+          "0.5": 8440,
+          "1": 12550,
+          "2": 18940
+        },
+        "MY": {
+          "0.5": 10290,
+          "1": 16570,
+          "2": 26870
+        },
+        "SG": {
+          "0.5": 9610,
+          "1": 15340,
+          "2": 24600
+        },
+        "JP": {
+          "0.5": 9840,
+          "1": 15090,
+          "2": 22880
+        },
+        "CA": {
+          "0.5": 15560,
+          "1": 25390,
+          "2": 46800
+        },
+        "AU": {
+          "0.5": 12060,
+          "1": 19290,
+          "2": 32890
+        },
+        "GB": {
+          "0.5": 14870,
+          "1": 24390,
+          "2": 46190
+        }
+      },
+      "kp_packet_note": "K-Packet은 온라인 전용·최대 2kg·우체국 계약(사업자) 필요. 19개 국가만 운송(UAE·페루 없음).",
+      "air_parcel_note": "항공소포가 EMS보다 다수 국가에서 저렴(예: 미국 2kg 항공소포 50,000 vs EMS 81,500). 속도·보험은 EMS 우위.",
+      "kg_rate_2kg_air_parcel_krw": {
+        "US": 25000,
+        "TH": 13150,
+        "VN": 9100,
+        "MY": 13750,
+        "SG": 11300,
+        "AE": 20750,
+        "PE": 25400,
+        "GB": 23800,
+        "CA": 24000,
+        "AU": 17650,
+        "JP": 11500,
+        "CN": 12250,
+        "HK": 11700,
+        "TW": 12300,
+        "ID": 14800,
+        "PH": 14350
+      },
+      "kg_rate_2kg_ems_krw": {
+        "US": 40750,
+        "TH": 13150,
+        "VN": 12350,
+        "MY": 15250,
+        "SG": 12050,
+        "AE": 32250,
+        "PE": 37900,
+        "GB": 34550,
+        "CA": 31250,
+        "AU": 30900,
+        "JP": 18750,
+        "CN": 13750,
+        "HK": 16700,
+        "TW": 18300,
+        "ID": 19300,
+        "PH": 17100,
+        "DE": 34850,
+        "FR": 26300
+      }
+    },
+    "limits": {
+      "lithium_battery": "리튬이온·리튬메탈 배터리 내장 전자기기(폰·노트북·무선이어폰·보조배터리·무선충전기 등)는 우체국 국제우편 불가(배터리 분리 시 본체만 가능). 니켈류 배터리는 조건부 가능(제품 내장+표기/서류).",
+      "perfume": "향수 불가(에틸알코올 DG).",
+      "spray": "금속 압축용기 스프레이(썬스프레이·살충제·섬유탈취제 등) 불가. 플라스틱·유리 용기 가능.",
+      "cosmetics": "완제품 화장품은 가능하나 용기에 불꽃(화기·DG) 표시가 있으면 불가. 샘플은 MSDS 필요. 스킨·세럼은 알코올 다량 시 화기마크 유무로 판단. 클렌징오일은 DG 마크 없으면 가능.",
+      "nail": "매니큐어는 화기마크 없으면 가능, 아세톤 리무버는 불가.",
+      "food": "라벨·상표 인쇄된 완제품은 가능하나 국가별 반입 제한 — 미국은 라면(스프 포함)·식용유·씨앗 등 반입 금지 안내, EU는 2026-12-23부터 일부 품목 제한. 김치·육류 등은 동·식물 검역 확인.",
+      "alcohol": "주류는 미개봉 완제품·도수 70% 미만 조건부(국가별 금지 다수)."
+    },
+    "decision_rules": [
+      "1) 카트 합계가 직배송몰 무료배송 문턱 이상이면 직배송이 먼저 후보 (OY Global US$60, StyleKorean 국가별 US$35~100, 무신사 글로벌 $250, Gmarket/Ktown4u는 무게별).",
+      "2) 직배송몰이 목적지에 안 가거나(예: OY Global 미국·페루·아르헨티나 제외), 상품이 국내몰 전용(올리브영 국내 기획·쿠팡·네이버쇼핑·무신사 국내 세일·Ktown4u 한국 한정 특전)이면 국내 구매 + 포워더.",
+      "3) 무게가 가볍고(≤0.3kg) 한국가가 해외몰보다 20%+ 싸면 포워더 합배송이 유리. 무거운 상품(≥0.8kg)·식품은 포워더 국제배송비가 제품가를 넘으므로 직배송(현지 판매 채널)만.",
+      "4) 합배송은 2kg 항공소포 기준 kg당 단가로 비교: 미국 약 25,000원/kg / 태국 13,150 / UAE 20,750 / 페루 25,400 (2026-11-16 수수료 포함). 박스 부피중량(÷6,000) 주의.",
+      "5) 포워더 비용: Delivered Korea = 합배송 $2~3/박스(45일 무료), KORGOU = ₩3,000/kg 처리비(180일 무료, 합배송 무료) — 박스 수가 많으면 KORGOU, 구매대행·검수 필요 시 Delivered Korea.",
+      "6) 국내몰 세일 종료(정가 복귀)·환율 ±5%·목적지 관세(DDU) 변동 시 판매가 재계산(역마진 방지 규칙 동일).",
+      "7) 손익분기 공식: (한국 구매가 × 1.03~1.05 + 국제배송비 + 포워더비 + 결제수수료) < 직배송몰 현지 판매가 × 환율 × (1 − 목표마진)."
+    ],
+    "sources": [
+      {
+        "title": "Olive Young Global Shipping",
+        "url": "https://global.oliveyoung.com/foot-info/footer-contents?foterMenuSeq=10",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Olive Young Global Best Sellers",
+        "url": "https://global.oliveyoung.com/display/page/best-seller",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Olive Young US Anua toner (free shipping $35)",
+        "url": "https://us.oliveyoung.com/products/UA53025014",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Gmarket Global International Shipping Info",
+        "url": "https://global.gmarket.co.kr/InternationalShippingInfo/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Ktown4u FAQ (delivery)",
+        "url": "https://www.ktown4u.com/faqs?category=delivery",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Ktown4u notice: 국제배송비 7% 인상 (2026-02-01)",
+        "url": "https://www.ktown4u.com/notices/7360",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Weverse Shop shipping fee",
+        "url": "https://help.weverse.io/weverse/article?faq-id=000005586&language=en",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Weverse Shop shipping unavailable countries (2026-07-15)",
+        "url": "https://shop.weverse.io/en/notices/216",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Weverse payment & customs update (2026-02-03)",
+        "url": "https://shop.weverse.io/en/notices/12149",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "StyleKorean Shipping and Delivery",
+        "url": "https://www.stylekorean.com/en/cs/shipping-delivery",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Delivered Korea pricing",
+        "url": "https://www.delivered.co.kr/en/pricing",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Delivered Korea 국제 배송(한국에서 해외로)",
+        "url": "https://ko.delivered.co.kr/ko/international-shipping-korea",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "KORGOU service pricing",
+        "url": "https://korgou.com/service-pricing/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "KORGOU package forward process",
+        "url": "https://korgou.com/package-forward-process/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "Shipter",
+        "url": "https://shipter.kr/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "마켓글로벌 몰테일 풀필먼트",
+        "url": "http://makeglob.com/logistics",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "메이크샵 글로벌 몰테일 서울센터 배송대행",
+        "url": "https://global.makeshop.com/assistance/delivery",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "과학기술정보통신부 고시 제2026-46호 국제우편에 관한 요금 (2026-07-01)",
+        "url": "https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=54280&fileOrd=8",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "우정사업본부 공고 제2026-146호 추가운송수수료 (2026-11-16 시행)",
+        "url": "https://ems.epost.go.kr/front.EmsNewsDetail.postal?seq=1434&db=notice",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "우체국 EMS 보낼 수 없는 물품",
+        "url": "https://ems.epost.go.kr/front.Introduction04.postal",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "우체국 EMS 국가별 금지품목",
+        "url": "https://ems.epost.go.kr/ems/front/survey/pafao04b07.jsp",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "ForwardingRates — Delivered Korea / Korgou 요금 검증",
+        "url": "https://forwardingrates.com/",
+        "checked": "2026-12-21"
+      },
+      {
+        "title": "IVisitKorea Korean buying services (한국 구매대행 목록)",
+        "url": "https://www.ivisitkorea.com/korean-buying-services/",
+        "checked": "2026-07-22"
+      }
+    ],
+    "sources_secondary": [
+      {
+        "title": "korearian — Olive Young Global US$25 under $60",
+        "url": "https://korearian.com/en/olive-young-global/",
+        "checked": "2026-12-16"
+      },
+      {
+        "title": "Seoul Stan Notes — Olive Young Global shipping",
+        "url": "https://seoulstannotes.tistory.com/15",
+        "checked": "2026-11-07"
+      },
+      {
+        "title": "The Shelf Talk — OY Global vs US vs Korea (US 제외, 2026-05-29)",
+        "url": "https://www.theshelftalk.com/2026/10/olive-young-global-vs-us.html",
+        "checked": "2026-10-05"
+      },
+      {
+        "title": "emcasacomcecilia — Olive Young no envía a Perú/Argentina (2026-12-06)",
+        "url": "https://emcasacomcecilia.com/es/reviews/yesstyle-o-olive-young-cual-elegir",
+        "checked": "2026-12-06"
+      },
+      {
+        "title": "Themaric — BOJ 더블팩 한국 시세 ₩24,000 (12-28)",
+        "url": "https://themaric.kr/en/p/GA220615265/",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "KSkinMap — medicube PDRN ₩25,600 vs OY Global $29.69",
+        "url": "https://www.kskinmap.com/p/medicube-pdrn-ampoule",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "KSkinMap — JUNGSAEMMOOL 쿠션 ₩38,400 vs $36.00",
+        "url": "https://www.kskinmap.com/p/jungsaemmool-skin-nuder-cushion",
+        "checked": "2026-12-29"
+      },
+      {
+        "title": "HaulKorea — Is K-beauty cheaper in Korea (10-15)",
+        "url": "https://haulkorea.com/blog/is-k-beauty-cheaper-in-korea",
+        "checked": "2026-10-15"
+      },
+      {
+        "title": "Korea How Now — ship from Korea rules (12-28)",
+        "url": "https://koreahownow.com/ship-package-home-from-korea/",
+        "checked": "2026-12-28"
+      },
+      {
+        "title": "popkr — StyleKorean US (12-23)",
+        "url": "https://www.popkr.com/guides/is-stylekorean-legit",
+        "checked": "2026-12-23"
+      }
+    ]
+  }
 }

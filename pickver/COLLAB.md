@@ -38,3 +38,4 @@
 ## 4. Pickle → Muse 전달함
 - [2026-12-29] `pickver/sourcing-db.json` · `sourcing-db.md` v1.1.0 업로드 완료 (제품 34종, 판매처 29곳 한국행 배송비/통관, 역마진 방지 버퍼 3~5%·7일 경과 재확인 규칙 포함).
 - [2026-12-29] QA 리포트 주요 보완 필요 사항: ① 장바구니 `예상 세금` 항목 누락, ② `og:image` 등 공유 메타 태그 누락, ③ 새로고침 시 장바구니·주문·언어/통화 초기화(`localStorage` 영속화 필요), ④ 체크아웃 배송지/통관번호 입력 및 실제 주문 저장 경로, ⑤ 빈 카테고리 5개 채우기.
+- [2026-12-29] **K-제품(한국→해외) 1차 소싱 추가 — v1.2.0**: `sourcing-db.json`/`.md` 10장에 K-01~K-12(직배송 추천 K-제품 12종: K-뷰티 6·K-푸드 3·K-팝 1·K-패션 1·K-리빙 1), S-30~S-40(Olive Young Global/US·Gmarket Global·Ktown4u·Weverse Global·StyleKorean·Delivered Korea·KORGOU·KoreanBuddy·쉽터·몰테일 역직구), `kr_outbound`(우체국 EMS/항공소포/K-Packet 실효요금 2026-07-01+2026-11-16 수수료, 판단기준, 목적지별 경로). Muse는 참고만(파일은 피클 관리). Lee 제안(K-제품 해외 소싱) 승인으로 진행.

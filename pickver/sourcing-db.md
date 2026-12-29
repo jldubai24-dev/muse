@@ -1,7 +1,7 @@
 # Pickver 소싱·한국행 배송비 누적 DB (sourcing-db.md)
 
-> **기준일:** 2026-12-29 (KST) · **버전:** v1.1.0 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
-> **대상:** Pickver 비교 24개(고유 제품 26행) + 한국행 직구 신규 후보 8종 = 제품 34종 · 배송처 29곳 · 제휴 11종 · EMS 요금 · 한국 통관 규칙
+> **기준일:** 2026-12-29 (KST) · **버전:** v1.2.0 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
+> **대상:** Pickver 비교 24개(고유 제품 26행) + 한국행 직구 신규 후보 8종 = 제품 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · 배송처 40곳(한국행 29 + K-제품 직배송·포워더 11) · 제휴 11종 · EMS 요금 · 한국 통관 규칙 · K-제품 해외직배송/포워더 소싱(10장)
 > **사용 원칙:** 가격·배송비·프로모션은 수시 변동. **결제 직전 재확인 필수.** 확인 못 한 값은 `미확인`으로 표시. 제휴 신청은 Lee 승인 후.
 
 ---
@@ -12,6 +12,7 @@
 
 | 날짜 | 버전 | 유형 | 대상 ID | 변경 내용 | 출처 |
 |---|---|---|---|---|---|
+| 2026-12-29 | v1.2.0 | new | K-01~K-12 · S-30~S-40 | **K-제품 한국→해외 1차 소싱**: 직배송 제품 12종(K-뷰티 6·K-푸드 3·K-팝 1·K-패션 1·K-리빙 1) + 직배송몰 6곳(Olive Young Global/US·Gmarket Global·Ktown4u·Weverse Global·StyleKorean) + 포워더 3곳(Delivered Korea·KORGOU·KoreanBuddy) + 셀러물류 2곳(Shipter·몰테일 역직구) + 우체국 EMS/항공소포/K-Packet 실효요금(고시 제2026-46호 2026-07-01 + 추가운송수수료 2026-11-16) + 판단기준·마진 예시(`kr_outbound`) | 웹 검증 2026-12-29 · 각 사 공식 페이지·우정사업본부 고시 |
 | 2026-12-29 | v1.1.0 | schema | ALL | 역마진 방지 필드 5종 + '역마진 방지 및 항시 업데이트 운영 규칙' 섹션 추가 | 사용자 강조(Steering) |
 | 2026-12-29 | v1.0.0 | new | N-01~N-08 | 한국행 직구 후보 8종 추가 (iHerb LactoBif 5, Myprotein Impact Whey, Cult Beauty Medik8 Crystal Retinal 6, Lookfantastic Olaplex No.3 Plus, Amazon SanDisk Extreme SSD 1TB, Amazon Merrell Moab 3, SSENSE New Balance 530, AliExpress Baseus 65W GaN) | 웹 검증 2026-12-29 |
 | 2026-12-29 | v1.0.0 | shipping_change | S-01~S-29 | 배송처 29곳 매트릭스 신설 — Amazon US($6.99~/$10.99~, $49↑ 무료), iHerb(₩40,000↑ 무료·9kg·$150), AliExpress, Temu(₩13,000↑), Myprotein(₩80,000↑), Cult Beauty(£6.95/£40↑), Lookfantastic(£11~), Farfetch(₩37,000·₩280,000↑), SSENSE($27·$350↑), 무신사 글로벌 13개 지역, ZARA/UNIQLO/MANGO/Massimo Dutti KR, 논픽션, 블루엘리펀트 등 | 각 사 공식 배송 안내 2026-12-29 확인 |
@@ -169,6 +170,8 @@
 - **S-29 KREAM (kream.co.kr)** — 한국 주소 한정 · 관부가세: 국내 — 해당 없음 · 역마진 메모: 시세 기반 가격 변동. ·  · [출처](https://kream.co.kr/)
 
 ---
+
+> **한국→해외(K-제품) 직배송 판매처·포워더·우체국 요금은 10장 참조.**
 
 ## 4. 시드 제품 26종 (가격 갱신·검증 반영)
 
@@ -371,3 +374,220 @@
 ---
 
 _이 문서는 `sourcing-db.json`과 같은 데이터로 생성된 사람이 읽는 버전입니다. 수정 시 JSON을 먼저 고치고 `update_log`를 맨 위에 추가한 뒤 문서를 재생성하세요._
+
+---
+
+## 10. K-제품 해외 직배송·포워더 소싱 (한국→해외, 2026-12-29 신규)
+
+> **방향:** 기존 1~9장은 해외→한국(직구) 기준. 이 장은 반대 방향 — **한국 인기 제품을 해외 고객에게 보내는 경로**(직배송 vs 국내 최저가 구매+포워더). 환율 **1,335원/US$**(2026-12-28 시장 매매기준율 1,335.4 반올림), 가격·요금은 2026-12-29 확인. '마진 여백'은 직배송몰 판매가(원환산)에서 한국 구매가와 **2kg 항공소포(추가운송수수료 포함) 합배송 무게비례 국제배송비**를 뺀 금액·비율(포워더 처리비·결제수수료·목적지 관세 제외).
+
+> **한 줄 결론:** 1) **가볍고(≤0.3kg) 한국가가 글로벌가보다 20%+ 싼 K-뷰티**가 포워더 합배송의 핵심 수익원(메디큐브 PDRN·조선미녀 선크림·토리든 세럼·메디힐 마스크). 2) **OY Global·무신사 글로벌·Ktown4u·Gmarket Global·StyleKorean**은 카트가 무료배송 문턱을 넘으면 직배송이 간단하고, 특히 무거운 K-푸드·앨범·패션은 직배송만 답. 3) **미국은 OY Global이 배송하지 않고(2026-05-29~ us.oliveyoung.com 별도) 페루·아르헨티나는 목록에 없다** — 미국은 StyleKorean·OY US·Gmarket EMS, 페루는 Delivered Korea 포워더(EMS 4지역·항공소포) 또는 YesStyle(HK). 4) 포워더는 **Delivered Korea(220개국·페루 포함·구매대행)** 와 **KORGOU(합배송 무료·처리비 ₩3,000/kg·180일 보관)** 가 1순위.
+
+### 10.1 한국→해외 직배송 판매처 (`store_shipping` S-30~S-35 + 기존 S-10·S-15·S-16·S-28)
+
+| ID | 판매처 | 유형 | 직배송 권역(요약) | 무료배송 기준 / 배송비 | 배송사·기간 | 통관 |
+|---|---|---|---|---|---|---|
+| S-30 | Olive Young Global (global.oliveyoung.com) | 한국 직배송 | 60개국+ · **미국 제외** · UAE·사우디·캐나다·멕시코·호주·NZ·영국·프랑스·독일·네덜란드·스웨덴·덴마크·이스라엘·카자흐스탄·몽골·홍콩·마카오·일본·싱가포르·대만·필리핀 + Other Regions(15일). **페루·아르헨티나·스페인·브라질·인도 미지원** | **US$60↑ 무료**(대만 US$35↑, 일본 ¥3,900↑) / 미만 **US$25**(싱가포르·말레이시아 US$5, 일본 ¥500)※FAQ 기준, 결제창 확인 | DHL·LX Pantos·FedEx·UPS·EMS — 영국 4~5일·UAE 7일·캐나다 8~11일·호주 7~9일·Other 15일 | DDU (세금 별도) |
+| S-31 | Olive Young US (us.oliveyoung.com) | 미국 전용 | 미국 50개주+DC만 (캘리포니아 창고) | US$35↑ 무료 / 미만 US$6.95 | 2~7일 (표준) | 관세 포함 |
+| S-10 | 무신사 글로벌 (global.musinsa.com) | 한국 직배송 | 13개 시장(미·캐·호·NZ·싱·말·태·베·인니·필·홍·대만·일) — UAE·페루 없음 | 주문당 정액 — 미국 $35 / 태국 THB650 / 베트남 VND500,000 / 일본 JPY550 등 · 미국 $250·태국 THB6,500↑ 무료 | 미국 6~11일 / 일본 6~9일 | DDP (결제 시 포함) |
+| S-32 | Gmarket Global (global.gmarket.co.kr) | 한국 직배송 | 100개국+ · 셀러·상품별 가능 여부 상이 · Gmarket Global Shipping(동남아·호주·NZ 등) · EMS 약 30개국 · SF · DHL · FedEx | 무료 기준 없음 — **무게 0.5kg 단위·최대 30kg** 국제배송비 결제창 계산(실측 차액 추가 결제 가능) | 평균 5~15영업일 | DDU (구매자 부담) |
+| S-33 | Ktown4u (ktown4u.com) | 한국 직배송 | 243개국 (K-Pop 앨범·굿즈·K-뷰티·K-푸드·패션) | 무게·배송사별 결제창 — DHL·UPS(3~10일) / EMS(5~10일) / K-Packet·소형포장(20~40일). 2026-02-01 국제배송비 +7% | DHL·UPS 3~10일 / EMS 5~10일 | DDU (미국 UPS 통관수수료 $12 사례) |
+| S-34 | Weverse Shop Global (shop.weverse.io) | 한국 직배송 | 국가별 — 배송 불가: 러시아·벨라루스·우크라이나·이스라엘·튀르키예·이란·이라크 등(2026-07-15) | 무게·국가·상품별 결제창 산정 (무료 기준 미공개) | DHL·FedEx·UPS·USPS 등 (일부 13개국 선택) | 2026-02-03부터 해외 주소 세금 선납(DDP) 옵션 |
+| S-35 | StyleKorean (stylekorean.com) | 한국 직배송 | 미국·호주·캐나다·동남아·유럽·중동(UAE·사우디 등)·멕시코 등 (K-뷰티) | 국가별 무료 문턱 — 미국 $35(Delivered Korea)/$60(FedEx), 호주·캐나다 $60, 말레이시아·필리핀·베트남·싱가포르·캄보디아·대만·홍콩·인도네시아 $50, 유럽·중동 $80(일부 $90), 뉴질랜드 $100 — **Beauty만**, 1주문 $500 한도 | 보통 5영업일 내 출고 | DDU (미국·캐나다 결제 시 15% customs 선징수 안내) |
+| S-15 | 논픽션 글로벌몰 (int.nonfiction.com) | 한국 직배송 | 전 세계 — 국가·무게별 자동 배송비 | 무료 기준 미확인 | 추적 제공 | DDU |
+| S-16 | 블루엘리펀트 (blueelephant.co) | 한국 직배송 | 해외배송 가능 상품 표시(카페24) — 국가별 요율 미확인 | 국내 ₩60,000↑ 무료 / 해외 요율 미확인 | 미확인 | DDU 추정 |
+| S-28 | G마켓 (gmarket.co.kr) 해외배송 | 한국 직배송 | 해외배송 표기 상품 — 해외 70여 개국·최대 30kg 묶음배송 | 무게·국가별 결제창 (국내 상품과 별도 장바구니) | 해외 7~14일 | DDU 추정 |
+
+**참고** — ① **롯데면세점·신라면세점 온라인은 사용 불가**: 출국자(탑승권) 전용·공항 출국장 수령이라 해외 고객 직배송 소싱에 쓸 수 없다. ② **이하넥스(ehanex)는 해외→한국 전용**이라 역방향(한국→해외) 서비스가 아니다. ③ OY Global은 2026-05-29 미국 직배송을 중단하고 us.oliveyoung.com으로 분리했다. ④ Weverse·OY Global·Gmarket 모두 세금은 구매자(수취인) 부담(DDU)이 기본 — StyleKorean 미국·캐나다만 결제 시 징수.
+
+### 10.2 직배송 추천 K-제품 12종 (`products` K-01~K-12)
+
+| ID | 제품 | 카테고리 | 한국가(원) | 직배송가(USD→원) | 직배송처 / 상품 URL | 무료 기준·배송비 | 배송 권역 | 무게(kg) | 마진 여백 US / TH / UAE / PE |
+|---|---|---|---|---|---|---|---|---|---|
+| K-01 | 조선미녀 맑은쌀 선크림 더블기획 | K-뷰티 | ₩24,000 (정가 ₩26,000) | US$25.99 → ₩34,697 | [Olive Young Global](https://global.oliveyoung.com/product/detail?prdtNo=GA220615265) | OY Global US$60 (대만 US$35·일본 ¥3,900) | Olive Young Global 60개국+(미국 제외). UAE·캐나다·멕시코·호주·영국·일본·싱가포르·대만 등. 페루 미지원 | 0.16 | **+19.3%** / **+24.8%** / **+21.3%** / **+19.1%** |
+| K-02 | 코스알엑스 스네일 96 뮤신 에센스 100ml | K-뷰티 | ₩23,000 | US$22.00 → ₩29,370 | [Olive Young Global](https://global.oliveyoung.com/product/detail?prdtNo=GA210000530) | OY Global US$60 | Olive Young Global 60개국+(미국 제외). 페루 미지원 | 0.25 | **+0.4%** / **+10.5%** / **+4.0%** / **+0.1%** |
+| K-03 | 메디큐브 PDRN 핑크 펩타이드 앰플 50ml 어워즈 기획 | K-뷰티 | ₩25,600 (정가 ₩50,000) | US$29.69 → ₩39,636 | [Olive Young Global](https://global.oliveyoung.com/kr/search/results?query=medicube%20PDRN%20Pink%20Peptide%20Ampoule) | OY Global US$60 | Olive Young Global 60개국+(미국 제외) | 0.2 | **+22.8%** / **+28.8%** / **+24.9%** / **+22.6%** |
+| K-04 | 정샘물 에센셜 스킨 누더 쿠션 | K-뷰티 | ₩38,400 (정가 ₩48,000) | US$36.00 → ₩48,060 | [Olive Young Global](https://global.oliveyoung.com/product/detail?prdtNo=GA261145160) | OY Global US$60 | Olive Young Global 60개국+(미국 제외) | 0.15 | **+12.3%** / **+16.0%** / **+13.6%** / **+12.2%** |
+| K-05 | 토리든 다이브인 저분자 히알루론산 세럼 50ml | K-뷰티 | ₩16,500 (정가 ₩22,000) | US$19.50 → ₩26,032 | [Olive Young Global](https://global.oliveyoung.com/product/detail?prdtNo=GA260540586) | OY Global US$60 | Olive Young Global 60개국+(미국 제외) | 0.15 | **+22.2%** / **+29.0%** / **+24.7%** / **+22.0%** |
+| K-06 | 메디힐 에센셜 마스크팩 10+1매 기획 | K-뷰티 | ₩10,000 (정가 ₩20,000) | US$13.50 → ₩18,022 | [Olive Young Global](https://global.oliveyoung.com/product/detail?prdtNo=GA240824996) | OY Global US$60 | Olive Young Global 60개국+(미국 제외) | 0.2 | **+16.8%** / **+29.9%** / **+21.5%** / **+16.3%** |
+| K-07 | 농심 신라면 120g×20봉 멀티팩 | K-푸드 | ₩16,890 (정가 ₩20,730) | 미확인 | [Gmarket Global (해외배송)](https://global.gmarket.co.kr/item?goodscode=1563279101) | 없음 — G마켓 해외배송비 무게별(0.5kg 단위·최대 30kg) | G마켓 '해외배송 가능' 상품(해외 70여 개국·최대 30kg 묶음). 글로벌몰은 일부 상품만 | 3.8 | 비경제(중량) 또는 비교가 미확인 |
+| K-08 | 삼양 불닭볶음면 40개입 한 박스 | K-푸드 | ₩43,900 | US$33.76 → ₩45,070 | [Gmarket Global (해외배송)](https://global.gmarket.co.kr/item?goodscode=2339529533) | 없음 | G마켓 '해외배송 가능' 상품(70여 개국) | 3.8 | 비경제(중량) 또는 비교가 미확인 |
+| K-09 | 오리온 초코파이 12p×4박스 | K-푸드 | ₩19,500 | US$15.00 → ₩20,025 | [Gmarket Global](https://global.gmarket.co.kr/item?goodscode=1609654951) | 없음 | G마켓 해외배송 가능 상품(70여 개국) | 1.93 | 비경제(중량) 또는 비교가 미확인 |
+| K-10 | BTS ARIRANG (Living Legend Ver.) | K-팝 | ₩27,500 (정가 ₩34,000) | US$22.89 → ₩30,558 | [Ktown4u 글로벌](https://www.ktown4u.com/iteminfo?goods_no=155846) | 없음 — Ktown4u 무게·배송사별 | Ktown4u 243개국(DHL·UPS·EMS·K-Packet·Aramex 등) | 0.8 | **-55.4%** / **-24.4%** / **-44.3%** / **-56.5%** |
+| K-11 | 무신사 스탠다드 헤비웨이트 오버사이즈 후디드 스웨트셔츠 | K-패션 | ₩49,900 | 미확인 | [무신사 글로벌](https://global.musinsa.com/us/products/1642904) | 무신사 글로벌 미국 $250(배송비 $35)·태국 THB6,500 등 | 무신사 글로벌 13개 시장(미·캐·호·NZ·싱·말·태·베·인니·필·홍·대만·일). UAE·페루 없음 | 0.8 | 비경제(중량) 또는 비교가 미확인 |
+| K-12 | 헤트라스 고체탈취제 300g 2개입 | K-리빙 | ₩18,500 (정가 ₩18,800) | US$21.64 → ₩28,889 | [Olive Young Global](https://global.oliveyoung.com/kr/search/results?query=Hetras%20Solid%20Air%20Freshener) | OY Global US$60 | Olive Young Global 60개국+(미국 제외) | 0.8 | **-33.3%** / **-0.5%** / **-21.5%** / **-34.4%** |
+
+**제품별 한 줄 메모**
+
+- **K-01 조선미녀 맑은쌀 선크림 더블기획** — 한국가 ₩24,000 (올리브영 국내 12-28 확인, 90일 통상 ₩26,000) · OY Global 세일 12-30 종료 — 정가 US$30(₩40,050) 복귀 시 마진↑. 한국 통상가 ₩26,000 기준이면 미국 마진 약 13.5%로 축소. OY Global 베스트 상위(1,000위 내). 2개입 세트라 단위원가 유리. SPF 기능성 화장품 — 항공 DG 마크 확인 필요. [링크](https://global.oliveyoung.com/product/detail?prdtNo=GA220615265)
+- **K-02 코스알엑스 스네일 96 뮤신 에센스 100ml** — 한국가 ₩23,000 (올리브영 국내 정가) · 정가 기준 마진 0.4%로 사실상 없음 — 세일가(₩19,660) 구매 시 미국 기준 약 12%, 태국 약 22%로 개선. OY Global도 $15.98까지 내려간 적 있음. 세계적으로 가장 알려진 K-뷰티 에센스 중 하나. 정가 직구는 메리트 낮음 — 세일·국내 구매+합배송용. [링크](https://global.oliveyoung.com/product/detail?prdtNo=GA210000530)
+- **K-03 메디큐브 PDRN 핑크 펩타이드 앰플 50ml 어워즈 기획** — 한국가 ₩25,600 (올리브영 국내, 정가 ₩50,000 -48%) · 한국 48% 어워즈 세일 — 종료 시 정가 ₩50,000 복귀(마진 소멸). 2026 어워즈 한정기획 재고 한정. OY Global 베스트 상위(18위). 국내 36% 저렴. 개별 상품 URL은 검색 링크. [링크](https://global.oliveyoung.com/kr/search/results?query=medicube%20PDRN%20Pink%20Peptide%20Ampoule)
+- **K-04 정샘물 에센셜 스킨 누더 쿠션** — 한국가 ₩38,400 (올리브영 국내, 정가 ₩48,000 -20%) · OY Global 세일 12-30 종료 → 정가 $45(₩60,075) 복귀. 12색상 — 색상별 재고. OY 글로벌 3위·국내 4위. 정샘물 쿠션. [링크](https://global.oliveyoung.com/product/detail?prdtNo=GA261145160)
+- **K-05 토리든 다이브인 저분자 히알루론산 세럼 50ml** — 한국가 ₩16,500 (올리브영 국내 세일, 정가 ₩22,000 — 12-08 확인) · 한국 세일가 기준 — 정가 ₩22,000이면 마진 -1%. OY Global 세일 01-31까지(정가 $26). OY 국내 25위. 리필·세트 변형 다수 — ml당 비교 필요. [링크](https://global.oliveyoung.com/product/detail?prdtNo=GA260540586)
+- **K-06 메디힐 에센셜 마스크팩 10+1매 기획** — 한국가 ₩10,000 (올리브영 국내, 정가 ₩20,000 -50%, 7종) · 세일 종료 시 정가 복귀(₩20,000/$27) — 지금이 한국 구매 최적. 15년 연속 1위. OY Global 베스트 2위·국내 2위. 가볍고 마진 좋아 합배송 효율 1순위. [링크](https://global.oliveyoung.com/product/detail?prdtNo=GA240824996)
+- **K-07 농심 신라면 120g×20봉 멀티팩** — 한국가 ₩16,890 (G마켓 쿠폰가, 정가 ₩20,730) · 3.8kg — 미국 항공소포 4kg 약 ₩85,500(수수료 포함) → 제품가 ₩16,890보다 배송비가 5배. 동남아(태국 4kg ₩33,600)만 간신히 가능. 무거운 식품은 직배송·현지 유통이 정답. G마켓 국내 상품 페이지 '본 상품은 해외배송이 가능합니다' 표기. 글로벌몰 동일 상품은 한국 내 배송만. [링크](https://global.gmarket.co.kr/item?goodscode=1563279101)
+- **K-08 삼양 불닭볶음면 40개입 한 박스** — 한국가 ₩43,900 (G마켓) · 중량 3.8kg — 원거리 항공 불리. 불닭 글로벌 수요는 크나 미국·EU는 식품 통관 확인 필요. 삼양 불닭 시리즈 글로벌 인기. 판매자 '자뻑몰'. [링크](https://global.gmarket.co.kr/item?goodscode=2339529533)
+- **K-09 오리온 초코파이 12p×4박스** — 한국가 ₩19,500 (Gmarket Global US$15.00, 'Ship to South Korea Available') · 2kg — 미국 항공소포 2kg ₩50,000 → 총 ₩69,500(≈$52). 현지 한인마트 가격과 비교 필요. 초코파이 정 인기. 박스 1.93kg. [링크](https://global.gmarket.co.kr/item?goodscode=1609654951)
+- **K-10 BTS ARIRANG** — 한국가 ₩27,500 (Ktown4u 국내, 정가 ₩34,000 -19%) · 무게 0.8kg — 포워더 합배송 시 마진 -56%. Ktown4u 글로벌 직배송이 정답. 한국 한정 특전(선주문·럭키드로우)은 포워더로만. 판매 23,821건. Ktown4u 글로벌 USD 22.89. [링크](https://www.ktown4u.com/iteminfo?goods_no=155846)
+- **K-11 무신사 스탠다드 헤비웨이트 오버사이즈 후디드 스웨트셔츠** — 한국가 ₩49,900 (무신사 선착순 특가) · 무게 0.8kg — 포워더 합배송 시 US 국제배송비 약 ₩20,000. 무신사 글로벌 단품 배송비 $35($250↑ 무료)와 비교해 결제창에서 선택. 후기 19,703개. 글로벌 페이지는 동적 렌더링으로 USD 가격 미확인. [링크](https://global.musinsa.com/us/products/1642904)
+- **K-12 헤트라스 고체탈취제 300g 2개입** — 한국가 ₩18,500 (올리브영 국내, 정가 ₩18,800) · 무게 0.8kg — 포워더 합배송 시 마진 -33%. 직배송 전용 상품(무료 문턱 채우기용). OY Global 베스트 8위. '품절대란템' 표기. 고체 방향제(액체·스프레이 아님) — 항공 가능성 높음. [링크](https://global.oliveyoung.com/kr/search/results?query=Hetras%20Solid%20Air%20Freshener)
+
+### 10.3 국내 최저가 구매 → 포워더(배대지) 발송
+
+**구매 채널:** 올리브영 국내몰(국내 기획·세일가·어워즈 한정), 쿠팡(로켓배송·와우가), 네이버쇼핑 최저가, 무신사 국내몰(회원 무료배송·첫구매 쿠폰), G마켓/11번가(쿠폰·카드할인), 컬리. 국내몰은 해외 고객에게 직배송하지 않으므로 **한국 주소(포워더가 준 개인 주소)** 로 받아 포워더가 합배송한다. 국내 무료배송 상품이 많아 국내 배송비는 대개 0~₩3,000.
+
+#### 우체국 국제우편 실효요금 (2026-07-01 고시 제2026-46호 기본 + 2026-11-16 추가운송수수료)
+
+> 2026-11-16 시행 추가운송수수료(원/kg): 미국 6,500, 태국 400, 베트남 600, 말레이시아 1,500, 싱가포르 800, UAE 5,000, 페루 5,900, 영국 6,800, 캐나다 6,500, 호주 3,400, 일본 1,000 외 EU·중동 등. 아래 표는 **기본요금 + 수수료(고시 단가 × 중량)** 합산값이며, 실제 접수 때는 우체국 요금계산기·창구로 최종 확인. 실중량과 부피중량(가로×세로×높이 cm ÷ 6,000) 중 큰 값으로 과금.
+
+**① EMS(비서류) 실효요금 — 원, 최대 30kg**
+
+| 국가(지역) | 0.5kg | 1kg | 2kg | 3kg | 5kg |
+|---|---|---|---|---|---|
+| 미국 | 42,250 | 52,500 | 81,500 | 105,500 | 161,000 |
+| 태국 | 20,700 | 22,400 | 26,300 | 29,200 | 39,000 |
+| 베트남 | 18,300 | 20,100 | 24,700 | 29,800 | 39,000 |
+| 말레이시아 | 21,250 | 24,500 | 30,500 | 36,000 | 51,000 |
+| 싱가포르 | 14,400 | 17,300 | 24,100 | 29,900 | 42,500 |
+| UAE(3지역) | 40,000 | 48,500 | 64,500 | 79,500 | 111,000 |
+| 페루(4지역) | 44,450 | 55,400 | 75,800 | 94,700 | 147,500 |
+| 영국 | 42,900 | 51,300 | 69,100 | 86,900 | 125,000 |
+| 캐나다 | 33,250 | 42,500 | 62,500 | 81,500 | 122,000 |
+| 호주 | 35,200 | 43,900 | 61,800 | 73,200 | 98,000 |
+| 일본 | 26,500 | 29,500 | 37,500 | 41,000 | 48,500 |
+
+출처: 과학기술정보통신부 고시 제2026-46호 별표5 + 우정사업본부 공고 제2026-146호. 미국행 EMS는 2025-09-22부터 DDP(발송인 관세 선납)만 가능.
+
+**② 항공소포 실효요금 — 원, 최대 20kg**
+
+| 국가(지역) | 0.5kg | 1kg | 2kg | 3kg | 5kg |
+|---|---|---|---|---|---|
+| 미국 | 26,750 | 34,500 | 50,000 | 67,500 | 103,500 |
+| 태국 | 17,200 | 20,400 | 26,300 | 28,700 | 35,500 |
+| 베트남 | 12,800 | 14,600 | 18,200 | 22,300 | 31,000 |
+| 말레이시아 | 16,750 | 20,500 | 27,500 | 31,800 | 44,000 |
+| 싱가포르 | 16,900 | 18,800 | 22,600 | 28,400 | 34,000 |
+| UAE(3지역) | 23,000 | 29,500 | 41,500 | 54,000 | 78,500 |
+| 페루(4지역) | 24,950 | 33,400 | 50,800 | 69,700 | 107,500 |
+| 영국 | 29,400 | 37,300 | 47,600 | 57,400 | 85,000 |
+| 캐나다 | 26,250 | 33,500 | 48,000 | 62,500 | 91,500 |
+| 호주 | 20,200 | 24,400 | 35,300 | 46,700 | 69,000 |
+| 일본 | 17,500 | 19,000 | 23,000 | 26,500 | 33,500 |
+
+출처: 같은 고시 별표3. 추적 가능한 일반 항공소포. 대부분 국가에서 EMS보다 저렴(미국 2kg ₩50,000 vs EMS ₩81,500) — 속도·보험은 EMS 우위.
+
+**③ K-Packet 실효요금 — 원, 최대 2kg·우체국 계약(사업자) 필요**
+
+| 국가(지역) | 0.5kg | 1kg | 2kg | 3kg | 5kg |
+|---|---|---|---|---|---|
+| 미국 | 18,530 | 29,930 | 58,690 | – | – |
+| 태국 | 9,240 | 14,670 | 23,300 | – | – |
+| 베트남 | 8,440 | 12,550 | 18,940 | – | – |
+| 말레이시아 | 10,290 | 16,570 | 26,870 | – | – |
+| 싱가포르 | 9,610 | 15,340 | 24,600 | – | – |
+| 영국 | 14,870 | 24,390 | 46,190 | – | – |
+| 캐나다 | 15,560 | 25,390 | 46,800 | – | – |
+| 호주 | 12,060 | 19,290 | 32,890 | – | – |
+| 일본 | 9,840 | 15,090 | 22,880 | – | – |
+
+출처: 같은 고시 별표4. **19개국만 운송(UAE·페루 없음)**. 온라인 판매용 소형물품(≤2kg)에 적합.
+
+**우체국 국제우편 제한 품목 (2026-12-29 확인)**
+
+- **리튬 배터리:** 리튬이온·리튬메탈 내장 전자기기(폰·노트북·무선이어폰·보조배터리·무선충전기 등) 불가 — 배터리 분리 시 본체만. 니켈류 배터리는 조건부 가능(제품 내장·표기/서류).
+- **향수:** 불가(에틸알코올 DG). **금속 압축용기 스프레이**(썬스프레이·살충제·섬유탈취제) 불가 — 플라스틱·유리 용기 가능.
+- **화장품:** 완제품 가능. 단 **용기에 불꽃(DG) 표시가 있으면 불가**, 샘플은 MSDS 필요. 스킨·세럼은 알코올 다량 시 화기마크 유무로 판단. 매니큐어는 화기마크 없으면 가능, 아세톤 리무버 불가.
+- **식품:** 라벨·상표 인쇄 완제품은 가능. 다만 **미국은 라면(스프 포함)·식용유·씨앗 등 반입 금지 안내**(우체국 미국 페이지), EU는 2026-12-23부터 일부 품목 제한 — 김치·육류는 검역 확인. 식품·화장품은 목적지 국가 규정이 우선.
+- **기타:** 주류는 미개봉 완제품·70% 미만 조건부(국가별 금지 다수), 귀금속·현금·통화 불가, 자석(스피커) 측정 통과 시만.
+
+#### 포워더(배대지)·셀러 물류 비교 (`store_shipping` S-36~S-40)
+
+| ID | 업체 | 창고/거점 | 배송 권역 | 요금 구조 (2026-12-29 확인) | 대리구매·검수 | 보관 | 비고 |
+|---|---|---|---|---|---|---|---|
+| S-36 | **Delivered Korea** (delivered.co.kr) | 부산 | **220개국+** — 남미(페루·칠레·콜롬비아·아르헨티나·브라질), 중동(UAE·사우디·카타르·쿠웨이트·이스라엘·튀르키예), 동남아, 미·캐·호·유럽 | You Buy, We Ship: 수령·보관 **무료**, 합배송 **KeepBox $2/박스·Unbox $3/박스**, 재포장 $3, 사진 $1.5/$4, 버블랩 $1. 운송비는 EMS·K-Packet·EMS Premium·FedEx·UPS·DHL·CJ·한진·Aramex 등 운송사별 | We Buy and Ship: 핸들링 Light $1.5·Standard $3·Premium $5/주문 (공식 페이지 $150↑ Light/Standard 무료, 번장·포카마켓 제외 — 헬프센터 $200 문구 상충). 검수·사진·배터리 제거 | 45일 무료 → $1/일/박스 | 스타일코리안·OY 대안몰 등이 미국·베트남 배송사로 채용. 휴대폰 본인인증 불가 상점은 We Buy |
+| S-37 | **KORGOU** (korgou.com) | 경기 성남 | 전 세계 — EMS·K-Packet·DHL·UPS·FedEx·항공/해상 | 운송사 표준요금 + **처리비 ₩3,000/kg(Normal)·₩6,000/kg(Priority)**, **합배송 무료**, 2박스 이상 분할 ₩1,000/박스, 보험 ₩20,000/박스, 컴팩트 포장 ₩30,000 | Assisted purchase **5%**(최소 ₩5,000), 번장 +₩10,000 | **180일 무료** (60일 미결제 폐기) | 특송 박스당 최대 30kg. 처리비 kg당이라 박스 수 많을 때 유리 |
+| S-40 | **KoreanBuddy** (koreanbuddy.com) | 한국 | 전 세계 — EMS·K-Packet | 구매 수수료 **12%(최소 $12)** + 국제배송비(EMS/K-Packet) + PayPal 3% | 대리구매 중심(링크 제공 10%·검색 20% 구버전 사례) | 180일 무료 | 2차 출처(2026-07-22) — 공식 확인 필요. 소액 주문 불리 |
+| S-38 | **쉽터 Shipter** (shipter.kr) | 인천 크로스보더센터 | 전 세계(주 25개 공항 직결) — 미국·유럽·러시아 현지 법인. OZON Global·JOOM·Lotmi 공식 집하 | **견적제** — 도착국·품목·포장 후 크기·무게·월 발송량. 4옵션(경제·항공·특송·세금 올인 DDP), EMS·FedEx·UPS·DHL | 셀러용 — 검수·측정·분류·화장품 시딩 샘플 발송 | - | KOTRA·중진공 물류사업 참여. 가입 2,000+ · 셀러 B2B |
+| S-39 | **몰테일 역직구** (malltail.com / 메이크샵글로벌) | 인천 (7,000평) | 109개국(2024 보도) | 미국향 일반화물 **0.5kg ₩16,155~**, 1kg 미국 ₩19,386·일본 ₩8,550·호주 ₩29,250(최대 할인 시·2024-05 기준) — 최신 견적 확인 | 검수·재포장·인보이스·수출신고·CS(영·일·중) | - | 오후 3시 입고 시 당일 출고. B2B 셀러용. 070-5129-5731 |
+
+**기타(제3자 집계, ForwardingRates 2026-12-21):** ShopnShip — 수령·합배송 무료, 발송당 $3, 45일 무료 보관. Buy&Ship(한국) — 우편요금에 포함(최대 10박스 합배송), 30일 무료. KoreanAdd — 무료·10일 보관. **이하넥스(한진)·몰테일 개인 서비스는 해외→한국 방향**이라 한국→해외에는 위 업체를 쓴다.
+
+**2kg 합배송 시뮬레이션 (예: K-뷰티 8~10개를 2kg 박스 1개로)**
+
+| 목적지 | 항공소포 2kg(수수료 포함) | 1kg당 | EMS 2kg | 항공소포 0.5kg | 비고 |
+|---|---|---|---|---|---|
+| 미국 | ₩50,000 | ₩25,000 | ₩81,500 | ₩26,750 | K-Packet 2kg ₩58,690 |
+| 태국 | ₩26,300 | ₩13,150 | ₩26,300 | ₩17,200 | K-Packet 2kg ₩23,300 |
+| 베트남 | ₩18,200 | ₩9,100 | ₩24,700 | ₩12,800 | K-Packet 2kg ₩18,940 |
+| 말레이시아 | ₩27,500 | ₩13,750 | ₩30,500 | ₩16,750 | K-Packet 2kg ₩26,870 |
+| 싱가포르 | ₩22,600 | ₩11,300 | ₩24,100 | ₩16,900 | K-Packet 2kg ₩24,600 |
+| UAE(3지역) | ₩41,500 | ₩20,750 | ₩64,500 | ₩23,000 | K-Packet 없음 |
+| 페루(4지역) | ₩50,800 | ₩25,400 | ₩75,800 | ₩24,950 | K-Packet 없음 |
+
+**포워더 비용 예시(2kg·8박스 기준):** KORGOU = 처리비 2kg×₩3,000 = ₩6,000(합배송 무료)·보관 180일. Delivered Korea = KeepBox $2×8 = $16(₩21,360)·45일 무료. → 박스 수가 많으면 **KORGOU**, 대리구매·검수·구매대행이 필요하면 **Delivered Korea**. 두 곳 모두 국제배송비는 별도(위 우체국 표 또는 각 사 할인운임).
+
+### 10.4 직배송 vs 국내구매+포워더 — 판단 기준과 손익분기
+
+1. **카트 합계 ≥ 직배송몰 무료배송 문턱**이면 직배송 우선 — OY Global US$60(대만 US$35·일본 ¥3,900), StyleKorean 국가별 US$35~100, 무신사 글로벌 $250(미국), Gmarket·Ktown4u는 무게별.
+2. **직배송몰이 목적지에 없거나**(OY Global: 미국·페루·아르헨티나·스페인·브라질·인도 제외, 무신사 글로벌: 13개국만) **상품이 국내몰 전용**(올리브영 국내 기획·쿠팡·네이버쇼핑·무신사 국내 세일·Ktown4u 한국 한정 특전)이면 국내 구매 + 포워더.
+3. **무게 기준:** ≤0.3kg 이고 한국가가 해외몰보다 20%+ 싸면 포워더 합배송 유리. 0.8kg 이상(향수·방향제·앨범·후디)·식품(2~4kg)은 포워더 국제배송비가 이익을 넘어 **직배송 전용**.
+4. **합배송 단가(항공소포, 2026-11-16 수수료 포함):** 미국 ₩25,000/kg · 태국 ₩13,150/kg · UAE ₩20,750/kg · 페루 ₩25,400/kg · 베트남 ₩9,100/kg · 말레이시아 ₩13,750/kg · 싱가포르 ₩11,300/kg. 박스 부피중량(÷6,000)이 실중량보다 크면 그 값으로 계산.
+5. **손익분기 공식:** `한국 구매가 × 1.03~1.05(버퍼) + 국제배송비 + 포워더비 + 결제수수료 < 직배송몰 판매가(USD) × 환율 × (1 − 목표마진)`. 세일가·쿠폰가로 기록된 소싱가는 정가 복귀 시 재계산(기존 역마진 방지 규칙 동일).
+6. **목적지별 추천 경로:**
+   - **미국:** OY Global 불가 → StyleKorean(미국 $35 무료, Delivered Korea 배송) / OY US($35↑) / Gmarket Global(DHL·Global Shipping) / Ktown4u·Weverse 글로벌. 포워더는 Delivered Korea·KORGOU → 항공소포 2kg ₩50,000(EMS ₩81,500).
+   - **동남아(태국·베트남·말레이시아·싱가포르):** OY Global·StyleKorean·Gmarket Global Shipping·무신사 글로벌 모두 가능. 포워더도 kg당 ₩9,100~13,750으로 저렴 — K-뷰티 합배송 최적.
+   - **중동(UAE):** OY Global(US$60↑)·StyleKorean(US$80↑)·Gmarket EMS/UAE(3지역). 포워더 EMS 2kg ₩64,500·항공소포 ₩41,500.
+   - **남미(페루):** OY Global·무신사 글로벌 불가 → **Delivered Korea 포워더**(한국→페루 220개국 목록) + 항공소포 2kg ₩50,800 / EMS ₩75,800, Gmarket Global EMS(4지역), Ktown4u. 대안 YesStyle(홍콩, 페루 무료배송 S/240).
+   - **벨라루스·러시아:** Weverse 배송 불가, EMS 추가운송수수료 높음(벨라루스 ₩7,100/kg·러시아 ₩4,600/kg). CIS 포워더 경유(기존 4장·벨라루스 토픽 참조).
+
+**목적지별 마진 여백 요약(K-01~K-06, 2kg 항공소포 무게비례, 포워더비·관세 전):** 미국 0~23% / 태국 10~30% / UAE 4~25% / 페루 0~23%. 무거운 K-07~K-12는 포워더 비경제 — 직배송·현지 유통으로.
+
+### 10.5 리스크·체크리스트
+
+- **세일 종료:** OY Global 세일 다수 12-30 종료(BOJ $25.99→$30, JSM $36→$45, MEDIHEAL $13.50→$27), 한국 OY 세일도 롤링 — 양쪽 정가 기준으로 마진 병행 계산.
+- **환율:** 계산 기준 1,335원/US$ — ±5% 변동 시 원화환산 판매가 재확인.
+- **관세(DDU):** OY Global·Ktown4u·Gmarket·StyleKorean은 세금 미포함 — 목적지 관세·부가세는 수취인 부담. 미국은 2025-08-29 $800 소액면세 폐지로 전 구간 통관·세금 발생 가능, EU는 2026-12-23부터 일부 품목 제한.
+- **반품:** 해외배송 후 단순변심 반품 불가(Gmarket·OY Global 등) — 사이즈·색상·파손 확인은 국내 단계(포워더 검수: Delivered Korea Standard $3·Premium $5)에서.
+- **통관 제한:** 화장품 DG 마크·향수·배터리·스프레이·식품(라면 스프 포함 미국 반입 제한 안내) — 발송 전 목적지 국가 규정 확인. K-뷰티는 완제품·DG 마크 없음 확인.
+- **KC·표시:** 국내 유통 상품을 해외로 보내는 것은 판매(드롭십) 시 목적지 인증·라벨 규정 확인 필요. 정식 유통(정품)만 소싱 — 가품·병행 리스크 금지.
+- **제휴:** OY Global·무신사 글로벌·Ktown4u·Gmarket·StyleKorean의 제휴 프로그램은 미확인 — 신청 전 조건 확인. 국내 구매 경유 시 무신사 큐레이터·쿠팡 파트너스 등 기존 제휴(7장) 활용 가능.
+
+### 10.6 출처 (확인일 2026-12-29)
+
+- Olive Young Global Shipping — <https://global.oliveyoung.com/foot-info/footer-contents?foterMenuSeq=10> (2026-12-29)
+- Olive Young Global Best Sellers — <https://global.oliveyoung.com/display/page/best-seller> (2026-12-29)
+- Olive Young US Anua toner (free shipping $35) — <https://us.oliveyoung.com/products/UA53025014> (2026-12-29)
+- Gmarket Global International Shipping Info — <https://global.gmarket.co.kr/InternationalShippingInfo/> (2026-12-29)
+- Ktown4u FAQ (delivery) — <https://www.ktown4u.com/faqs?category=delivery> (2026-12-29)
+- Ktown4u notice: 국제배송비 7% 인상 (2026-02-01) — <https://www.ktown4u.com/notices/7360> (2026-12-29)
+- Weverse Shop shipping fee — <https://help.weverse.io/weverse/article?faq-id=000005586&language=en> (2026-12-29)
+- Weverse Shop shipping unavailable countries (2026-07-15) — <https://shop.weverse.io/en/notices/216> (2026-12-29)
+- Weverse payment & customs update (2026-02-03) — <https://shop.weverse.io/en/notices/12149> (2026-12-29)
+- StyleKorean Shipping and Delivery — <https://www.stylekorean.com/en/cs/shipping-delivery> (2026-12-29)
+- Delivered Korea pricing — <https://www.delivered.co.kr/en/pricing> (2026-12-29)
+- Delivered Korea 국제 배송(한국에서 해외로) — <https://ko.delivered.co.kr/ko/international-shipping-korea> (2026-12-29)
+- KORGOU service pricing — <https://korgou.com/service-pricing/> (2026-12-29)
+- KORGOU package forward process — <https://korgou.com/package-forward-process/> (2026-12-29)
+- Shipter — <https://shipter.kr/> (2026-12-29)
+- 마켓글로벌 몰테일 풀필먼트 — <http://makeglob.com/logistics> (2026-12-29)
+- 메이크샵 글로벌 몰테일 서울센터 배송대행 — <https://global.makeshop.com/assistance/delivery> (2026-12-29)
+- 과학기술정보통신부 고시 제2026-46호 국제우편에 관한 요금 (2026-07-01) — <https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=54280&fileOrd=8> (2026-12-29)
+- 우정사업본부 공고 제2026-146호 추가운송수수료 (2026-11-16 시행) — <https://ems.epost.go.kr/front.EmsNewsDetail.postal?seq=1434&db=notice> (2026-12-29)
+- 우체국 EMS 보낼 수 없는 물품 — <https://ems.epost.go.kr/front.Introduction04.postal> (2026-12-29)
+- 우체국 EMS 국가별 금지품목 — <https://ems.epost.go.kr/ems/front/survey/pafao04b07.jsp> (2026-12-29)
+- ForwardingRates — Delivered Korea / Korgou 요금 검증 — <https://forwardingrates.com/> (2026-12-21)
+- IVisitKorea Korean buying services (한국 구매대행 목록) — <https://www.ivisitkorea.com/korean-buying-services/> (2026-07-22)
+
+**2차 참고(교차확인):**
+- korearian — Olive Young Global US$25 under $60 — <https://korearian.com/en/olive-young-global/> (2026-12-16)
+- Seoul Stan Notes — Olive Young Global shipping — <https://seoulstannotes.tistory.com/15> (2026-11-07)
+- The Shelf Talk — OY Global vs US vs Korea (US 제외, 2026-05-29) — <https://www.theshelftalk.com/2026/10/olive-young-global-vs-us.html> (2026-10-05)
+- emcasacomcecilia — Olive Young no envía a Perú/Argentina (2026-12-06) — <https://emcasacomcecilia.com/es/reviews/yesstyle-o-olive-young-cual-elegir> (2026-12-06)
+- Themaric — BOJ 더블팩 한국 시세 ₩24,000 (12-28) — <https://themaric.kr/en/p/GA220615265/> (2026-12-29)
+- KSkinMap — medicube PDRN ₩25,600 vs OY Global $29.69 — <https://www.kskinmap.com/p/medicube-pdrn-ampoule> (2026-12-29)
+- KSkinMap — JUNGSAEMMOOL 쿠션 ₩38,400 vs $36.00 — <https://www.kskinmap.com/p/jungsaemmool-skin-nuder-cushion> (2026-12-29)
+- HaulKorea — Is K-beauty cheaper in Korea (10-15) — <https://haulkorea.com/blog/is-k-beauty-cheaper-in-korea> (2026-10-15)
+- Korea How Now — ship from Korea rules (12-28) — <https://koreahownow.com/ship-package-home-from-korea/> (2026-12-28)
+- popkr — StyleKorean US (12-23) — <https://www.popkr.com/guides/is-stylekorean-legit> (2026-12-23)
+
+_10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S-30~S-40)과 같은 데이터로 작성._
