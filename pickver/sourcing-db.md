@@ -1,7 +1,7 @@
 # Pickver 소싱·한국행 배송비 누적 DB (sourcing-db.md)
 
-> **기준일:** 2026-12-29 (KST) · **버전:** v1.2.0 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
-> **대상:** Pickver 비교 24개(고유 제품 26행) + 한국행 직구 신규 후보 8종 = 제품 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · 배송처 40곳(한국행 29 + K-제품 직배송·포워더 11) · 제휴 11종 · EMS 요금 · 한국 통관 규칙 · K-제품 해외직배송/포워더 소싱(10장)
+> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.0 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
+> **대상:** 제품 72종 — Pickver 비교 26행 + 한국행 직구 후보 8종 = 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · **태국→두바이 T 14종(T-01~T-14)** · **미국 직배송 U 12종(U-01~U-12)** · 배송처 63곳(한국행 29 + K-제품 11 + 태국→UAE 13 + 미국 10) · 제휴 13종 · EMS 요금 · 한국 통관 규칙 · K-제품 소싱(10장) · 태국→두바이(11장) · 미국 직배송(12장)
 > **사용 원칙:** 가격·배송비·프로모션은 수시 변동. **결제 직전 재확인 필수.** 확인 못 한 값은 `미확인`으로 표시. 제휴 신청은 Lee 승인 후.
 
 ---
@@ -12,6 +12,7 @@
 
 | 날짜 | 버전 | 유형 | 대상 ID | 변경 내용 | 출처 |
 |---|---|---|---|---|---|
+| 2026-12-29 | v1.4.0 | new | U-01~U-12 · S-54~S-63 | **미국(US) 직배송 가성비 상품 12종 + 신규 미국 판매처 10곳**: 건강기능식품 4(Youtheory 콜라겐·CGN 크릴오일·CGN 프로바이오틱스·Enzymedica)·미국 뷰티 3(Eucerin·Mielle·CeraVe)·주방/텀블러 2(Owala·YETI)·패션/아웃도어 2(Carhartt·NB 990v6)·전자 1(Anker 737) / S-54 eBay EIS·S-55 Nordstrom ESW·S-56 Jomashop·S-57 B&H·S-58 Newegg·S-59 Walmart 조건부·S-60~S-63 미지원(참고) / `us_outbound`(미국발 $200·$150 통관, ₩40,000·$49 무료배송 문턱, 판단기준) | iHerb·Amazon·VitaPrice·camelcamelcamel·에누리·KREAM·각 사 공식 안내 2026-12-29 |
 | 2026-12-29 | v1.2.0 | new | K-01~K-12 · S-30~S-40 | **K-제품 한국→해외 1차 소싱**: 직배송 제품 12종(K-뷰티 6·K-푸드 3·K-팝 1·K-패션 1·K-리빙 1) + 직배송몰 6곳(Olive Young Global/US·Gmarket Global·Ktown4u·Weverse Global·StyleKorean) + 포워더 3곳(Delivered Korea·KORGOU·KoreanBuddy) + 셀러물류 2곳(Shipter·몰테일 역직구) + 우체국 EMS/항공소포/K-Packet 실효요금(고시 제2026-46호 2026-07-01 + 추가운송수수료 2026-11-16) + 판단기준·마진 예시(`kr_outbound`) | 웹 검증 2026-12-29 · 각 사 공식 페이지·우정사업본부 고시 |
 | 2026-12-29 | v1.1.0 | schema | ALL | 역마진 방지 필드 5종 + '역마진 방지 및 항시 업데이트 운영 규칙' 섹션 추가 | 사용자 강조(Steering) |
 | 2026-12-29 | v1.0.0 | new | N-01~N-08 | 한국행 직구 후보 8종 추가 (iHerb LactoBif 5, Myprotein Impact Whey, Cult Beauty Medik8 Crystal Retinal 6, Lookfantastic Olaplex No.3 Plus, Amazon SanDisk Extreme SSD 1TB, Amazon Merrell Moab 3, SSENSE New Balance 530, AliExpress Baseus 65W GaN) | 웹 검증 2026-12-29 |
@@ -605,3 +606,91 @@ _10장 끝. 이 문서는 `sourcing-db.json`(v1.2.0, `kr_outbound`·K-01~K-12·S
   - ⚪ **갭 상품(두바이 현지 미확인)**: Snail White, Mistine, Cathy Doll, Madame Heng 비누, Karmakamet, Bath & Bloom
   - 🔴 **비추천(두바이 noon이 더 쌈)**: Tiger Balm 30g(−49%), Dentiste 치약 100g(−25%)
 - **통관·제한**: UAE 특송 CIF AED 300 이하 면세·VAT 면제 (등록 이커머스 AED 1,000 이하 관세 면제), 태국 우체국 유리병 액체(`Pim-Saen 8cc` 주의)·배터리·알코올 향수 불가.
+
+
+---
+
+## 12. 미국(US) 가성비 직배송 상품 (`us_outbound`, v1.4.0, 2026-12-29)
+
+**환율**: 1 USD = ₩1,339 (camelcamelcamel 12-29 환산) · 관세청 과세환율 ₩1,338.48 (12-27~01-02).
+**원칙**: `automation_level: "auto_direct"` — 온라인 주문만으로 결제→발송→트래킹이 끝나는 직배송만 1차 노출. iHerb(S-02)·Amazon US(S-01) 중심 + 신규 판매처 S-54~S-58.
+**통관**: 미국발 일반 물품 목록통관 **$200** 면세 / 건강기능식품·식품·기능성 화장품·전자(방통기자재) 등 수입신고 품목은 **$150**(건기식 총 6병). 한도 초과 시 초과분이 아니라 전체 과세(관세+부가세 10%).
+
+### 12.1 요약 표 (U-01~U-12)
+
+| ID | 상품 | 카테고리 | 판매처 | 미국가(USD·확인일) | 도착가(KRW, 관부가세 포함) | 국내 최저가(KRW) | 절감률 | 한국 직배송·배송비 | 면세 한도·처리 |
+|---|---|---|---|---|---|---|---|---|---|
+| U-01 | **Youtheory Collagen 290정** | 건강기능식품 | iHerb (S-02) | ₩25,199 (≈$18.8) | 1통 ₩31,199 / 2통부터 ₩25,199 | ₩43,500 (쿠팡, 12-28) | **-28.3%** (1통) / **-42.1%** (2통) | ✅ iHerb — ₩40,000↑ 무료 / 미만 약 ₩6,000 | 건기식 $150·총 6병 · DDU(배송 시 징수 가능) |
+| U-02 | **CGN Antarctic Krill Oil 500mg 120정** | 건강기능식품 | iHerb (S-02) | **$21.22** (장바구니 25%↓, 정가 $28.30) / ₩38,704 | 1통 ₩44,704 / 2통부터 ₩38,704 | ₩59,900 (쿠팡, 12-28) | **-25.4%** (1통) / **-35.4%** (2통) | ✅ iHerb — ₩40,000↑ 무료 / 미만 약 ₩6,000 | 건기식 $150·6병 · DDU |
+| U-03 | **CGN Probiotics 10 Strain 25B CFU 60캡슐** | 건강기능식품 | iHerb (S-02) | ₩24,398 (≈$18.2) | 1통 ₩30,398 / 2통부터 ₩24,398 | 국내 동일상품 미확인(갭 상품) | — | ✅ iHerb — ₩40,000↑ 무료 / 미만 약 ₩6,000 | 건기식 $150·6병 · DDU |
+| U-04 | **Enzymedica Digest Basic 180캡슐** | 건강기능식품 | iHerb (S-02) | ₩36,912 (≈$27.6) | 1통 ₩42,912 / 2통부터 ₩36,912 | ₩57,400 (쿠팡, 12-15) | **-25.2%** (1통) / **-35.7%** (2통) | ✅ iHerb — ₩40,000↑ 무료 / 미만 약 ₩6,000 | 건기식 $150·6병 · DDU |
+| U-05 | **Eucerin Advanced Repair Cream 454g** | 미국 뷰티 | iHerb (S-02) | ₩29,565 (≈$22.1) | 1통 ₩35,565 / 2통부터 ₩29,565 | ₩49,000 (쿠팡, 12-28) | **-27.4%** (1통) / **-39.7%** (2통) | ✅ iHerb — ₩40,000↑ 무료 / 미만 약 ₩6,000 | 일반 화장품 $200 목록통관 면세 · DDU |
+| U-06 | **Mielle Rosemary Mint 두피·모발 오일 59ml** | 미국 뷰티 | iHerb (S-02) | ₩14,862 (≈$11.1) | 1통 ₩20,862 / 3통부터 ₩14,862 | ₩19,603 (쿠팡 6통 묶음 단가, 12-27) | 1통 +6.4%(비쌈) / **3통 -24.2%** | ✅ iHerb — ₩40,000↑ 무료 / 미만 약 ₩6,000 | 일반 화장품 $200 면세 · DDU |
+| U-07 | **CeraVe Moisturizing Cream 19oz (539g)** | 미국 뷰티 | Amazon US (S-01) | **$18.96** (12-26; S&S $18.01) | 단품 ₩34,747 / $49 묶음 ₩25,387 | ₩30,020 (에누리 최저, 12-29) | 단품 +15.7%(비쌈) / **묶음 -15.4%** | ✅ AmazonGlobal — Expedited $6.99~ / 적격 $49↑ 무료 | 일반 화장품 $200 면세 · DDP(Import Fees Deposit) |
+| U-08 | **Owala FreeSip 32oz (946ml)** | 주방·텀블러 | Amazon US (S-01) | **$34.99** (Just Ripe $32.00) | 단품 ₩56,211 / $49 묶음 ₩46,852 | ₩64,000 (쿠팡, 11-28) | **-12.2%** (단품) / **-26.8%** (묶음) | ✅ AmazonGlobal — Expedited $6.99~ / $49↑ 무료 | $200 면세 · DDP |
+| U-09 | **YETI Rambler 20oz 텀블러 (MagSlider)** | 주방·텀블러 | Amazon US (S-01) | **$28.00** (12-25 추적 최저; 정가 $35) | 단품 ₩46,852 / 묶음 ₩37,492 | 공식 ₩55,000 (YETI 코리아) / 병행 ₩37,300 (크로켓) | 공식 대비 **-14.8%** (단품) / 병행과 동급 | ✅ AmazonGlobal — Expedited $6.99~ / $49↑ 무료 | $200 면세 · DDP |
+| U-10 | **Carhartt Knit Cuffed Beanie (A18)** | 패션·아웃도어 | Amazon US (S-01) | **$19.99** (Heather Grey; Closeout $24.99) | 단품 ₩36,126 / 묶음 ₩26,767 | ₩33,000 (KREAM 최저호가 30,000+3,000) | 단품 +9.5%(비쌈) / **묶음 -18.9%** | ✅ AmazonGlobal — Expedited $6.99~ / $49↑ 무료 | $200 면세 · DDP |
+| U-11 | **New Balance Made in USA 990v6** | 패션·아웃도어 | Amazon US (S-01) | **$157.17** (12-27; 평균 $195.74) | ₩219,810~223,842 | ₩289,000 (뉴발란스 코리아 공식) | **-23.9%** | ✅ AmazonGlobal — Expedited $6.99~ + 중량 | $200 이하 면세(신발) · DDP |
+| U-12 | **Anker 737 Power Bank 24,000mAh 140W** | 전자·소형가전 | Amazon US (S-01) | **$109.99** (10% 쿠폰 $98.99) | ₩156,636 (쿠폰 ₩141,907) | ₩232,560 (에누리 최저, 12-29) | **-32.6%** | ⚠ 확인 필요 — 리튬이온 88.8Wh로 국제배송 제한 가능(결제 창 확인) | $200 면세 · DDP |
+
+### 12.2 상품별 메모
+
+- **U-01 Youtheory Collagen 290정** — iHerb ₩25,199(1회 6정·48일분). 1통은 배송비 ₩6,000 포함 ₩31,199(-28.3%), 2통 ₩50,398 무료배송 → 통당 ₩25,199(-42.1%). 90일 최저 ₩24,514 대비 +2.8%. 국내 쿠팡 ₩43,500(12-28).
+- **U-02 CGN Antarctic Krill Oil 500mg 120정** — iHerb KR ₩38,704. iHerb US는 $21.22(장바구니 25% 할인·정가 $28.30) → 할인 종료 시 +33% 위험. 1통 ₩44,704(-25.4%), 2통 ₩77,408(-35.4%). 쿠팡 ₩59,900(12-28).
+- **U-03 CGN Probiotics 10 Strain 25B CFU 60캡슐** — ₩24,398, 30일 3,000+ 판매. 국내 동일 상품 미확인(갭 상품). 90일 최저 ₩20,175 → 현재 +21%(12-25 인상). 2통부터 무료배송.
+- **U-04 Enzymedica Digest Basic 180캡슐** — ₩36,912(1회분 ₩205 vs 쿠팡 ₩319). 1통 ₩42,912(-25.2%), 2통 ₩73,824(-35.7%). 쿠팡 ₩57,400(12-15 확인값).
+- **U-05 Eucerin Advanced Repair Cream 454g** — ₩29,565(27% 코드 NYPRE30 표기·기간 한정). 1통 ₩35,565(-27.4%), 2통 ₩59,130(-39.7%). 쿠팡 ₩49,000(12-28).
+- **U-06 Mielle Rosemary Mint 오일 59ml** — ₩14,862. 1통은 배송비 포함 ₩20,862로 쿠팡 6통 단가(₩19,603)보다 비쌈 → 3통(₩44,586, 무료배송)부터 통당 ₩14,862(-24.2%). iHerb가 쿠팡 6통 묶음보다 통당 ₩4,741 저렴.
+- **U-07 CeraVe Moisturizing Cream 19oz** — Amazon $18.96(아마존 판매·배송, 4.7점·리뷰 150,818, 베이직 #1 바디크림). 단품은 $6.99 배송비로 ₩34,747(국내 ₩30,020보다 +15.7%) → $49 묶음 무료배송 시 ₩25,387(-15.4%). 일반 화장품(목록통관 $200).
+- **U-08 Owala FreeSip 32oz** — $34.99(Off Road)·$32.00(Just Ripe, 정가 $39.99)·$34.99 Amazon 직접 판매. 단품 도착 ₩56,211(-12.2%), 묶음 ₩46,852(-26.8%). 국내 정식 유통 없음(쿠팡 ₩64,000·G마켓 ₩92,000).
+- **U-09 YETI Rambler 20oz** — $28.00(12-25 아마존 실시간·추적 최저, 정가 $35). 단품 ₩46,852로 YETI 코리아 공식 ₩55,000 대비 -14.8%, 국내 병행(크로켓 ₩37,300)과는 동급(단품 기준 +25.6%). 묶음 시 ₩37,492.
+- **U-10 Carhartt Knit Cuffed Beanie** — $19.99(Heather Grey)/$24.99(Closeout). 단품 ₩36,126은 KREAM 최저(₩33,000)보다 비쌈 → $49 묶음 무료배송 시 ₩26,767(-18.9%). KREAM 최근 거래 ₩39,000(블랙).
+- **U-11 New Balance 990v6** — $157.17(12-27, 94일 29회 변동·최저 $137.55·평균 $195.74). 도착 ₩219,810~223,842로 공식몰 ₩289,000 대비 -23.9%. 미국판 → 국내 A/S 제한, 사이즈·색상별 가격·재고 차이 큼.
+- **U-12 Anker 737 Power Bank** — $109.99(10% 쿠폰 $98.99). 국내 최저 ₩232,560 대비 -32.6%. **리튬이온 88.8Wh 내장 — AmazonGlobal 국제배송 제한(hazmat) 가능 → 결제 화면에서 South Korea 배송 확인 후 노출. 불가 시 1차 노출 제외**(`automation_level: auto_direct_check_required`).
+
+### 12.3 신규 미국 판매처 (S-54~S-63)
+
+| ID | 판매처 | 한국 직배송 | 한국행 배송비 | 무료배송 기준 | 관부가세 | 비고 |
+|---|---|---|---|---|---|---|
+| S-54 | **eBay US (ebay.com) — eBay International Shipping** | ✅ 적격품($2,500 이하) | 결제 화면 상품·중량별 산정(운송·통관 서비스 포함) | 개별 리스팅 무료 표시 | DDP 옵션 — 결제 시 Import Fees 선납 | 위험물·제한 카테고리 제외. $200 이하에도 Import Fees 붙는 사례 보고(2026-01) |
+| S-55 | **Nordstrom (nordstrom.com) — ESW** | ✅ 국가 선택 목록에 한국 | ESW 결제 화면에 배송비·관부가세 포함 총액 | 국제 무료 기준 미표기(미국 내 무료) | DDP — 결제 시 포함 | 파인주얼리·시계·기프트카드 제외. Nordstrom Rack 해외배송 중단. 5~13영업일 |
+| S-56 | **Jomashop (jomashop.com)** | ✅ EXPRESS 단일 | **₩47,806** (2026-12-12 결제 화면) | 국제 무료 없음(미국 $100↑) | DDP — 시계 관세 8%+부가세 10% 예시(₩287,000 시계 → 관부가세 ₩62,943) | 향수 1,800달러 미만 한국 가능(12-12) vs 고객센터 '미국·캐나다만' 상충 |
+| S-57 | **B&H Photo Video (bhphotovideo.com)** | ✅ 전 세계(일부 제외국) | DHL Express — 중량·가액·목적지별 | 국제 무료 미표기 | DDP Pre-Pay('Effortless Pre-Pay') 또는 Self-Directed | 수출제한 품목 화면 차단. 서명 필수 |
+| S-58 | **Newegg (newegg.com)** | ✅ (2026-08-14 국가 목록) | 상품·방식별 결제 화면 | Free Shipping 배지(한국) | DDP 추정 — 결제 시 Est. Duty & VAT 선납 | NISP 국제포워딩·마켓플레이스 제한. 4~7영업일 |
+| S-59 | Walmart.com | △ 일부 마켓플레이스 셀러만 | 결제 화면 | 없음 | DDU(구매자 IOR) | Walmart 본체 상품 미국 내만 → 1차 자동 노출 제외 |
+| S-60 | Sephora US (sephora.com) | ❌ | — | — | — | 해외배송 안 함(세포라 코리아 2024-05 철수) → 포워더만 |
+| S-61 | Vitacost (vitacost.com) | ❌ | — | — | — | 2026-01 iHerb 인수 후 국제배송 종료 → iHerb 이용 |
+| S-62 | Target (target.com) | ❌ | — | — | — | Borderfree 2020-02 종료, 배대지 배송도 불가 |
+| S-63 | Costco US (costco.com) | ❌ | — | — | — | 미국 내만(한국은 costco.co.kr). Best Buy·Apple US·Nike US·Ulta도 미국 내만 |
+
+### 12.4 미국발 통관·면세 기준
+
+| 항목 | 내용 |
+|---|---|
+| 목록통관 면세 | **미국발 $200 이하** (물품가격 기준, 발송국 내 운임·세금 포함) |
+| 수입신고 품목 기준 | **$150** — 건강기능식품(총 6병)·식품·의약품·기능성 화장품(자외선차단·미백·주름)·전자(방통기자재) |
+| 초과 시 | 초과분이 아니라 **전체 과세가격(물품가+국제운임+보험)×관세율 + (과세가격+관세)×10%** |
+| 합산과세 | 같은 판매자·같은 날 구매분은 합산. 건기식(수입신고 품목)과 일반 의류를 섞으면 화물 전체가 수입신고 대상($150)이 될 수 있음 |
+| 개인통관고유부호 | 필수(P+13자리, 실명·전화번호 일치) |
+| 세율 예시 | 의류·신발 관세 13% + 부가세 10% / 가방 8%+10% / 시계 8%+10% / 건강기능식품 관세 8%+10% / IT 제품 관세 0%+10% |
+
+### 12.5 라우트·판단 기준
+
+- **iHerb (S-02)**: ₩40,000↑ 무료 / 미만 약 ₩6,000. 최대 9kg·주문가 $150 이하·건기식 6병. **단품이 문턱 미달이면 배송비를 더해 비교**(U-06 1통 ₩20,862 vs 쿠팡 ₩19,603 → 비쌈 / 3통 ₩14,862 → -24.2%).
+- **Amazon US (S-01)**: Expedited $6.99~ / Priority $10.99~ + 품목별 중량. 적격 상품 $49↑ Standard 무료(기간 한정). DDP(Import Fees Deposit, 차액 환급). **단품 도착가가 국내보다 비싸면 '$49 묶음 시' 도착가로 병기**(U-07·U-10·U-09).
+- **리튬배터리·에어로졸·향수·식품**: AmazonGlobal 국제배송 제한 가능 → 결제 화면에서 South Korea 배송 불가 시 1차 노출 제외(U-12).
+- **세일가·할인 코드**: iHerb 25% 장바구니 할인·NYPRE30, Amazon 10% 쿠폰 → `price_buffer_pct` 5% + 정가 기준 병행 계산. iHerb KR 쿠팡 대비 88% 저렴(5,176개 중 4,543개, VitaPrice 12-29).
+- **의류·신발**: $200 초과 시 관세 13%+부가세 10% → 즉시 비경제. US 사이즈 환산·국제 반품 비용 고려(U-11).
+- **1차 노출**: `automation_level` = `auto_direct`만. `auto_direct_check_required`는 결제 전 확인 후 노출, `forwarder_only`/`excluded` 판매처·상품은 비노출.
+
+### 12.6 출처 (확인일 2026-12-29)
+
+- iHerb 상품 페이지: https://kr.iherb.com/pr/youtheory-collagen-290-tablets/59088 · .../california-gold-nutrition-antarctic-krill-oil-...-500-mg-120-fish-gelatin-softgels/71630 · .../california-gold-nutrition-probiotics-...-10-strain-blend-25-billion-cfu-60-veggie-capsules/95327 · .../enzymedica-digest-basic-180-capsules/52046 · .../eucerin-advanced-repair-cream-dry-to-very-dry-skin-fragrance-free-16-oz-454-g/96829 · .../mielle-scalp-hair-strengthening-oil-rosemary-mint-2-fl-oz-59-ml/110487
+- VitaPrice (아이허브 vs 쿠팡): https://vitaprice.net/ (2026-12-29)
+- Amazon: https://www.amazon.com/dp/B00TTD9BRC (CeraVe) · .../dp/B0FK19911W (Owala) · .../dp/B0G67239QQ (YETI) · .../dp/B08Q3JZWD8 (Carhartt) · .../dp/B09VPHVT2Z (Anker 737)
+- camelcamelcamel.co.kr: /product/B0G67239QQ · /product/B0DNGB9JGB · /product/B0GLFP7T57
+- 국내가: 에누리 https://price.enuri.com/catalog/148892676 (CeraVe ₩30,020) · lowestprice.kr 오왈라 ₩64,000 · YETI 코리아 ₩55,000 · KREAM Carhartt ₩30,000~39,000 · 뉴발란스 코리아 ₩289,000 · 에누리 Anker 737 ₩232,560
+- 판매처: eBay International Shipping https://pages.ebay.com/international-shipping/ · Jomashop https://help.jomashop.com/hc/en-us/articles/11923118455835-Do-you-ship-internationally · 더캐시백 Jomashop https://www.thecashback.kr/guide/jomashop · B&H https://www.bhphotovideo.com/find/HelpCenter/International.jsp · Newegg https://kb.newegg.com/knowledge-base/newegg-shipping-information · Vitacost https://www.vitacost.com/pages/domestic-shipping · 더캐시백 Sephora https://www.thecashback.kr/guide/sephora · getusagoods https://getusagoods.com/us-stores-that-dont-ship-internationally/ · iwishbag Nordstrom https://www.iwishbag.com/how-to-buy-from/nordstrom/south-korea
+- Amazon Global Shipping Rates https://www.amazon.com/gp/help/customer/display.html?nodeId=G3RFBWEWS8HAFWZP · Shipping Restrictions ...nodeId=G8UUV583T397XQ3R
+
+_12장 끝. 이 문서는 `sourcing-db.json`(v1.4.0, `us_outbound`·U-01~U-12·S-54~S-63)과 같은 데이터로 작성._
