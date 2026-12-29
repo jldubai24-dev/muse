@@ -55,3 +55,5 @@
 - [2026-12-29] **1차 운영 범위 제한 — 무인/자동 직배송 우선 (Lee 지시)**: 현지 파트너 확보 전까지는 사람 개입(오프라인 매입, 우체국 직접 방문 발송, WhatsApp 수동 견적·소싱)이 필요한 경로는 1차 노출에서 제외하고, **온라인 주문만으로 결제→발송→트래킹이 자동 완결되는 검증된 직배송 루트**(`automation_level: "auto_direct"` — 예: Olive Young Global, Gmarket Global, Ktown4u, Weverse Global, StyleKorean, ThaiSnackOnline, BKK Shoppers 기등록 품목, Amazon/iHerb 등)만 우선 노출·운영합니다. `sourcing-db.json` `ops_rules.phase1_automation_only` 반영 완료.
 
 - [2026-12-29] **메인 화면 다듬기 완료**: 목적지 국가 바 텍스트 -1단계·바 높이/배너 간격 축소, 배송 가능만 슬림 토글 기본 ON, 플로팅 버튼 축소(상품 찾기 원형 아이콘, 의견 보내기는 설정/하단으로), 국가관 개수만 표시+그리드 빈칸 정리, 배너 카피 언어 연동(노란 펄스 버튼 유지), 상단 언어/통화 표시로 중복 정리. index.html이 7.3MB로 GitHub 업로드 한도를 넘어 zip(pickver-deploy.zip, Lee 전달)으로 밤 21:00 모아서 재배포 부탁합니다.
+
+- [2026-12-29] **다국어 누락 전수 수정 완료**: 목적지 국가 바·배송 가능만·국가관 개수 단위·하단 탭 등 화면 전체 UI가 13개 언어(베트남어·VND 신규 포함)로 전환되게 수정, 가져오기 다른나라 쇼핑몰 기본 접힘, 배송받을 나라 선택 시 언어·통화 기본 전환, 기타나라 카드 동일 크기+빈 자리 배치. index.html 용량으로 GitHub 업로드 불가해 zip(pickver-deploy.zip, Lee 전달 필요)으로 밤 21:00 모아서 재배포 부탁합니다.
