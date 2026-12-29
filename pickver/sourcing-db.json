@@ -1,9 +1,9 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.4.4",
+    "version": "1.4.5",
     "created": "2026-12-29",
-    "last_updated": "2026-12-29",
+    "last_updated": "2026-12-30",
     "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 75종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 14 + 일본 직배송 J 1) + 배송처 65곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10 + 일본 Amazon JP·RingConn 2) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 + 일본 직배송.",
     "currency_base": "KRW",
     "exchange_rates": {
@@ -34,6 +34,17 @@
     "updated_at": "2026-12-29"
   },
   "update_log": [
+    {
+      "date": "2026-12-30",
+      "version": "v1.4.5",
+      "type": "rotation_check",
+      "id": "P-02,P-05,P-06,P-07,P-08",
+      "field": "price_krw, stock_status, last_verified, notes",
+      "old": "P-02:99900(unverified), P-05:189900(unverified), P-06:39900(unverified), P-07:369000(unverified), P-08:34890(unverified)",
+      "new": "P-02:99900(sale,in_stock,유지) / P-05:94900(sale,-50%,in_stock,품번 3811/244/743 확정) / P-06:39900(regular,in_stock,유지) / P-07:370000(regular,in_stock,+1000,+0.27%) / P-08:34890(sale,in_stock,유지)",
+      "source": "uniqlo.com/kr 공식 상품 JSON · zara.com/kr 제품 페이지(3811/244/743) · massimodutti.com/kr · musinsa.com/products/4152922 (2026-12-30)",
+      "note": "06:30 로테이션 점검 2회차(전일 1회차 P-01·P-03·P-04 제외, DB 순서대로 5종). 5% 이상 원가 상승·품절·배송비 변동 없음."
+    },
     {
       "date": "2026-12-29",
       "version": "v1.4.4",
@@ -2001,9 +2012,9 @@
       "name": "UNIQLO 캐시미어 크루넥",
       "category": "패션",
       "source_store": "UNIQLO KR 공식",
-      "source_url": "https://www.uniqlo.com/kr/ko/",
+      "source_url": "https://www.uniqlo.com/kr/ko/products/E465734-000/00",
       "price_krw": 99900,
-      "local_price": "₩99,900 (가격인하, 기존 ₩129,000 표기)",
+      "local_price": "₩99,900 (가격인하 2026-12-17부터 · 정가 ₩129,000)",
       "regular_price_krw": 129000,
       "price_type": "sale",
       "weight_kg": 0.5,
@@ -2016,12 +2027,12 @@
       "free_shipping_threshold": "₩39,900",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인 (KR)",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
       "margin_risk_note": "가격인하(129,000→99,900) 종료 시 29% 상승 위험. 신규/앱 5,000원 쿠폰은 ₩50,000↑·중복 불가(94,900 계산치) — 쿠폰 조건 변동.",
-      "notes": "사이즈·보풀 반품. 개별 상품 URL 미확인(공식몰 대표 URL)."
+      "notes": "2026-12-30 확인: 여성 캐시미어크루넥스웨터(E465734-000·제품번호 485318) ₩99,900 가격인하 유지(2026-12-17~), 판매중(남성 E450543은 ₩49,900 별도). 사이즈·보풀 반품."
     },
     {
       "id": "P-03",
@@ -2082,11 +2093,11 @@
       "name": "ZARA ZW 롱 트렌치코트",
       "category": "패션",
       "source_store": "ZARA KR",
-      "source_url": "https://www.zara.com/kr/ko/",
-      "price_krw": 189900,
-      "local_price": "₩189,900 (세일가 미확인)",
+      "source_url": "https://www.zara.com/kr/ko/zw-%E1%84%8F%E1%85%A5%E1%86%AF%E1%84%85%E1%85%A6%E1%86%A8%E1%84%89%E1%85%A7%E1%86%AB-%E1%84%85%E1%85%B5%E1%84%87%E1%85%A5%E1%84%89%E1%85%A5%E1%84%87%E1%85%B3%E1%86%AF-%E1%84%85%E1%85%A9%E1%86%BC-%E1%84%90%E1%85%B3%E1%84%85%E1%85%A6%E1%86%AB%E1%84%8E%E1%85%B5-%E1%84%8F%E1%85%A9%E1%84%90%E1%85%B3-p03811244.html?v1=551451463",
+      "price_krw": 94900,
+      "local_price": "정가 ₩189,900 → 세일 ₩94,900 (-50%) — ZW 컬렉션 롱 리버서블 트렌치 코트 3811/244/743 (라이트 카멜)",
       "regular_price_krw": 189900,
-      "price_type": "regular",
+      "price_type": "sale",
       "weight_kg": 1.2,
       "weight_basis": "추정(롱 트렌치, 포장 포함)",
       "ships_to_korea": true,
@@ -2097,12 +2108,12 @@
       "free_shipping_threshold": "₩49,000 (할인상품 없는 주문 한정)",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인 (Ambassador 크리에이터형, 한국 신청 미확인)",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
-      "margin_risk_note": "동일 품목 세일가 미확인 — 품번 확정 전 세일가 표기 보류. 세일품 무료배송 제외.",
-      "notes": "유사품 -40~50% 세일 존재(품번 미확정)."
+      "margin_risk_note": "겨울 세일 -50%(₩94,900). 세일 종료 시 정가 ₩189,900 복귀(+100%) — 소싱가에 정가를 쓰면 역마진. 세일품은 ₩49,000 무료배송 제외.",
+      "notes": "2026-12-30 확인: 품번 확정(3811/244/743, 라이트 카멜). ZW 롱 트렌치 라인 전반 세일 중 — 롱 트렌치코트 다크블루 239,900→119,900 / 레드 209,900→104,900 / 롱 리버서블 189,900→94,900 / 체크 롱 189,900→94,900 / 롱 더블 169,900→84,900(-50%)."
     },
     {
       "id": "P-06",
@@ -2124,12 +2135,12 @@
       "free_shipping_threshold": "₩39,900",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인 (KR)",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "stock_status": "in_stock",
       "price_buffer_pct": 3,
       "margin_risk_note": "가격 변동 낮음. 5,000원 쿠폰은 ₩50,000↑라 합배송 후 적용이 유일한 할인.",
-      "notes": "사이즈 반품."
+      "notes": "2026-12-30 확인: 옥스포드셔츠(스트라이프)B(E492651-000·제품번호 492651) ₩39,900 정가 유지·프로모션 없음·판매중. 사이즈 반품."
     },
     {
       "id": "P-07",
@@ -2137,9 +2148,9 @@
       "category": "가방",
       "source_store": "Massimo Dutti 공식몰 / 무신사",
       "source_url": "https://www.massimodutti.com/kr/nappa-leather-flap-bag-l06909650?pelement=70850383",
-      "price_krw": 369000,
-      "local_price": "₩369,000 (공식몰·무신사 동일)",
-      "regular_price_krw": 369000,
+      "price_krw": 370000,
+      "local_price": "₩370,000 (공식몰, 2026-12-30 — 전일 ₩369,000에서 +₩1,000)",
+      "regular_price_krw": 370000,
       "price_type": "regular",
       "weight_kg": 0.8,
       "weight_basis": "추정(나파 가죽 플랩 백, 박스 포함)",
@@ -2151,12 +2162,12 @@
       "free_shipping_threshold": "공식몰 ₩185,000 / 무신사 회원 무료",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인 · 무신사 큐레이터 최대 10%(입점 상품 해당 여부 확인)",
-      "last_verified": "2026-12-29",
-      "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "last_verified": "2026-12-30",
+      "shipping_last_verified": "2026-12-30",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
-      "margin_risk_note": "무신사 첫구매 20% 쿠폰·카드 할인으로 실결제가 변동(상한·대상 미확인). 반품 수수료 ₩2,900(31일 이내).",
-      "notes": "가죽 스크래치 검수. 공식 FAQ는 ₩185,000↑ 무료, 제3자 보도 ₩186,546 혼재 — 공식 우선."
+      "margin_risk_note": "2026-12-30 공식몰 ₩370,000(+₩1,000, +0.27% — 버퍼 5% 내 소폭). 무신사 첫구매 20% 쿠폰·카드 할인으로 실결제 변동. 반품 수수료 ₩2,900(31일 이내).",
+      "notes": "2026-12-30 확인: 공식몰 4컬러(보르도·카키·갈색·블랙) 판매중, 정가 ₩370,000, \"₩185,000 이상 무료 자택 배송\" 유지. 무신사 가격은 이번 점검 미확인."
     },
     {
       "id": "P-08",
@@ -2178,12 +2189,12 @@
       "free_shipping_threshold": "회원 무료",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "무신사 큐레이터 — 최대 10%(최소 정산 1만원, 월 정산, SNS 심사 21일)",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
       "margin_risk_note": "컬러별 세일가 상이(34,890~48,890). 세일 종료 시 정가 69,900 복귀 — 소싱가로 정가를 쓰면 역마진.",
-      "notes": "세일가 자체가 최저. 첫구매 쿠폰 중복 미확인. 사이즈 반품."
+      "notes": "2026-12-30 확인: 레더 코트 스니커즈 Mark 2 [블랙/화이트] 정가 ₩69,900 → 50% 세일 ₩34,890 유지, 판매중(내일 도착보장 표기). 세일가 자체가 최저. 첫구매 쿠폰 중복 미확인. 사이즈 반품."
     },
     {
       "id": "P-09",
