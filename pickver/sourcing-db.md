@@ -1,6 +1,6 @@
 # Pickver 소싱·한국행 배송비 누적 DB (sourcing-db.md)
 
-> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.1 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
+> **기준일:** 2026-12-29 (KST) · **버전:** v1.4.2 · **짝 파일:** [`pickver/sourcing-db.json`](./sourcing-db.json) (기계·AI 공용)
 > **대상:** 제품 73종 — Pickver 비교 26행 + 한국행 직구 후보 8종 = 34종 · **한국→해외 K-제품 12종(K-01~K-12)** · **태국→두바이 T 14종(T-01~T-14)** · **미국 직배송 U 13종(U-01~U-13)** · 배송처 63곳(한국행 29 + K-제품 11 + 태국→UAE 13 + 미국 10) · 제휴 13종 · EMS 요금 · 한국 통관 규칙 · K-제품 소싱(10장) · 태국→두바이(11장) · 미국 직배송(12장)
 > **사용 원칙:** 가격·배송비·프로모션은 수시 변동. **결제 직전 재확인 필수.** 확인 못 한 값은 `미확인`으로 표시. 제휴 신청은 Lee 승인 후.
 
@@ -12,6 +12,7 @@
 
 | 날짜 | 버전 | 유형 | 대상 ID | 변경 내용 | 출처 |
 |---|---|---|---|---|---|
+| 2026-12-29 | v1.4.2 | schema | `ops_rules.curation_criteria_ai_era` | **AI 시대 상품 조사 7대 기준 확정 (Muse·ChatGPT·피클 공통)** — ① 사람들이 AI에 자주 물어보지만 구매 실행이 어려운 상품 ② 국가 간 가격 차이가 큰 상품 ③ 현지에서 구하기 어려운 상품 ④ 해외에서 품질 평가가 높지만 국내 인지도가 낮은 상품 ⑤ AI가 추천했지만 실제 배송이나 구매 조건이 복잡한 상품 ⑥ 기존 제품보다 훨씬 저렴한 대체품 ⑦ 여러 제품을 묶어서 사면 배송비까지 절약되는 상품 | Lee 지시 2026-12-29 ('5. 지금부터 상품 조사도 바꿔야 합니다') |
 | 2026-12-29 | v1.4.1 | new | U-13 · `link_visibility_policy` | **미국 직배송 12→13종: U-13 TYMO RING 헤어 스트레이트닝 브러시(HC100·5단계 온도)** — Amazon US $47.99(정가 $59.99) ≈ ₩64,259, 에누리 최저 ₩83,700 대비 **-23.2%**($49↑ 무료배송 묶음 시)·공식몰 ₩107,500 대비 -40%, Consumer Reports 'Best Deals Under $50' 추천, 100-240V 프리볼트(돼지코 필요) / **`ops_rules.link_visibility_policy` 하이브리드 정책 추가**(public_affiliate vs admin_only_proxy) | Amazon US B07MMQ4BZH · Consumer Reports · 에누리 2026-12-29 |
 | 2026-12-29 | v1.4.0 | new | U-01~U-12 · S-54~S-63 | **미국(US) 직배송 가성비 상품 12종 + 신규 미국 판매처 10곳**: 건강기능식품 4(Youtheory 콜라겐·CGN 크릴오일·CGN 프로바이오틱스·Enzymedica)·미국 뷰티 3(Eucerin·Mielle·CeraVe)·주방/텀블러 2(Owala·YETI)·패션/아웃도어 2(Carhartt·NB 990v6)·전자 1(Anker 737) / S-54 eBay EIS·S-55 Nordstrom ESW·S-56 Jomashop·S-57 B&H·S-58 Newegg·S-59 Walmart 조건부·S-60~S-63 미지원(참고) / `us_outbound`(미국발 $200·$150 통관, ₩40,000·$49 무료배송 문턱, 판단기준) | iHerb·Amazon·VitaPrice·camelcamelcamel·에누리·KREAM·각 사 공식 안내 2026-12-29 |
 | 2026-12-29 | v1.2.0 | new | K-01~K-12 · S-30~S-40 | **K-제품 한국→해외 1차 소싱**: 직배송 제품 12종(K-뷰티 6·K-푸드 3·K-팝 1·K-패션 1·K-리빙 1) + 직배송몰 6곳(Olive Young Global/US·Gmarket Global·Ktown4u·Weverse Global·StyleKorean) + 포워더 3곳(Delivered Korea·KORGOU·KoreanBuddy) + 셀러물류 2곳(Shipter·몰테일 역직구) + 우체국 EMS/항공소포/K-Packet 실효요금(고시 제2026-46호 2026-07-01 + 추가운송수수료 2026-11-16) + 판단기준·마진 예시(`kr_outbound`) | 웹 검증 2026-12-29 · 각 사 공식 페이지·우정사업본부 고시 |
@@ -63,6 +64,18 @@
 - **`public_affiliate`** (고객에게 원 판매처 링크 공개 + 어필리에이트 링크 연결): Amazon US(S-01)·iHerb(S-02)·Olive Young Global(S-30) 등 **고객이 쉽게 검색할 수 있는 대형 글로벌 몰**. 상품 카드·상세의 '판매처에서 보기' 버튼을 원 판매처(어필리에이트) 링크로 노출.
 - **`admin_only_proxy`** (원 판매처 링크는 관리자·내부 DB에만 보관, 고객 화면엔 숨김 → **Pickver 장바구니/구매대행 결제만 노출**): 로컬 특산품, **마진·차익이 큰 소싱템(태국·베트남·한국 합배송 등)**. 원 판매처 URL·몰명 비노출.
 - 상품별 지정 필드: `link_visibility` (`public_affiliate` | `admin_only_proxy`). 미지정 시 글로벌 대형 몰 상품은 `public_affiliate`, 로컬 특산품·합배송 소싱템은 `admin_only_proxy`로 판단. (예: U-13 TYMO RING = `public_affiliate`)
+
+### ⑤ AI 시대 상품 조사 7대 기준 (`ops_rules.curation_criteria_ai_era`, Lee 확정 2026-12-29)
+
+새 상품 후보·소싱 템을 조사할 때의 공통 기준(Muse·ChatGPT·피클). 아래 7가지 중 해당하는 항목으로 적합 여부와 우선순위를 판단한다.
+
+1. 사람들이 AI에 자주 물어보지만 구매 실행이 어려운 상품
+2. 국가 간 가격 차이가 큰 상품
+3. 현지에서 구하기 어려운 상품
+4. 해외에서 품질 평가가 높지만 국내 인지도가 낮은 상품
+5. AI가 추천했지만 실제 배송이나 구매 조건이 복잡한 상품
+6. 기존 제품보다 훨씬 저렴한 대체품
+7. 여러 제품을 묶어서 사면 배송비까지 절약되는 상품
 
 ### 필드 사전 (상품·배송처 공통)
 
