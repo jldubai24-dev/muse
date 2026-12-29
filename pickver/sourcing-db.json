@@ -187,7 +187,29 @@
       "new",
       "source",
       "note"
-    ]
+    ],
+    "phase1_automation_only": {
+      "enabled": true,
+      "effective_date": "2026-12-29",
+      "rule": "현지 파트너 확보 전까지 사람 개입(오프라인 매입, 우체국 직접 발송, WhatsApp 수동 소싱)이 필요한 경로는 제외하고, 온라인 주문만으로 결제·발송·트래킹이 자동 완결되는 검증 직배송 루트(auto_direct)만 1차 노출·운영한다.",
+      "included_direct_stores": [
+        "Amazon",
+        "iHerb",
+        "Olive Young Global",
+        "Gmarket Global",
+        "Ktown4u",
+        "Weverse Global",
+        "StyleKorean",
+        "ThaiSnackOnline",
+        "BKK Shoppers (listed catalog only)"
+      ],
+      "deferred_until_local_partner": [
+        "한국 우체국 직접 방문 발송(EMS/항공소포/K-Packet)",
+        "태국 우체국 Air Parcel/EMS 직접 방문 발송",
+        "오프라인 매입 후 배대지 수동 합배송",
+        "WhatsApp 수동 견적·미등록 상품 소싱"
+      ]
+    }
   },
   "korea_customs": {
     "updated": "2026-12-29",
