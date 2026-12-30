@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "created": "2026-12-29",
     "last_updated": "2026-12-31",
     "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 75종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 14 + 일본 직배송 J 1) + 배송처 65곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10 + 일본 Amazon JP·RingConn 2) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 + 일본 직배송.",
@@ -28,12 +28,23 @@
       "stores": 65,
       "store_shipping": 65,
       "affiliate_programs": 13,
-      "update_log_entries": 14,
+      "update_log_entries": 16,
       "jp_direct_products": 1
     },
     "updated_at": "2026-12-31"
   },
   "update_log": [
+    {
+      "date": "2026-12-31",
+      "version": "1.4.7",
+      "type": "rotation_check",
+      "id": "P-09,P-10,P-11,P-12,P-13",
+      "field": "price_krw, price_type, stock_status, shipping_fee_to_kr, last_verified, shipping_last_verified, notes, margin_risk_note",
+      "old": "P-09:69490(sale,unverified), P-10:141550(coupon,unverified), P-11:149000(regular,unverified), P-12:69900(sale,unverified), P-13:255000(sale,unverified)",
+      "new": "P-09:69490(sale,in_stock,유지) / P-10:141550(coupon,in_stock,유지,쿠폰~2027-12-31) / P-11:149000(regular,in_stock,유지,225·240·250·255 일시품절) / P-12:69900(sale,in_stock,-26% 유지) / P-13:232000(coupon,in_stock,공식몰 20% Holiday Plus 쿠폰~2026-12-31; 종료 시 W컨셉 270000·공식몰 290000 — 직전 255000 대비 +5.9%)",
+      "source": "musinsa.com/products/4597624 · ssfshop.com/BEANPOLE-ACCESSORY/GM0026112395259/good · m.gsshop.com/prd/prd.gs?prdid=1102325517 · decathlon.co.kr/p/8958693.html · frequenter.co.kr 공식몰 · wconcept.co.kr/Product/308655199 · store.ohou.se/goods/4071360 (2026-12-31)",
+      "note": "06:30 로테이션 점검 3회차(전일 2회차 P-02·P-05~P-08 제외, DB 순서대로 5종). P-13 공식몰 20% 쿠폰 오늘(12-31) 종료 — 내일부터 최저가 W컨셉 ₩270,000(+5.9% vs 직전 기록) 상승 위험. 품절·배송비 변동 없음."
+    },
     {
       "date": "2026-12-30",
       "version": "v1.4.5",
@@ -2216,12 +2227,12 @@
       "free_shipping_threshold": "회원 무료",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "무신사 큐레이터 — 최대 10%",
-      "last_verified": "2026-12-29",
-      "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "last_verified": "2026-12-31",
+      "shipping_last_verified": "2026-12-31",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
       "margin_risk_note": "정가 119,900 대비 세일 69,490~83,890(최대 -42%). 세일 종료 시 42% 상승 위험 — 정가 기준 견적 병행.",
-      "notes": "컬러별 세일가 비교 후 구매."
+      "notes": "컬러별 세일가 비교 후 구매. 2026-12-31 확인 — 무신사 스탠다드 스웨이드 데저트 부츠 [블랙] 119,900원→42% 69,490원 판매중, 구매하기 활성(품절 표시 없음), 전상품 무료배송·당일발송."
     },
     {
       "id": "P-10",
@@ -2243,12 +2254,12 @@
       "free_shipping_threshold": "₩39,900",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인(빈폴/SSF)",
-      "last_verified": "2026-12-29",
-      "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "last_verified": "2026-12-31",
+      "shipping_last_verified": "2026-12-31",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
       "margin_risk_note": "회원쿠폰 5%·멤버십 쿠폰팩(5/10%, 적용 미확인)으로 결제가 변동. 구시즌 컬러 93,870 이력 → 컬러 옵션별 확인.",
-      "notes": "리스크 낮음."
+      "notes": "리스크 낮음. 2026-12-31 확인 — 매일 반지갑 블랙(BE71A3T235) 원가 149,000원→5% 할인 141,550원(쿠폰 2026-06-17~2027-12-31 09:59), 재고 있음, 39,900원↑ 무료(미만 2,500원)."
     },
     {
       "id": "P-11",
@@ -2270,12 +2281,12 @@
       "free_shipping_threshold": "상품별(무료배송 표기)",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인(스케쳐스코리아·GS SHOP 자체)",
-      "last_verified": "2026-12-29",
-      "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "last_verified": "2026-12-31",
+      "shipping_last_verified": "2026-12-31",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
       "margin_risk_note": "GS 카드 즉시할인 5%(기간 수시 변경)·공식몰 쿠폰(회원 5%·앱 3,000원·카카오 5,000원) 변동.",
-      "notes": "사이즈 반품."
+      "notes": "사이즈 반품. 2026-12-31 확인 — 스케쳐스 여성 고워크 맥스쿠셔닝 아치핏 슬립인스 SP0WWCGX081 SM, 149,000원·무료배송 유지, 재고 있음(225·240·250·255 일시품절 / 230·235·245 구매 가능)."
     },
     {
       "id": "P-12",
@@ -2297,12 +2308,12 @@
       "free_shipping_threshold": "₩50,000",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인(데카트론 코리아)",
-      "last_verified": "2026-12-29",
-      "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "last_verified": "2026-12-31",
+      "shipping_last_verified": "2026-12-31",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
       "margin_risk_note": "여성 모델 세일가(69,900) — 옵션별 가격 상이(남성 94,900). 옵션별 재확인.",
-      "notes": "공식몰 세일가가 확인 최저."
+      "notes": "공식몰 세일가가 확인 최저. 2026-12-31 확인 — 여성 러닝화 킵코어 프리미엄(ID 8958693) 94,900원→26% 69,900원 판매중, 235·240·245·255 재고 있음(225·260·265 매장 재고 확인 필요), 50,000원↑ 무료배송."
     },
     {
       "id": "P-13",
@@ -2310,26 +2321,26 @@
       "category": "캐리어",
       "source_store": "FREQUENTER 공식몰 / W컨셉 / 오늘의집",
       "source_url": "https://frequenter.co.kr/product/detail.html?cate_no=42&display_group=1&product_no=12&page_4=1",
-      "price_krw": 255000,
-      "local_price": "공식 ₩290,000 / W컨셉·오늘의집 ₩255,000 무료배송",
+      "price_krw": 232000,
+      "local_price": "공식몰 판매가 ₩290,000(소비자가 ₩350,000) → Holiday Plus 20% 쿠폰(~2026-12-31) ₩232,000 / W컨셉 ₩270,000(350,000→22%) / 오늘의집 ₩330,000(380,000→13%)",
       "regular_price_krw": 290000,
-      "price_type": "sale",
+      "price_type": "coupon",
       "weight_kg": 2.7,
       "weight_basis": "실중량 2.7kg / 부피중량 약 8.9kg",
       "ships_to_korea": true,
       "ships_to_korea_condition": "국내 몰 — 한국 주소 한정",
       "ships_globally": false,
       "ships_globally_regions": "카페24 자사몰 해외배송 가능 표기 있음 — 국가별 요율 미확인",
-      "shipping_fee_to_kr": "W컨셉·오늘의집 무료배송 / 공식몰 신규회원 10% 쿠폰 시 ₩261,000",
-      "free_shipping_threshold": "W컨셉·오늘의집 무료",
+      "shipping_fee_to_kr": "공식몰·W컨셉·오늘의집 무료배송(제주 3,000 / 도서산간 6,000 추가)",
+      "free_shipping_threshold": "공식몰·W컨셉·오늘의집 무료",
       "duty_free_limit": "국내 구매 — 해당 없음",
       "affiliate_program": "공식 프로그램 미확인(프리퀀터)",
-      "last_verified": "2026-12-29",
-      "shipping_last_verified": "2026-12-29",
-      "stock_status": "unverified",
+      "last_verified": "2026-12-31",
+      "shipping_last_verified": "2026-12-31",
+      "stock_status": "in_stock",
       "price_buffer_pct": 5,
-      "margin_risk_note": "부피무게 8.9kg — 해외 발송 시 EMS(말레이시아 약 76,000원, 미국 약 233,500원)가 제품가의 30~80%. 해외반품 사실상 불가.",
-      "notes": "부피 큼. 현재 최저 ₩255,000."
+      "margin_risk_note": "공식몰 20% Holiday Plus 쿠폰 2026-12-31 종료(신규회원 10% 쿠폰도 ~12-31) — 종료 후 공식몰 ₩290,000(+25% vs 쿠폰가), W컨셉 ₩270,000(+16.4% vs 쿠폰가; 직전 기록 최저 ₩255,000 대비 +5.9%). 부피무게 8.9kg — 해외 발송 시 EMS(말레이시아 약 76,000원, 미국 약 233,500원)가 제품가의 30~80%. 해외반품 사실상 불가.",
+      "notes": "부피 큼. 2026-12-31 확인 — 최저가는 공식몰 20% 쿠폰(오늘까지) ₩232,000, 쿠폰 없으면 W컨셉 ₩270,000·공식몰 ₩290,000. 오늘의집 최저 표기 ₩330,000. 재고 있음(품절 표시 없음)."
     },
     {
       "id": "P-14",
