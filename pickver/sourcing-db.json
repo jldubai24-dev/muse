@@ -1,9 +1,9 @@
 {
   "meta": {
     "name": "Pickver Sourcing & Korea Shipping DB",
-    "version": "1.4.5",
+    "version": "1.4.6",
     "created": "2026-12-29",
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "description": "Pickver(Muse) 소싱·한국행 배송비 누적 DB — 제품 75종(한국행 34 + 한국→해외 K-제품 12 + 태국→두바이 T 14 + 미국 직배송 U 14 + 일본 직배송 J 1) + 배송처 65곳(해외직구 29 + K-제품 11 + 태국→UAE 13 + 미국 직배송·미지원 10 + 일본 Amazon JP·RingConn 2) + 통관 규칙 + 제휴 프로그램 + EMS 요금 + K-제품 해외직배송/포워더 + 태국→두바이 + 미국 직배송 + 일본 직배송.",
     "currency_base": "KRW",
     "exchange_rates": {
@@ -31,7 +31,7 @@
       "update_log_entries": 14,
       "jp_direct_products": 1
     },
-    "updated_at": "2026-12-29"
+    "updated_at": "2026-12-31"
   },
   "update_log": [
     {
@@ -5260,7 +5260,7 @@
       "kr_lowest_krw": 83700,
       "kr_lowest_source": "에누리 최저 ₩83,700(무료배송, 2026-12-29) · 티모코리아 공식몰 ₩107,500~119,500",
       "savings_pct": "-23.2%",
-      "savings_vs_kr_pct": 23.2,
+      "savings_vs_kr_pct": 4.4,
       "duty_free_limit": "미국발 목록통관 $200 이하 면세 — $47.99 한도 안",
       "customs_note": "100-240V 프리볼트(미국 플러그→한국 돼지코 필요), 미국발 $200 이하 목록통관 면세, Amazon $49 이상 무료직배송($1.01 추가 시 무료배송)",
       "affiliate_program": "Amazon Associates — 뷰티 3%(참고)",
@@ -5269,8 +5269,12 @@
       "shipping_last_verified": "2026-12-29",
       "stock_status": "in_stock",
       "price_buffer_pct": 5,
-      "margin_risk_note": "국내 최저 ₩83,700 대비 단품 도착 ₩73,618(-12.0%)로 이득이 적고, $49 무료배송 문턱을 $1.01만 더 채우면 ₩64,259(-23.2%, 공식몰 ₩107,500 대비 -40.2%). 정가 $59.99 복귀 시 +25% 위험(현재 20% Savings 표기).",
-      "notes": "Consumer Reports 'Best Deals Under $50' 추천(TYMO RING vs Drybar 비교). 5단계 온도(266~410℉)·20초 급속 예열·30분 자동 꺼짐·360° 회전 코드·100-240V 프리볼트. 미국 플러그 → 한국 돼지코(플러그 어댑터) 필요. 배터리 없는 유선 제품."
+      "margin_risk_note": "단품 최종 결제 예상가 ₩80,045(상품 ₩64,259 + Expedited 배송 ₩9,360 + 수수료 10% ₩6,426) — 국내 최저 ₩83,700 대비 4.4% 절약(공식몰 ₩107,500 대비 25.6%). $49 무료배송 문턱을 채우면 배송비 ₩0 → ₩70,685(15.5% 절약). 정가 $59.99 복귀 시 상승 위험.",
+      "notes": "Consumer Reports 'Best Deals Under $50' 추천(TYMO RING vs Drybar 비교). 5단계 온도(266~410℉)·20초 급속 예열·30분 자동 꺼짐·360° 회전 코드·100-240V 프리볼트. 미국 플러그 → 한국 돼지코(플러그 어댑터) 필요. 배터리 없는 유선 제품.",
+      "shipping_pickver_krw": 9360,
+      "pickver_fee_krw": 6426,
+      "total_pickver_krw": 80045,
+      "total_pickver_formula": "상품 ₩64,259 + Amazon Expedited 배송 $6.99 ≈ ₩9,360 + 구매대행 수수료 10% ₩6,426"
     },
     {
       "id": "U-14",
