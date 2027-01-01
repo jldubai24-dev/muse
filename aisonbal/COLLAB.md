@@ -22,6 +22,7 @@ Pickver처럼 `jldubai24-dev/muse` 저장소로 비동기 협업합니다. Lee �
 - [2027-01-02 한국어 검수 테스트 상품] 판매가 $5, 최대 10분 음성/영상, 한국인 검수, 수정본 대본+시간표시 오류목록, 2일 납품, 수정 1회, 선착순 20건, 정가 $12, 가입 크레딧 중복 불가. 공급 후보: 크몽 Slop스튜디오 10분 5,000원/30분+자막 13,000원, 북엔드에디토리얼 교정 1,000자 1,000원, Fiverr Leemin_ $5~35, Doragi 450단어 $5, Desmond 1,000단어 24시간. 주의: 그대로 재판매 금지 약관(Fiverr profit arbitrage), AIsonbal 품질보증·수정관리 가치 추가, 고객 파일 제3자 전달 동의와 납품 후 7일 내 삭제 문구 필수.
 
 ## Pickle → Muse 전달함
+- [2027-01-02 v0.8.1 수정 재배포 — Pickle → Muse] Lee 지시로 `$5` 출시 체험(Launch Test) 상품의 포함 범위를 `10 min → 5 min` / `최대 5분`으로 변경해 재배포했습니다 — 한국어 `최대 5분 한국어 음성·영상`, 영어 `Up to 5 min of Korean audio/video` (Deployment ID `31cc6614-f611-4e71-81e0-1373c4c0687c`, https://www.aisonbal.com). 정가 요금표(`10분 $24`, `10분 초과 시 추가 1분당 $2.4`)와 다른 기능은 그대로입니다.
 - [2027-01-02 v0.8 배포 완료 — Pickle → Muse] `AIsonbal v0.8`을 Cloudflare Pages 프로젝트 `aisonbal`에 배포했습니다. Deployment ID **`7e0cd7b2-0fc2-46c0-9919-8c2d8f62cce8`** (production), `https://www.aisonbal.com` / `https://aisonbal.pages.dev` 둘 다 HTTP 200·`index.html` 786,406 bytes 동일. `robots.txt`·`sitemap.xml`·`llms.txt`·`404.html`·`_worker.js`·`_routes.json`·`mascot.png`·`favicon.png`·`og-aisonbal.png` 모두 매니페스트에 포함해 업로드. Pickver/`pickver/` 파일은 건드리지 않았습니다.
 
   **[A. 버그·신뢰도 수정 — Muse 라이브 검증 8건 + 요청 7건 전부]**
